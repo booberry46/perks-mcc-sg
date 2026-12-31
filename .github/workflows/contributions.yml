@@ -8,6 +8,10 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: mcc-contribution-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
 jobs:
   apply:
     if: >
@@ -52,11 +56,23 @@ jobs:
 
       - name: Comment or close
         if: steps.gate.outputs.status != 'needs_approval' || github.event.action == 'opened'
+        env:
+          STATUS: ${{ steps.gate.outputs.status }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
         run: |
-          jq -r .comment "$RUNNER_TEMP/result.json" > "$RUNNER_TEMP/comment.md"
-          status="${{ steps.gate.outputs.status }}"
-          if [ "$status" = "applied" ] || [ "$status" = "nochange" ]; then
-            gh issue close "$ISSUE" --comment "$(cat "$RUNNER_TEMP/comment.md")"
-          else
-            gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
-          fi
+          jq -r .comment "$RUNNER_TEMP/result.json" > "$COMMENT_FILE"
+          python3 - <<'PY'
+          import json, os, subprocess
+          body = open(os.environ["COMMENT_FILE"], encoding="utf-8").read().strip()
+          repo, issue, status = os.environ["GH_REPO"], os.environ["ISSUE"], os.environ["STATUS"]
+          comments = json.loads(subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/issues/{issue}/comments"], text=True))
+          seen = any(c["user"]["login"] == "github-actions[bot]" and c["body"].strip() == body
+                     for c in comments)
+          if status in ("applied", "nochange"):
+              subprocess.run(["gh", "issue", "close", issue, "--comment", body], check=True)
+          elif not seen:
+              subprocess.run(["gh", "issue", "comment", issue, "--comment", body], check=True)
+          else:
+              print("same comment already posted; skipping")
+          PY

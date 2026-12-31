@@ -30,7 +30,7 @@ TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 LABEL = "mcc-ok"
 MAX_ITEMS = 20
 
-DESC_RE = re.compile(r"^[A-Z0-9][A-Z0-9 &*'./#()+_-]{2,79}$")
+DESC_MIN, DESC_MAX = 3, 80
 NAME_RE = re.compile(r"[^A-Za-z0-9 _.-]")
 
 
@@ -80,12 +80,18 @@ def validate(records, codes: set[str], author: str, issue_no: int):
         if action != "confirm":
             errors.append(f"row {i}: action must be `confirm` (got `{action[:20]}`)")
             continue
-        if not DESC_RE.match(desc):
-            errors.append(f"row {i}: descriptor must be 3–80 chars of A–Z, 0–9 and `& * ' . / # ( ) + _ -`")
+        if (not DESC_MIN <= len(desc) <= DESC_MAX
+                or not all(0x20 <= ord(ch) <= 0x7E for ch in desc)
+                or not any(ch.isalnum() for ch in desc)):
+            errors.append(f"row {i}: descriptor `{desc[:40]}` needs {DESC_MIN}–{DESC_MAX} printable ASCII "
+                          "characters and at least one letter or digit")
             continue
-        if not re.fullmatch(r"\d{4}", mcc) or mcc not in codes:
-            errors.append(f"row {i}: MCC `{mcc[:8]}` is not in data/mcc/mcc.csv")
+        if not re.fullmatch(r"\d{4}", mcc):
+            errors.append(f"row {i}: MCC `{mcc[:8]}` must be 4 digits")
             continue
+        if mcc not in codes:
+            notes.append(f"row {i}: MCC `{mcc}` has no description in data/mcc/mcc.csv — recorded; the "
+                         "category name shows blank until the code is added to the CSV")
         if not 3 <= len(ev) <= 200:
             errors.append(f"row {i}: evidence must be 3–200 characters")
             continue

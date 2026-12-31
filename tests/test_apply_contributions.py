@@ -74,11 +74,34 @@ def test_contributor_is_sanitised_and_falls_back_to_login(tmp_path):
 
 
 def test_invalid_mcc_and_descriptor_rejected(tmp_path):
-    rows = [row("SHOP A", "9999"), row("bad\nputin", "5411"), {"action": "confirm", "descriptor": "X", "proposed_mcc": "5411", "evidence": "y"}]
+    rows = [row("SHOP A", "544"), row("SHOP B", "abcd"),
+            {"action": "confirm", "descriptor": "X", "proposed_mcc": "5411", "evidence": "banking app"},
+            {"action": "confirm", "descriptor": "SHOP C", "proposed_mcc": "5411", "evidence": "y"}]
     res, ledger = run(tmp_path, issue(block(rows)))
     assert res["status"] == "invalid"
-    assert "not in data/mcc/mcc.csv" in res["comment"]
+    assert "must be 4 digits" in res["comment"] and "needs 3–80" in res["comment"]
     assert ledger.read_text() == LEDGER
+
+
+def test_any_four_digit_mcc_and_punctuated_descriptor_accepted(tmp_path):
+    # 5441 is a real MCC missing from the partial mcc.csv: record it with a note.
+    rows = [row("DDULEJUILEU MYEONGDONGYEOSeoul KR", "5441"),
+            row("CO., LTD. TABLE 1157039SEOUL KR", "5812")]
+    res, ledger = run(tmp_path, issue(block(rows)))
+    assert res["status"] == "applied"
+    assert "MCC `5441` has no description in data/mcc/mcc.csv" in res["comment"]
+    entries = yaml.safe_load(ledger.read_text())["entries"][1:]
+    assert [(e["match"], e["mcc"]) for e in entries] == [
+        ("DDULEJUILEU MYEONGDONGYEOSEOUL KR", "5441"),
+        ("CO., LTD. TABLE 1157039SEOUL KR", "5812"),
+    ]
+
+
+def test_duplicate_rows_within_one_issue_applied_once(tmp_path):
+    res, ledger = run(tmp_path, issue(block([row("SHOP D", "5411"), row("SHOP D", "5411")])))
+    assert res["status"] == "applied"
+    assert "Applied 1 new entry" in res["comment"] and "skipped 1" in res["comment"]
+    assert len(yaml.safe_load(ledger.read_text())["entries"]) == 2
 
 
 def test_conflicting_mcc_not_overwritten(tmp_path):
