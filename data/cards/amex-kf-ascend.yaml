@@ -1,0 +1,68 @@
+# American Express Singapore Airlines KrisFlyer Ascend Credit Card — direct KrisFlyer miles.
+# Extracted 2026-12-31 from the card T&C and the Amex SG exclusions list under
+# data/sources/amex/ (study: studies/market-2026-12/amex-cimb-dcs.md).
+card: amex-kf-ascend
+issuer: American Express
+name: American Express Singapore Airlines KrisFlyer Ascend Credit Card
+kind: points
+point_name: KrisFlyer miles
+source:
+  tnc_url: https://www.americanexpress.com/content/dam/amex/sg/campaigns/pdfs/krisflyer-ascend-credit-card.pdf
+  tnc_version: Revised 1 November 2026
+  exclusion_list_url: https://www.americanexpress.com/content/dam/amex/sg/benefits/amex-sg-exclusions.pdf
+  exclusion_list_version: Updated 21 August 2025
+  product_url: https://www.americanexpress.com/sg/credit-cards/singapore-airlines-krisflyer-ascend-credit-card/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/amex/krisflyer-ascend/amex-krisflyer-ascend-tnc.pdf
+    - data/sources/amex/exclusion-list/amex-sg-exclusions.pdf
+
+period: statement_month
+
+# T&C earn table: 1.5 KrisFlyer miles per S$1 on all other eligible purchases
+# (revised 1 Nov 2026; 1.2 before).
+earn:
+  local_miles_per_dollar: 1.5
+  overseas_miles_per_dollar: 1.5
+  categories:
+    - name: sia_group
+      clause: "T&C Singapore Airlines Group Related Card Transactions"
+      mccs: []                  # merchant list, not MCCs
+      merchants: [SINGAPORE AIRLINES, SINGAPOREAIR, SCOOT, FLYSCOOT, KRISHOP, PELAGO]
+      miles_per_dollar: 2.0
+      condition: "SIA flight bookings from Singapore in SGD (phone, singaporeair.com, app), Scoot, KrisShop, Pelago; excludes Google Pay / Apple Pay; uncapped"
+    - name: grab
+      clause: "T&C Grab Transactions: 1.5 standard + 0.5 bonus (5 bonus miles per complete S$10 block)"
+      mccs: []
+      merchants: [GRAB]
+      miles_per_dollar: 2.0
+      condition: "Grab Singapore transactions on the Grab app, excludes GrabPay top-ups; bonus limited to S$200 spend per calendar month (above S$200 earns 1.5 mpd)"
+  rounding: "T&C: fraction of a mile rounded up from 0.50, down below 0.50 (per transaction or statement not stated)"
+
+cap: none                       # product page: no cap on miles earn; Grab bonus limited to S$200 spend/month (not modelled)
+min_spend: none                 # none to earn miles; vouchers and welcome offers excluded
+
+# Amex SG exclusions list section 1 (Singapore Airlines Credit Cards); no MCC list published.
+exclusions:
+  transaction_types:
+    - charges before Enrolment Date
+    - cash advance; Express Cash; travellers cheques; dishonoured cheques
+    - finance charges; late payment/collection; tax refunds
+    - balance transfers; instalment plans; annual card fees
+    - KrisFlyer miles top-up purchases
+    - SingPost / SAM bill payments
+    - insurance companies (except Amex channel)
+    - SPC petrol stations
+    - public transit incl. BUS/MRT
+    - wallet top-ups incl. GrabPay and ShopeePay (from 30 Sep 2025)
+    - utilities
+    - public hospitals/polyclinics
+    - education and non-profit/charitable donations
+    - merchants excluded at Amex's discretion
+  mccs: []                      # no MCC list published
+
+annual_fee:
+  principal: 397.85             # incl. 9% GST; T&C; no first-year waiver stated for the principal card
+  supplementary: 81.75          # first 2 supplementary waived for the first year (product page)
+  renewal_bonus: "Renewal Miles Redemption Voucher 15,000 KrisFlyer miles from 1 Nov 2026 (T&C)"
+fx_fee: 0.0325                  # Product Highlight Sheet: foreign currency transaction fee 3.25%

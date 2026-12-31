@@ -1,0 +1,64 @@
+# Standard Chartered Visa Infinite Credit Card — 360° Rewards Points rules.
+# Extracted 2026-12-31 from the Visa Infinite T&C, the SC retail transaction
+# exclusions page and the pricing guide under data/sources/sc/ (study:
+# studies/market-2026-12/hsbc-sc.md).
+card: sc-visa-infinite
+issuer: Standard Chartered
+name: Standard Chartered Visa Infinite Credit Card
+kind: points
+point_name: 360° Rewards Points
+source:
+  tnc_url: https://www.sc.com/content/dam/sc/sg/en/documents/sg-vi-tc-full.pdf
+  tnc_version: V.02.2026
+  exclusion_list_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+  exclusion_list_version: MCC list marked effective 3 September 2024
+  product_url: https://www.sc.com/sg/credit-cards/visa-infinite/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/sc/visa-infinite/visa-infinite-terms-and-conditions.pdf
+    - data/sources/sc/retail-transaction-exclusions/retail-transaction-exclusions.html
+    - data/sources/sc/pricing-guide/pricing-guide.html
+
+period: statement_month
+
+# Rewards Promotion cl. 3a/3b: local 1.4 miles/S$ (3.5 points) and overseas
+# 3.0 miles/S$ (7.5 points) only when S$2,000 is spent in the statement cycle;
+# below the minimum the product page rate is 1 mile/S$ (2.5 points). The
+# runtime scores the guaranteed floor; the conditional rates are recorded here.
+earn:
+  local_miles_per_dollar: 1.0
+  overseas_miles_per_dollar: 1.0
+  conditional_rates:
+    local_when_min_spend_met: 1.4   # Rewards Promotion cl. 3a
+    overseas_when_min_spend_met: 3.0  # Rewards Promotion cl. 3b (foreign-currency posted SGD amount, cl. 7)
+  rounding: not_found
+  categories: []
+points_programme:
+  points_per_mile: 2.5          # 25,000 Rewards Points = 10,000 airline miles
+
+cap: none                       # no cap in the T&C
+min_spend:
+  amount: 2000                  # Rewards Promotion cl. 1: per statement cycle
+  period: statement_month
+  counts: "eligible retail transactions; principal + supplementary aggregated (cl. 2); foreign-currency posted SGD amount incl. exchange and commission (cl. 7)"
+
+# Rewards Promotion cl. 6: SC Credit Cards Retail Transaction Exclusions.
+exclusions:
+  transaction_types:
+    - cash advance; Credit Card Funds Transfer; EasyPay instalments; cancelled/voided/refunded/reversed amounts
+    - AXS, SAM or ATM transactions
+    - insurance premiums; billing organisation payments via SC Online Banking/mobile
+    - fees and charges; tax refunds; unposted charges; fraudulent retail transactions
+    - all betting transactions
+    - prepaid-card and e-wallet top-ups (EZ-LINK, FLASHPAY ATU, SimplyGo, TransitLink, PayPal merchant entries)
+  mccs: [4829, 4900, 5047, 5199, 6012, 6050, 6051, 6540, 6211, 6513, 6529, 6530, 6534,
+         7299, 7349, 7511, 7523, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398,
+         8651, 8661, 8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 2.5          # 25,000 Rewards Points = 10,000 airline miles (product page)
+
+annual_fee:
+  principal: 599.50             # incl. GST; T&C cl. 6; pricing guide; "strictly not waivable"
+  renewal_bonus: "50,000 Rewards Points = 20,000 KrisFlyer Miles on anniversary and fee payment (cl. 6)"
+fx_fee: 0.035                   # pricing guide "Foreign Currency Transactions"

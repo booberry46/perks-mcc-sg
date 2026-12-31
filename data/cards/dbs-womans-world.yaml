@@ -1,0 +1,129 @@
+# DBS Woman's World Card (Mastercard) — DBS Points rules.
+# Extracted 2026-12-31 from the Woman's Card T&C and the DBS Rewards Programme
+# T&C under data/sources/dbs/ (study: studies/market-2026-12/dbs-posb.md).
+card: dbs-womans-world
+issuer: DBS
+name: DBS Woman's World Card (Mastercard)
+kind: points
+point_name: DBS Points
+source:
+  tnc_url: https://www.dbs.com.sg/iwov-resources/media/pdf/cards/dbs-womans-card-tnc.pdf
+  tnc_version: Updated 5 November 2026
+  rewards_tnc_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf
+  rewards_tnc_version: Last Updated September 2026
+  product_url: https://www.dbs.com.sg/personal/cards/credit-cards/dbs-woman-mastercard-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/dbs/womans-world/dbs-womans-card-tnc.pdf
+    - data/sources/dbs/rewards-programme/rewards_programme_tnc.pdf
+    - data/sources/dbs/card-agreement/dbs-agreement-2019.pdf
+
+period: calendar_month
+
+# cl. 16: base 1X = 1 DBS Point per S$5 (0.2 pt/S$1); 1 DBS Point = 2 miles
+# (Altitude T&C cl. 12 / Rewards T&C conversion 5,000 points = 10,000 miles).
+# Online 10X = 2 DBS Points/S$1 = 4 miles/S$1, capped on the first S$1,000 of
+# online spend per calendar month (cl. 19c). Online is a channel flag set by
+# the merchant/acquirer (cl. 11, 13) and is not shown on a statement.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 1.2   # 3X overseas: 1 base + 2X bonus (cl. 16, 18)
+  categories:
+    - name: online_local
+      clause: "cl. 16, 19: additional 9X DBS Points per S$5 (total 10X = 2 DBS Points/S$1 = 4 miles/S$1)"
+      mccs: []                  # not a positive MCC list; the trigger is the online channel flag
+      merchants: [LAZADA, IHERB, TIKTOK, NETFLIX, SPOTIFY]  # study's proxy set for online rows
+      miles_per_dollar: 4.0
+      condition: "cl. 11/13: online channel flag; cap first S$1,000 online spend per calendar month (cl. 19c); merchant list is the study proxy, not a T&C list"
+    - name: online_overseas
+      clause: "cl. 16: 1 base + 2X overseas + 7X online = 10X = 4 miles/S$1"
+      mccs: []
+      miles_per_dollar: 4.0
+      note: "online transactions posted in foreign currency; not modelled separately (no currency field)"
+  rounding: "cl. 17b/18b/19b: per transaction, amount / S$5 x multiplier, rounded down"
+points_programme:
+  base_points_per_5_sgd: 1      # cl. 16 table
+  online_bonus_points_per_5_sgd: 9   # cl. 16, 19
+  overseas_bonus_points_per_5_sgd: 2 # cl. 16, 18
+  miles_per_point: 2.0          # Rewards T&C conversion: 5,000 DBS Points = 10,000 miles
+
+cap:
+  bonus_miles_per_calendar_month: 3600   # cl. 19c: first S$1,000 online spend x 3.6 bonus miles/S$
+  overseas_bonus: uncapped      # cl. 18
+  base: uncapped                # cl. 17
+min_spend: none                 # no minimum-spend clause in the Woman's Card T&C
+
+exclusions:
+  transaction_types:
+    - "cl. 11: Table 1 MCCs below and Table 2 merchant terms (AMAZE, AXS, AXS BizPay, AXS PTE LTD, BAGUS, CANTINE, CARDUP, EZ-LINK/EZLINK, FAVE ECARD, FAVEPAY, IPAYMY, KASHMI, MATCHMOVE PAY, MONEYBOOKERS, OANDA, PAYEER, RAZERPAY, SAM, SAM PAYMENTS, SEDAP, SGEBIZ, SHOPEEPAY, SINGTEL DASH, SKRILL, SMOOVPAY, TRANSIT, TRANSIT 3, YOUTRIP, crypto exchanges)"
+    - "cl. 11: online banking, telephone/mail order, IPP, MP3, interest, finance charges, cash advances, balance transfer, smart cash, DBS fees"
+    - "DBS Rewards T&C cl. 2.8 applies to all DBS Points"
+  mccs:
+    - 0763
+    - 4784
+    - 4829
+    - 4900
+    - 5047
+    - 5199
+    - 5960
+    - 5993
+    - 6010
+    - 6011
+    - 6012
+    - 6050
+    - 6051
+    - 6211
+    - 6300
+    - 6381
+    - 6399
+    - 6513
+    - 6529
+    - 6530
+    - 6534
+    - 6540
+    - 7261
+    - 7276
+    - 7311
+    - 7322
+    - 7339
+    - 7349
+    - 7372
+    - 7375
+    - 7393
+    - 7399
+    - 7511
+    - 7523
+    - 7995
+    - 8062
+    - 8111
+    - 8211
+    - 8220
+    - 8241
+    - 8244
+    - 8249
+    - 8299
+    - 8398
+    - 8651
+    - 8661
+    - 8699
+    - 8911
+    - 8931
+    - 8999
+    - 9211
+    - 9222
+    - 9223
+    - 9311
+    - 9399
+    - 9402
+    - 9405
+
+redemption:
+  points_per_mile: 0.5          # 5,000 DBS Points = 10,000 miles
+  admin_fee_sgd: 27.25          # per conversion incl GST (Rewards T&C cl. 10.3)
+  points_expiry: "1 year from earned date (Rewards T&C cl. 2.12)"
+
+annual_fee:
+  principal: 196.20
+  supplementary: 98.10
+  waiver: "none stated for Woman's World on the product page"
+fx_fee: 0.0325                  # DBS Credit Card Agreement cl. 9.1.5; not offset

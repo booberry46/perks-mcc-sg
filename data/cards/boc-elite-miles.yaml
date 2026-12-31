@@ -1,0 +1,53 @@
+# BOC Elite Miles World Mastercard — BOC Bonus Points rules.
+# Extracted 2026-12-31 from the BOC Elite Miles T&C under
+# data/sources/boc/elite-miles/ (mentioned in studies/max-miles-2026-12.md and
+# studies/market-2026-12/amex-cimb-dcs.md "Other issuers"; not in the market
+# study's miles table because annual fee and caps were not read).
+card: boc-elite-miles
+issuer: Bank of China (Singapore)
+name: BOC Elite Miles World Mastercard
+kind: points
+point_name: BOC Bonus Points
+source:
+  tnc_url: http://www.bankofchina.com/sg/bocinfo/bi5/201810/P020250701406428156884.pdf
+  tnc_version: With effect from 1 July 2025 (v202505)
+  product_url: https://www.bankofchina.com/sg/bcservice/bc1/201909/t20190903_16537165.html
+  fetched: 2026-12-28
+  snapshots:
+    - data/sources/boc/elite-miles/boc-elite-miles-tnc-20250701.pdf
+
+period: transaction
+
+# cl. 2.1 table: 7 BOC Bonus Points per S$1 Local Spend = 1.4 miles;
+# 14 BOC Bonus Points per S$1 Overseas Spend = 2.8 miles.
+# cl. 3.3: 50,000 BOC Bonus Points = 10,000 KrisFlyer miles -> 5 points per mile.
+earn:
+  local_miles_per_dollar: 1.4
+  overseas_miles_per_dollar: 2.8
+  rounding: "cl. 2.7: calculated on the posted transaction amount (no rounding rule quoted)"
+  categories: []
+points_programme:
+  local_points_per_dollar: 7     # cl. 2.1
+  overseas_points_per_dollar: 14 # cl. 2.1
+  points_per_mile: 5.0           # cl. 3.3: 50,000 BOC Bonus Points = 10,000 KrisFlyer miles
+
+cap: none                       # no cap clause found in the T&C snapshot
+min_spend: none
+
+# cl. 2.2 exclusions.
+exclusions:
+  transaction_types:
+    - "cl. 2.2(a): interest charges, annual fees, late payment charges, GST, cash advances, fund transfers, instalment payment plans, tax payment plans, unposted/cancelled/disputed/refunded transactions, all fees"
+    - "cl. 2.2(b) merchant examples: AXS, EZ Link, eNETS, MatchMove Pay, NETS FlashPay, SAM, SingTel Dash, TransitLink, YouTrip, Grab wallet top-ups, ShopeePay top-ups, CardUp, ipaymy, money transfer services (MoneyGram, Western Union, Wise, WorldRemit), brokerages, insurers, hospitals, schools, government agencies, SP Services"
+  mccs: [4829, 4900, 5199, 5960, 5965, 5993, 6010, 6011, 6012, 6050, 6051, 6211,
+         6300, 6381, 6399, 6513, 6529, 6530, 6534, 6540, 7349, 7511, 7523, 7995,
+         8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398, 8651, 8661, 8699, 8999,
+         9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 5.0          # cl. 3.3: 50,000 BOC Bonus Points = 10,000 KrisFlyer miles (KrisFlyer only)
+  transfer_fee: "S$30.56 incl. GST per transfer (cl. 3.6); blocks of 10,000 KrisFlyer miles, max 10 blocks per transfer (cl. 3.2); 14-21 working days (cl. 3.7)"
+  points_expiry: "annual accumulation, valid 12 to 24 months (cl. 2.6)"
+
+annual_fee:
+  principal: unknown            # not in the T&C snapshot; product page not fetched

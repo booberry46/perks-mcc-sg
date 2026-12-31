@@ -1,0 +1,73 @@
+# UOB PRVI Miles Card (Visa / World Mastercard / American Express) — UOB UNI$ rules.
+# Extracted 2026-12-31 from the PRVI Miles T&C and the UOB general card
+# information PDF under data/sources/uob/ (study: studies/market-2026-12/uob.md).
+card: uob-prvi-miles
+issuer: UOB
+name: UOB PRVI Miles Card
+kind: points
+point_name: UOB UNI$
+source:
+  tnc_url: https://www.uob.com.sg/assets/pdfs/terms-and-conditions-governing-uob-prvi-miles-card.pdf
+  tnc_version: 6 November 2026 (Ver 3.6)
+  product_url: https://www.uob.com.sg/personal/cards/travel/prvi-miles-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/uob/prvi-miles-card/terms-and-conditions-governing-uob-prvi-miles-card.pdf
+    - data/sources/uob/general-card-info/gen-info-cards.pdf
+
+period: transaction
+
+# cl. 1(vii): UNI$3.5 per S$5 local = 1.4 miles/S$ (UNI$1 = 2 miles).
+# cl. 1(ix): UNI$6 per S$5 overseas = 2.4 miles/S$. cl. 1(x): UNI$7.5 per S$5
+# in IDR/MYR/THB/VND = 3.0 miles/S$.
+earn:
+  local_miles_per_dollar: 1.4
+  overseas_miles_per_dollar: 2.4
+  categories:
+    - name: regional_currency_spend
+      clause: "cl. 1(x): UNI$7.5 per S$5 = 3 miles/S$ in IDR, MYR, THB or VND with payment gateway in the matching country"
+      mccs: []                  # currency/gateway condition; not in the ledger
+      miles_per_dollar: 3.0
+      note: "currency and gateway not in the ledger; not scored"
+  promotions:                   # Expedia / Agoda site promos and Amex-only bonuses; not scored
+    - name: expedia_prvi_site
+      clause: "cl. 2(i): UNI$20 per S$5 = 8 miles/S$ on hotels/activities; UNI$7.5 per S$5 = 3 miles/S$ on flights"
+      condition: "expedia.com.sg/prvimiles, paid upfront, booking 1 Apr 2026 - 31 Mar 2027"
+    - name: agoda_prvi_site
+      clause: "cl. 2(ii): up to UNI$20 per S$5 = 8 miles/S$"
+      condition: "prepaid hotel bookings via agoda.com/prvimiles; bookings till 15 Aug 2027, stay till 15 Nov 2027"
+    - name: amex_loyalty_miles
+      clause: "cl. 1(xi): UNI$10,000 = 20,000 miles (Amex only)"
+      condition: "spend S$50,000 in membership year (S$80,000 for Amex approved on/after 1 Aug 2026)"
+    - name: amex_quarterly_overseas_bonus
+      clause: "cl. 4: UNI$2,500 = 5,000 bonus miles (Amex only)"
+      condition: "from 1 Jul 2026: >= S$8,000 overseas in-person spend per calendar quarter"
+  rounding: "cl. 1(iv): UNI$ calculated on the transaction amount and rounded down to the nearest UNI$ per transaction"
+points_programme:
+  local_uni_dollars_per_5_sgd: 3.5     # cl. 1(vii)
+  overseas_uni_dollars_per_5_sgd: 6    # cl. 1(ix)
+  regional_uni_dollars_per_5_sgd: 7.5  # cl. 1(x)
+  miles_per_uni_dollar: 2.0
+
+cap: none                       # no cap stated for base or overseas/regional earn; promos individually capped
+min_spend: none                 # none for card earn
+
+# cl. 1(ii) exclusions.
+exclusions:
+  transaction_types:
+    - "cl. 1(ii): NETS, 0% IPP, SmartPay, personal loan, balance/fund transfers, cash advances, fees, interest, finance/late charges, annual fee, reversals, other financial charges"
+    - bill payment, top-ups, prepaid accounts; SPC (except Amex) and Shell stations (cl. 1(ii)(d))
+    - "descriptions: AXS*, AMAZE*, EZ LINK*, FlashPay ATU*, MB * MONEYBOOKERS.COM, NETS VCASHCARD*, OANDA*, PAYPAL*, Saxo, SKR*, SKYFX.COM*, TRANSIT*, WWW.IGMARKETS, IPAYMY*, RWS-LEVY*, SMOOVE PAY*, SINGPOST-SAM*, RazerPay*, NORWDS*"
+  mccs: [4829, 4900, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         6529, 6530, 6534, 6540, 7349, 7511, 7523, 7995, 8062, 8211, 8220, 8241,
+         8244, 8249, 8299, 8398, 8661, 8651, 8699, 8999, 9211, 9222, 9223, 9311,
+         9402, 9405, 9399]
+
+redemption:
+  miles_per_uni_dollar: 2.0     # cl. 1(i): UNI$1 = 2 miles; conversion fee applies per conversion
+
+annual_fee:
+  principal: 261.60             # product page "Fees": principal card S$261.60 yearly (incl. GST)
+  supplementary: "first free; S$130.80 yearly subsequent (product page)"
+  waiver: "first year card fee waiver (product page); Amex only: waiver if spend S$50,000+ upon card anniversary (cl. 1(xii))"
+fx_fee: 0.0325                  # cl. 5: 3.25% foreign currency factor (Amex retains 1.25%, MC/Visa 1%)

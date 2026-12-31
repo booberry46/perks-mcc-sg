@@ -1,0 +1,65 @@
+# Standard Chartered Beyond Credit Card — 360° Rewards Points rules.
+# Extracted 2026-12-31 from the Beyond T&C web page, the SC retail transaction
+# exclusions page and the pricing guide under data/sources/sc/ (study:
+# studies/market-2026-12/hsbc-sc.md).
+card: sc-beyond
+issuer: Standard Chartered
+name: Standard Chartered Beyond Credit Card
+kind: points
+point_name: 360° Rewards Points
+source:
+  tnc_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  tnc_version: not stated on page (fetched 2026-12-26)
+  exclusion_list_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+  exclusion_list_version: MCC list marked effective 3 September 2024
+  product_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/sc/beyond/beyond-credit-card-terms-and-conditions.html
+    - data/sources/sc/retail-transaction-exclusions/retail-transaction-exclusions.html
+    - data/sources/sc/pricing-guide/pricing-guide.html
+
+period: statement_month
+
+# Section 2 table: 3.75 points/S$ local = 1.5 miles; 7.5 points/S$ overseas
+# = 3.0 miles. Priority Banking (S$200,000 AUM) adds +1.25 points/S$ on local
+# and foreign; Priority Private / Private Banking (S$1.5m AUM) adds more.
+earn:
+  local_miles_per_dollar: 1.5
+  overseas_miles_per_dollar: 3.0
+  relationship_rates:           # conditional on AUM; not scored by the general evaluator
+    priority_banking_local: 2.0     # 5.0 points/S$ (S$200,000 AUM)
+    priority_banking_overseas: 3.5  # 8.75 points/S$
+    priority_private_local: 2.0     # 5.0 points/S$ (S$1.5m AUM)
+    priority_private_overseas: 4.0  # 10.0 points/S$
+    priority_private_overseas_dining: 8.0  # 20.0 points/S$, MCC 5811/5812/5813/5814 outside Singapore
+  rounding: not_found
+  categories: []
+points_programme:
+  local_points_per_dollar: 3.75   # Section 2 table
+  overseas_points_per_dollar: 7.5 # Section 2 table
+  points_per_mile: 2.5            # 25,000 points = 10,000 miles
+
+cap: none                       # no cap in the T&C
+min_spend: none
+
+# Section 2: SC Credit Cards Retail Transaction Exclusions.
+exclusions:
+  transaction_types:
+    - cash advance; Credit Card Funds Transfer; EasyPay instalments; cancelled/voided/refunded/reversed amounts
+    - AXS, SAM or ATM transactions
+    - insurance premiums; billing organisation payments via SC Online Banking/mobile
+    - fees and charges; tax refunds; unposted charges; fraudulent retail transactions
+    - all betting transactions
+    - prepaid-card and e-wallet top-ups (EZ-LINK, FLASHPAY ATU, SimplyGo, TransitLink, PayPal merchant entries)
+  mccs: [4829, 4900, 5047, 5199, 6012, 6050, 6051, 6540, 6211, 6513, 6529, 6530, 6534,
+         7299, 7349, 7511, 7523, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398,
+         8651, 8661, 8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 2.5          # 25,000 points = 10,000 miles
+
+annual_fee:
+  principal: 1635.00            # incl. 9% GST; pricing guide (T&C Section 1: S$1,500 excl. GST); "strictly not waivable"
+  supplementary: 0
+fx_fee: 0.035                   # pricing guide "Foreign Currency Transactions"

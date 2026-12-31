@@ -63,6 +63,11 @@ def norm_exclusions(card: dict) -> dict:
     }
 
 
+def as_dict(value) -> dict:
+    """Card YAMLs write `cap: none` / `min_spend: none` as prose; treat non-mappings as empty."""
+    return value if isinstance(value, dict) else {}
+
+
 def norm_card(card: dict) -> dict:
     cid = card["card"]
     out = {
@@ -77,7 +82,7 @@ def norm_card(card: dict) -> dict:
         "points_per_mile": None,
         "alt": None,
         "bonus_cap": None,
-        "min_spend": float((card.get("min_spend") or {}).get("amount", 0) or 0) or None,
+        "min_spend": float(as_dict(card.get("min_spend")).get("amount", 0) or 0) or None,
         "rounding": "none",
         "bonus": [],
         "tiers": None,
@@ -107,7 +112,7 @@ def norm_card(card: dict) -> dict:
         if "base_points_per_dollar" in earn:
             base = float(earn["base_points_per_dollar"])
             eligible = float(earn["eligible_points_per_dollar"])
-            red = card.get("redemption") or {}
+            red = as_dict(card.get("redemption"))
             eff = red.get("effective_miles_per_dollar") or {}
             # Best headline conversion: KrisFlyer where both exist (matches the study).
             per_mile = 3.0 if "eligible_krisflyer" in eff else 2.5
@@ -135,15 +140,27 @@ def norm_card(card: dict) -> dict:
                     "shopping", "extra_points", eligible - base, mcc_block["list"],
                     condition=str(mcc_block.get("note", ""))))
         else:
-            # Citi PremierMiles: direct Citi Miles per dollar, local rate (overseas not visible on statement).
+            # Direct-miles cards (and Citi PremierMiles): earn is stored in effective
+            # miles per S$, so the runtime shape is one "point" per mile.
+            base = float(earn.get("local_miles_per_dollar", earn.get("base_miles_per_dollar", 1.2)))
             out.update({
                 "kind": "points",
                 "unit": "miles",
                 "base_rate": None,
-                "base_points": float(earn.get("local_miles_per_dollar", 1.2)),
+                "base_points": base,
                 "points_per_mile": 1.0,
-                "rounding": "txn_floor",
+                "rounding": "month_floor" if "per calendar month" in str(earn.get("rounding", "")) else "txn_floor",
             })
+            cap = as_dict(card.get("cap"))
+            for key in ("bonus_miles_per_calendar_month", "bonus_miles_per_statement_month"):
+                if key in cap:
+                    out["bonus_cap"] = float(cap[key])
+            for cat in earn.get("categories") or []:
+                extra = float(cat.get("miles_per_dollar", 0)) - base
+                if extra > 0:
+                    out["bonus"].append(norm_bonus(
+                        cat["name"], "extra_points", extra, cat.get("mccs"), cat.get("merchants"),
+                        condition=cat.get("condition") or cat.get("note")))
         return out
 
     # Cashback card in the bonus_categories shape (OCBC 365).

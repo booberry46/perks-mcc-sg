@@ -1,0 +1,92 @@
+# UOB Lady's Card — UOB UNI$ rules.
+# Extracted 2026-12-31 from the Lady's Cards T&C and the UOB general card
+# information PDF under data/sources/uob/ (study: studies/market-2026-12/uob.md).
+card: uob-ladys
+issuer: UOB
+name: UOB Lady's Card
+kind: points
+point_name: UOB UNI$
+source:
+  tnc_url: https://www.uob.com.sg/assets/pdfs/ladys-cards-tcs.pdf
+  tnc_version: August 2025 (Version 1.1)
+  product_url: https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/uob/ladys-card/ladys-cards-tcs.pdf
+    - data/sources/uob/general-card-info/gen-info-cards.pdf
+
+period: calendar_month
+
+# cl. 2b: UNI$1 per S$5 = 0.4 miles/S$ (UNI$1 = 2 miles, cl. 3).
+# cl. 2c, 4a: 9X Bonus UNI$ per S$5 on ONE selected preferred rewards category
+# -> 10X = 4 miles/S$. cl. 6a: bonus cap 1,800 UNI$ = S$1,000 in the category
+# per calendar month. All six categories are listed; the shared monthly bonus
+# cap is what the evaluator applies.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 0.4
+  selection: "cl. 4a: select 1 category from Schedule 1; register at uob.com.sg/ladys-enrol; can change each quarter (cl. 5); no minimum spend"
+  categories:
+    - name: beauty_wellness
+      clause: "Schedule 1"
+      mccs: [5912, 5977, 7230, 7231, 7298, 7297]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: dining
+      clause: "Schedule 1"
+      mccs: [5811, 5812, 5814, 5499]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: entertainment
+      clause: "Schedule 1"
+      mccs: [5813, 7832, 7922]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: family
+      clause: "Schedule 1"
+      mccs: [5411, 5641]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: fashion
+      clause: "Schedule 1"
+      mccs: [5311, 5611, 5621, 5631, 5651, 5655, 5661, 5691, 5699, 5948]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: transport
+      clause: "Schedule 1"
+      mccs: [4111, 4121, 4789, 5541, 5542]
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a)"
+    - name: travel
+      clause: "Schedule 1: major airlines/hotels whose main business is flights/hotels, incl. card-not-present"
+      mccs: []                  # merchant type, not MCCs
+      miles_per_dollar: 4.0
+      condition: "one selected category per quarter (cl. 4a); not modelled per MCC"
+  rounding: not_found           # T&C awards per S$5 block (cl. 2b-2c) but states no per-transaction rounding rule
+points_programme:
+  base_uni_dollars_per_5_sgd: 1      # cl. 2b
+  bonus_uni_dollars_per_5_sgd: 9     # cl. 2c
+  miles_per_uni_dollar: 2.0          # cl. 3
+
+cap:
+  bonus_miles_per_calendar_month: 3600   # cl. 6a: 1,800 bonus UNI$ = S$1,000 spend in the category = 3,600 miles
+min_spend: none                 # no minimum spend (product page: "with no minimum spend required")
+
+# cl. 32, 34, 35 exclusions.
+exclusions:
+  transaction_types:
+    - "cl. 32: bill payment, NETS, 0% IPP, SmartPay, personal loans, online money transfers, balance/fund transfers, cash advances, fees, interest, finance and late charges, annual fee, reversals, void, chargebacks, prepaid top-ups, brokerage/securities, gambling/trading, LuxePay, UOB Payment Facility"
+    - "cl. 35 descriptions: AXS*, AMAZE*, EZ LINK*, FlashPay*, PayPal*, YouTrip, IPAYMY*, RWS-LEVY*, SMOOVE PAY*, SINGPOST-SAM*, RazerPay*, NORWDS*, OANDA*, PLUS500*, SKRILL, Saxo, City Index, TRANSIT*"
+  mccs: [4900, 4829, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6529, 6530, 6534,
+         7511, 6211, 6300, 6513, 6540, 7349, 7523, 7995, 8062, 8211, 8220, 8241,
+         8244, 8249, 8299, 8398, 8651, 8661, 8699, 8999, 9211, 9222, 9223, 9311,
+         9399, 9402, 9405]
+
+redemption:
+  miles_per_uni_dollar: 2.0     # cl. 3: UNI$1 = 2 miles, blocks of 10,000 miles, KrisFlyer or Asia Miles
+
+annual_fee:
+  principal: 196.20             # cl. 27 table; product page
+  supplementary: "first free; 2nd at S$98.10 (cl. 27)"
+  waiver: "first year only (cl. 27)"
+fx_fee: 0.0325                  # General Information on UOB Credit Cards: non-SGD admin fee 3.25% (Mastercard retains 1%)

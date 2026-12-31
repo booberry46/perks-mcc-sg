@@ -1,0 +1,79 @@
+# Standard Chartered Journey Credit Card — 360° Rewards Points rules.
+# Extracted 2026-12-31 from the Journey T&C, the SC retail transaction
+# exclusions page and the pricing guide under data/sources/sc/ (study:
+# studies/market-2026-12/hsbc-sc.md).
+card: sc-journey
+issuer: Standard Chartered
+name: Standard Chartered Journey Credit Card
+kind: points
+point_name: 360° Rewards Points
+source:
+  tnc_url: https://av.sc.com/sg/content/docs/sg-journey-credit-card-terms-and-conditions.pdf
+  tnc_version: V.062025
+  exclusion_list_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+  exclusion_list_version: MCC list marked effective 3 September 2024
+  product_url: https://www.sc.com/sg/credit-cards/journey-credit-card/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/sc/journey/journey-credit-card-terms-and-conditions.pdf
+    - data/sources/sc/retail-transaction-exclusions/retail-transaction-exclusions.html
+    - data/sources/sc/pricing-guide/pricing-guide.html
+
+period: statement_month
+
+# cl. 19: 3 points/S$ local = 1.2 KrisFlyer miles; 5 points/S$ overseas = 2.0
+# miles. cl. 20: additional 4.5 points/S$ on the three online categories ->
+# 7.5 points/S$ = 3.0 miles. 2.5 points = 1 mile.
+earn:
+  local_miles_per_dollar: 1.2
+  overseas_miles_per_dollar: 2.0
+  categories:
+    - name: transport_online
+      clause: "cl. 20-22: additional 4.5 points/S$ (total 7.5 points = 3.0 miles/S$) on online, SGD transactions"
+      mccs: [4111, 4121, 4411, 4789]
+      miles_per_dollar: 3.0
+      condition: "online transactions charged in SGD; merchant must be classified online by Visa"
+    - name: food_delivery_online
+      clause: "cl. 20-22: additional 4.5 points/S$ (total 7.5 points = 3.0 miles/S$)"
+      mccs: [5814, 5811, 5812]
+      miles_per_dollar: 3.0
+      condition: "online, SGD"
+    - name: groceries_online
+      clause: "cl. 20-22: additional 4.5 points/S$ (total 7.5 points = 3.0 miles/S$)"
+      mccs: [5411, 5462, 5499, 5921]
+      miles_per_dollar: 3.0
+      condition: "online, SGD"
+  rounding: not_found           # T&C gives points per S$ without stating a rounding rule
+points_programme:
+  base_points_per_dollar: 3     # cl. 19
+  overseas_points_per_dollar: 5 # cl. 19
+  bonus_points_per_dollar: 4.5  # cl. 20
+  points_per_mile: 2.5          # 25,000 points = 10,000 KrisFlyer miles
+
+cap:
+  bonus_miles_per_statement_month: 1800   # cl. 23: cap of 4,500 Rewards Points per statement month (= S$1,000 spend)
+  base_points: uncapped
+min_spend: none                 # no minimum spend in the T&C
+
+# cl. 27: SC Credit Cards Retail Transaction Exclusions.
+exclusions:
+  transaction_types:
+    - cash advance; Credit Card Funds Transfer; EasyPay instalments; cancelled/voided/refunded/reversed amounts
+    - AXS, SAM or ATM transactions
+    - insurance premiums; billing organisation payments via SC Online Banking/mobile
+    - fees and charges; tax refunds; unposted charges; fraudulent retail transactions
+    - all betting transactions
+    - prepaid-card and e-wallet top-ups (EZ-LINK, FLASHPAY ATU, SimplyGo, TransitLink, PayPal merchant entries)
+  mccs: [4829, 4900, 5047, 5199, 6012, 6050, 6051, 6540, 6211, 6513, 6529, 6530, 6534,
+         7299, 7349, 7511, 7523, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398,
+         8651, 8661, 8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 2.5          # 25,000 points = 10,000 KrisFlyer miles
+  transfer_fee: "S$27.25 incl. GST for KrisFlyer miles (pricing guide)"
+
+annual_fee:
+  principal: 196.20             # incl. 9% GST; product page / pricing guide (T&C cl. 4 says S$180 excl. GST - conflict recorded)
+  first_year_waived: true       # product page; pricing guide
+  renewal_bonus: "25,000 points = 10,000 KrisFlyer miles on anniversary and fee payment; reversed if fee waived (cl. 5)"
+fx_fee: 0.035                   # pricing guide "Foreign Currency Transactions"

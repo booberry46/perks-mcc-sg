@@ -1,0 +1,72 @@
+# Standard Chartered Rewards+ Credit Card — 360° Rewards Points rules.
+# Extracted 2026-12-31 from the Rewards+ T&C, the SC retail transaction
+# exclusions page and the pricing guide under data/sources/sc/ (study:
+# studies/market-2026-12/hsbc-sc.md).
+card: sc-rewards-plus
+issuer: Standard Chartered
+name: Standard Chartered Rewards+ Credit Card
+kind: points
+point_name: 360° Rewards Points
+source:
+  tnc_url: https://www.sc.com/content/dam/sc/sg/en/documents/sg-rewards-full-tcs-final.pdf
+  tnc_version: V.062025
+  exclusion_list_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+  exclusion_list_version: MCC list marked effective 3 September 2024
+  product_url: https://www.sc.com/sg/credit-cards/rewards-plus-credit-card/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/sc/rewards-plus/rewards-plus-terms-and-conditions.pdf
+    - data/sources/sc/retail-transaction-exclusions/retail-transaction-exclusions.html
+    - data/sources/sc/pricing-guide/pricing-guide.html
+
+period: statement_month
+
+# cl. 6: 1 point/S$ = 0.4 miles on all qualifying transactions.
+# cl. 5: +4 points/S$ on dining in Singapore -> 5 points/S$ = 2 miles.
+# cl. 6b: +9 points/S$ on foreign-currency transactions -> 10 points = 4 miles.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 4.0
+  categories:
+    - name: dining_sgd
+      clause: "cl. 5: additional 4 points/S$ (total 5 points/S$ = 2 miles)"
+      mccs: [5811, 5812, 5813, 5814]
+      miles_per_dollar: 2.0
+      condition: "dining establishments in Singapore, SGD; local hotel restaurants, bakeries and supermarkets not under these MCCs do not qualify"
+    - name: foreign_currency
+      clause: "cl. 6b: additional 9 points/S$ (total 10 points/S$ = 4 miles)"
+      mccs: []                  # currency not in the ledger; not modelled per MCC
+      miles_per_dollar: 4.0
+      note: "any transaction charged in a currency other than SGD; earns despite the FX fee"
+  rounding: not_found
+points_programme:
+  base_points_per_dollar: 1     # cl. 6
+  dining_bonus_points_per_dollar: 4  # cl. 5
+  foreign_bonus_points_per_dollar: 9  # cl. 6b
+  points_per_mile: 2.5          # 25,000 points = 10,000 miles
+
+cap:
+  bonus_points_per_card_year: 20000   # cl. 7: cap on additional points per card year (not modelled: the evaluator caps per calendar month)
+  base_points: uncapped
+min_spend: none
+
+# cl. 8: SC Credit Cards Retail Transaction Exclusions.
+exclusions:
+  transaction_types:
+    - cash advance; Credit Card Funds Transfer; EasyPay instalments; cancelled/voided/refunded/reversed amounts
+    - AXS, SAM or ATM transactions
+    - insurance premiums; billing organisation payments via SC Online Banking/mobile
+    - fees and charges; tax refunds; unposted charges; fraudulent retail transactions
+    - all betting transactions
+    - prepaid-card and e-wallet top-ups (EZ-LINK, FLASHPAY ATU, SimplyGo, TransitLink, PayPal merchant entries)
+  mccs: [4829, 4900, 5047, 5199, 6012, 6050, 6051, 6540, 6211, 6513, 6529, 6530, 6534,
+         7299, 7349, 7511, 7523, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398,
+         8651, 8661, 8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 2.5          # 25,000 points = 10,000 miles
+
+annual_fee:
+  principal: 196.20             # incl. 9% GST; product page; pricing guide
+  first_year_waived: true
+fx_fee: 0.035                   # pricing guide "Foreign Currency Transactions"

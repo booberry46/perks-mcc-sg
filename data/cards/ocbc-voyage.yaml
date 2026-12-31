@@ -1,0 +1,53 @@
+# OCBC VOYAGE Credit Card — VOYAGE Miles rules.
+# Extracted 2026-12-31 from the VOYAGE programme T&C under data/sources/ocbc/
+# and the product page (study: studies/market-2026-12/ocbc-trust.md).
+# NOTE: the T&C snapshot is the June 2024 version (wef 1 Mar 2024); the live
+# T&C URL could not be downloaded. Rates may lag the live product.
+card: ocbc-voyage
+issuer: OCBC
+name: OCBC VOYAGE Credit Card
+kind: points
+point_name: VOYAGE Miles
+source:
+  tnc_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-the-voyage-creditcard-programme-wef-1mar24.pdf
+  tnc_version: Updated as of June 2024 (file name wef 1 Mar 2024)
+  product_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/ocbc/voyage-card/tncs-governing-the-voyage-creditcard-programme-wef-1mar24.pdf
+
+period: transaction
+
+# cl. 1.1.2: 6.5 VOYAGE Miles per S$5 local = 1.3/S$; cl. 1.1.1: 11 per S$5
+# overseas (foreign currency) = 2.2/S$; overseas charged in SGD = 1.3/S$;
+# cl. 1.1.3: AXS Pay+Earn 1/S$. Premier / PPC / BOS tiers earn 1.6 local / 2.3 overseas.
+earn:
+  local_miles_per_dollar: 1.3
+  overseas_miles_per_dollar: 2.2
+  rounding: "cl. 1.1.6, 1.3: per block of S$5 per transaction, amount rounded down; transactions not combined"
+  categories: []
+
+cap: none                       # no cap stated
+min_spend: none                 # product page: no minimum spending requirements
+
+# cl. 1.4 exclusions.
+exclusions:
+  transaction_types:
+    - fees, interest, late charges, balance transfer, cash-on-instalment, instalment plans, cash advances, money transfers, traveller cheques, securities brokerage, recurring utilities/telco
+    - "transport MCC 4111/4121/4131 excluded except Grab Transport, Gojek, licensed taxis (cl. 1.4.9)"
+    - "prepaid/payment providers excluded, AXS Pay+Earn excepted (cl. 1.4.10)"
+    - "professional services providers excluded (cl. 1.4.11)"
+    - "private hospitals still earn (cl. 1.4.8)"
+  mccs: [4784, 4829, 4900, 5047, 5199, 5960, 5993, 6010, 6012, 6051, 6211, 6300,
+         6513, 6540, 7349, 7523, 7995, 8062, 8211, 8220, 8241, 8244, 8249, 8299,
+         8398, 8651, 8661, 8675, 8699, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 1.0          # VOYAGE Miles to KrisFlyer 1:1 (product page)
+  points_expiry: none           # cl. 1.2
+  notes: "9 partners (cl. 4.1-4.2); admin fee S$25"
+
+annual_fee:
+  principal: 498.00             # incl. GST, charged on approval and renewal, not waivable (product page; cl. 1.10); 15,000 VOYAGE Miles when paid
+  supplementary: 191.00
+fx_fee: unknown                 # not in fetched docs

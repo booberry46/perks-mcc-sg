@@ -1,0 +1,109 @@
+# HSBC TravelOne Credit Card — HSBC Reward Points rules.
+# Extracted 2026-12-31 from the TravelOne Reward Points Programme T&C and the
+# shared HSBC Rewards Programme T&C under data/sources/hsbc/ (study:
+# studies/market-2026-12/hsbc-sc.md, "HSBC TravelOne").
+card: hsbc-travelone
+issuer: HSBC
+name: HSBC TravelOne Credit Card
+kind: points
+point_name: HSBC Reward Points
+source:
+  tnc_url: https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/credit-cards/travelone/credit-card-reward-points-programme-terms-and-conditions.pdf
+  tnc_version: Effective 31 March 2025
+  rewards_tnc_url: https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/credit-cards/rewards/terms-and-conditions-wef-2025.pdf
+  rewards_tnc_version: Effective 31 March 2025
+  product_url: https://www.hsbc.com.sg/credit-cards/products/travelone/
+  redemption_url: https://www.hsbc.com.sg/credit-cards/products/travelone/rewards/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/hsbc/travelone/travelone-reward-points-programme-terms-and-conditions.pdf
+    - data/sources/hsbc/rewards-programme/terms-and-conditions-wef-2025.pdf
+
+period: statement_month
+
+# cl. 4: 1 base point + 2 local points = 3 points/S$ local; 1 + 5 = 6 points/S$
+# overseas. 2.5 points = 1 mile for most partners -> 1.2 local / 2.4 overseas.
+earn:
+  local_miles_per_dollar: 1.2
+  overseas_miles_per_dollar: 2.4
+  rounding: "cl. 4: points rounded to the nearest number"
+  categories: []                # no bonus category list; the split is local vs overseas currency
+points_programme:
+  base_points_per_dollar: 1     # cl. 4(a)
+  local_bonus_points_per_dollar: 2     # cl. 4(b)
+  overseas_bonus_points_per_dollar: 5  # cl. 4(c)
+
+cap: none                       # no cap clause in the programme T&C
+min_spend: none                 # no minimum spend in the programme T&C
+
+# cl. 3: same 48-MCC exclusion list as the HSBC Revolution card (cl. 4.2 there).
+exclusions:
+  transaction_types:
+    - cl. 3 Qualifying Transactions exclude the MCCs below and any other category HSBC may exclude
+    - fees, interest, cash advance, balance transfer, instalments
+  mccs:
+    - 4829  # Money Transfer
+    - 4900  # Utilities - Electric, Gas, Water and Sanitary
+    - 5199  # Nondurable Goods
+    - 5960  # Direct Marketing - Insurance Services
+    - 6010  # Financial Institutions - Manual Cash Disbursements
+    - 6011  # Financial Institutions - Automated Cash Disbursements
+    - 6012  # Financial Institutions - Merchandise, Services, and Debt Repayment
+    - 6050  # Quasi Cash - Customer Financial Institution
+    - 6051  # Non-Financial Institutions - Foreign Currency, Crypto, Money Orders, Travellers Cheques, Debt Repayment
+    - 6211  # Security Brokers/Dealers
+    - 6300  # Insurance Sales, Underwriting, and Premiums
+    - 6513  # Real Estate Agents & Managers - Rentals
+    - 6529  # Remote Stored Value Load - Member
+    - 6530  # Remote Stored Value Load - Merchant
+    - 6532  # PSP - Member - Payment Transaction
+    - 6533  # PSP - Merchant - Payment Transaction
+    - 6534  # Money Transfer Member
+    - 6536  # Moneysend - Intracountry
+    - 6537  # Moneysend - Intercountry
+    - 6538  # Moneysend funding
+    - 6540  # Stored Value Card Purchase/Load
+    - 6555  # Mastercard Imitated Rebate
+    - 7299  # Other Services - Not Elsewhere Classified
+    - 7349  # Clean/Maint/Janitorial Services
+    - 7399  # Business Services (Not Elsewhere Classified)
+    - 7511  # Quasi Cash - Truck Stop
+    - 7523  # Automobile Parking Lots and Garages
+    - 7801  # Government Licensed On-Line Casinos (US region only)
+    - 7995  # Betting, Lottery, Casino Gaming, Off-Track Betting
+    - 8062  # Hospitals
+    - 8211  # Elementary and Secondary Schools
+    - 8220  # Colleges, Universities, Professional Schools
+    - 8241  # Correspondence Schools
+    - 8244  # Business and Secretarial Schools
+    - 8249  # Vocational and Trade Schools
+    - 8299  # Schools and Educational Services (NEC)
+    - 8398  # Charitable Social Service Organizations
+    - 8651  # Political Organizations
+    - 8661  # Religious Organizations
+    - 8999  # Professional Services (NEC)
+    - 9211  # Court Costs
+    - 9222  # Fines
+    - 9223  # Bail and Bond Payments
+    - 9311  # Tax Payments
+    - 9399  # Government Services (NEC)
+    - 9402  # Postal Services - Government Only
+    - 9405  # Intra-Government Purchases - Government Only
+    - 9754  # Gambling - Horse Racing, Dog Racing, State Lotteries
+
+redemption:
+  source_url: https://www.hsbc.com.sg/credit-cards/products/travelone/rewards/
+  fetched: 2026-12-26
+  points_per_mile: 2.5          # 25,000 points = 10,000 miles for Cathay, BA, Etihad, EVA, Qantas, Flying Blue, Thai, Vietnam
+  krisflyer_points_per_mile: 3.0  # 30,000 points = 10,000 KrisFlyer miles
+  effective_miles_per_dollar:
+    local: 1.2
+    overseas: 2.4
+  notes: "Qatar/Turkish/United/Aeroplan/Hainan 35,000 = 10,000; JAL 50,000 = 10,000; airasia 25,000 = 20,000 airasia points"
+
+annual_fee:
+  principal: 196.20             # incl. GST; product page; HSBC Bank Tariffs 2026
+  first_year_waived: false      # product page: fee charged from issue date
+  waiver_on_spend_per_year: 25000  # product page: waived from year 2 if spend > S$25,000/yr
+  renewal_bonus_points: 30000   # product page: up to 30,000 points (12,000 miles) when the fee is paid from year 2
+fx_fee: 0.0325                  # 2.25% + up to 1% scheme fee; HSBC Bank Tariffs 2026, Credit Cards

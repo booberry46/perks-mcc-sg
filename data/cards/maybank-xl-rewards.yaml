@@ -1,0 +1,82 @@
+# Maybank XL Rewards Card — Maybank TREATS Points rules.
+# Extracted 2026-12-31 from the XL Privileges TREATS Points T&C, the TREATS
+# Points Rewards Programme T&C and the personal credit card T&C under
+# data/sources/maybank/ (study: studies/market-2026-12/citi-maybank.md).
+card: maybank-xl-rewards
+issuer: Maybank
+name: Maybank XL Rewards Card
+kind: points
+point_name: Maybank TREATS Points
+source:
+  tnc_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
+  tnc_version: Effective from 1 December 2025
+  rewards_tnc_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/terms_and_conditions.pdf
+  rewards_tnc_version: Effective as at 9 October 2026
+  product_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-xl-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/maybank/xl-rewards/xl-rewards-treats-points-programme-tnc.pdf
+    - data/sources/maybank/treats-points/treats-points-rewards-programme-tnc.pdf
+    - data/sources/maybank/personal-credit-card/personal-credit-card-tnc.pdf
+
+period: calendar_month
+
+# cl. 1.2: base 1X TREATS Point per S$1. cl. 1.1: 10X on the four categories and
+# foreign-currency retail. Product page: 10X = 4 air miles per S$, other spend
+# = 5 TREATS Points per S$5 (0.4 miles) -> 2.5 TREATS Points = 1 mile.
+earn:
+  local_miles_per_dollar: 0.4
+  categories:
+    - name: dine
+      clause: "XL T&C cl. 1.1"
+      mccs: [5811, 5812, 5814, 5462]
+      miles_per_dollar: 4.0
+    - name: shop
+      clause: "XL T&C cl. 1.1"
+      mccs: [5262, 5310, 5311, 5331, 5399, 5621, 5631, 5651, 5655, 5661, 5691, 5699, 5941]
+      miles_per_dollar: 4.0
+    - name: travel
+      clause: "XL T&C cl. 1.1 (MCC ranges 3000-3299 and 3300-3308, plus 4511, 4722, 7011)"
+      mccs: ["3000-3308", 4511, 4722, 7011]
+      miles_per_dollar: 4.0
+    - name: play
+      clause: "XL T&C cl. 1.1"
+      mccs: [4899, 5813, 5815, 7832, 7993, 7994]
+      miles_per_dollar: 4.0
+    - name: foreign_spend
+      clause: "XL T&C cl. 1.1: all foreign-currency retail transactions (cl. 4.6 items excluded)"
+      mccs: []                  # currency not in the ledger; not modelled per MCC
+      miles_per_dollar: 4.0
+      note: "earns on foreign currency; the ledger has no currency field, so this category is not scored"
+  rounding: "XL T&C cl. 4.1: TREATS Points for every block of S$5 per transaction, rounded down"
+points_programme:
+  base_points_per_dollar: 1     # cl. 1.2
+  bonus_points_per_dollar: 10   # cl. 1.1 (10X total = 1 + 9 bonus)
+  points_per_mile: 2.5          # product page: 10X = 4 air miles/S$; TREATS T&C cl. 8.3 sets the rate by notice
+
+cap:
+  bonus_miles_per_calendar_month: 4000   # cl. 3.3: capped at 10,000 bonus TREATS Points per calendar month
+  base_points: uncapped         # cl. 3.4
+min_spend:
+  amount: 500                   # cl. 3.1: aggregate S$500 Eligible Transactions per calendar month
+  period: calendar_month
+  counts: "posted by the 10th of the following month counts to the transaction month (cl. 3.5)"
+
+exclusions:
+  transaction_types:
+    - "XL T&C cl. 4.6: NETS/eNETS, government, betting, brokerage, charity/religious/political, cleaning, utilities, insurance except Etiqa, AXS/SAM, fees/instalments, prepaid list"
+    - "TREATS T&C cl. 2.2 MCC list"
+  mccs: [4829, 6010, 6011, 6012, 6050, 6051, 6529, 6530, 6534, 6540, 7511]
+
+redemption:
+  source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-xl-card.page
+  fetched: 2026-12-26
+  points_per_mile: 2.5          # product page: 10X = 4 air miles per S$
+  notes: "TREATS T&C cl. 8.3: conversion rate as notified by Maybank; S$27.25 fee per conversion (cl. 8.6)"
+
+annual_fee:
+  principal: 87.20              # personal-credit-card-tnc s.9; product page (incl. GST)
+  supplementary: 0
+  first_years_waived: 2         # product page
+  waiver_on_spend_per_year: 6000  # product page: auto-waived at S$6,000 yearly spend
+fx_fee: 0.0325                  # personal-credit-card-tnc cl. 5(b): 2.25% + up to 1%

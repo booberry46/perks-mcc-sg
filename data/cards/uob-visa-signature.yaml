@@ -1,0 +1,74 @@
+# UOB Visa Signature Card — UOB UNI$ rules.
+# Extracted 2026-12-31 from the Visa Signature T&C and the UOB general card
+# information PDF under data/sources/uob/ (study: studies/market-2026-12/uob.md).
+card: uob-visa-signature
+issuer: UOB
+name: UOB Visa Signature Card
+kind: points
+point_name: UOB UNI$
+source:
+  tnc_url: https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/credit-cards/travel-cards/uob-visa-signature-card/terms-and-conditions-governing-uob-visa-signature-card.pdf
+  tnc_version: 28 October 2025 (Ver 2.1)
+  product_url: https://www.uob.com.sg/personal/cards/rewards/visa-signature-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/uob/visa-signature-card/terms-and-conditions-governing-uob-visa-signature-card.pdf
+    - data/sources/uob/general-card-info/gen-info-cards.pdf
+
+period: statement_month
+
+# cl. 1(i): base UNI$1 per S$5 = 0.4 miles/S$ (UNI$1 = 2 miles). cl. 2: 10X =
+# UNI$10 per S$5 = 4 miles/S$ on (i) overseas spend, (ii) petrol MCC 5541/5542
+# (excl. SPC, Shell), (iii) Visa payWave / mobile contactless. Each 10X pool
+# needs S$1,000 per statement period and is capped at UNI$2,400 (= S$1,200 at
+# 10X, 4,320 bonus miles). Overseas and contactless are channel/currency
+# conditions that a statement does not show, so only the guaranteed base is
+# scored; petrol is scored by MCC.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 0.4
+  categories:
+    - name: petrol_spend
+      clause: "cl. 2(ii): UNI$10 per S$5 = 4 miles/S$; excludes SPC and Shell service stations"
+      mccs: [5541, 5542]
+      miles_per_dollar: 4.0
+      condition: "combined petrol + contactless spend minimum S$1,000 per statement period; excludes SPC and Shell"
+    - name: contactless_transactions
+      clause: "cl. 2(iii): UNI$10 per S$5 = 4 miles/S$ on Visa payWave, Apple Pay, Google Pay, Samsung Pay, Android Pay, UOB Mighty, SimplyGo ABT (from 1 Jul 2025)"
+      mccs: []                  # channel condition, not an MCC list
+      miles_per_dollar: 4.0
+      note: "assumes the transaction is tapped contactless (not verifiable from a statement); min S$1,000 petrol+contactless per statement period"
+  rounding: "cl. 4(i): final UNI$ per transaction rounded down to the nearest whole figure"
+points_programme:
+  base_uni_dollars_per_5_sgd: 1      # cl. 1(i)
+  bonus_uni_dollars_per_5_sgd: 9     # cl. 2 (10X total)
+  miles_per_uni_dollar: 2.0
+
+cap:
+  bonus_miles_per_statement_month: 4320   # cl. 2 "NEW": UNI$2,400 cap = S$1,200 spend x 3.6 bonus miles/S$
+  overseas_bonus_uni_per_statement_period: 2400
+  petrol_contactless_bonus_uni_per_statement_period: 2400
+  note: "from September 2025 statements the two pools have separate UNI$2,400 caps; the evaluator uses one shared monthly cap"
+min_spend:
+  amount: 1000                  # cl. 2 "NEW": S$1,000 per statement period (overseas pool; petrol+contactless pool)
+  period: statement_month
+
+# cl. 1(iv) exclusions.
+exclusions:
+  transaction_types:
+    - "cl. 1(iv): NETS, 0% IPP, SmartPay, personal loan, balance/fund transfers, cash advances, fees, interest, finance/late charges, annual fee, reversals, other financial charges"
+    - bill payment, prepaid top-ups, payment service providers; SPC and Shell stations
+    - "descriptions: AXS*, AMAZE*, EZ LINK*, FlashPay ATU*, MB * MONEYBOOKERS.COM, NETS VCASHCARD*, OANDA*, PAYPAL*, Saxo, SKR*, SKYFX.COM*, TRANSIT*, WWW.IGMARKETS, IPAYMY*, RWS-LEVY*, SMOOVE PAY*, SINGPOST-SAM*, RazerPay*, NORWDS*"
+  mccs: [4829, 4900, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         6529, 6530, 6534, 6540, 7349, 7511, 7523, 7995, 8062, 8211, 8220, 8241,
+         8244, 8249, 8299, 8398, 8661, 8651, 8699, 8999, 9211, 9222, 9223, 9311,
+         9402, 9405, 9399]
+
+redemption:
+  miles_per_uni_dollar: 2.0     # Frequent Flyer Conversion Programme: UNI$ to KrisFlyer Miles or Asia Miles
+
+annual_fee:
+  principal: 218.00             # product page "Fees": principal card S$218 yearly (incl. GST)
+  supplementary: "first free; S$109 yearly subsequent (product page)"
+  waiver: "first year card fee waiver (product page)"
+fx_fee: 0.0325                  # General Information on UOB Credit Cards (Visa retains 1%)

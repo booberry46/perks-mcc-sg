@@ -1,0 +1,99 @@
+# DBS Altitude Visa Signature Card — DBS Points rules.
+# Extracted 2026-12-31 from the Altitude card T&C and the DBS Rewards Programme
+# T&C under data/sources/dbs/ (study: studies/market-2026-12/dbs-posb.md).
+card: dbs-altitude-visa
+issuer: DBS
+name: DBS Altitude Visa Signature Card
+kind: points
+point_name: DBS Points
+source:
+  tnc_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/altitude-card-tnc.pdf
+  tnc_version: Last updated December 2026
+  rewards_tnc_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf
+  rewards_tnc_version: Last Updated September 2026
+  product_url: https://www.dbs.com.sg/personal/cards/credit-cards/dbs-altitude-cards
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/dbs/altitude/altitude-card-tnc.pdf
+    - data/sources/dbs/rewards-programme/rewards_programme_tnc.pdf
+    - data/sources/dbs/card-agreement/dbs-agreement-2019.pdf
+
+period: per_transaction         # points computed per transaction (cl. 12)
+
+# cl. 13: 3.25 DBS Points per S$5 local = 1.3 miles/S$; 5.5 per S$5 overseas
+# = 2.2 miles/S$. 1 DBS Point = 2 miles (Rewards T&C: 5,000 points = 10,000 miles).
+earn:
+  local_miles_per_dollar: 1.3
+  overseas_miles_per_dollar: 2.2
+  rounding: "cl. 12-13: per transaction, amount / S$5 x 3.25 (local) or x 5.5 (overseas), rounded down"
+  categories: []
+points_programme:
+  local_points_per_5_sgd: 3.25  # cl. 13
+  overseas_points_per_5_sgd: 5.5  # cl. 13
+  miles_per_point: 2.0          # Rewards T&C cl. 10.4: 5,000 DBS Points = 10,000 miles
+
+cap: none                       # no cap clause in the Altitude T&C
+min_spend: none                 # no minimum-spend clause in the Altitude T&C
+
+# cl. 8: no DBS Points for transactions in DBS Rewards T&C cl. 2.8.
+exclusions:
+  transaction_types:
+    - "cl. 8 / Rewards T&C cl. 2.8: Table 2 merchants (AMAZE, AXS, AXS BizPay, AXS PTE LTD, BAGUS, CANTINE, EZLINK, EZ-LINK, PAYPAL *AXS PTE LTD, RAZERPAY, SAM, SAM PAYMENTS, SEDAP, SGEBIZ, SHOPEEPAY, SINGAPORE E-BUSINESS, SINGTEL DASH, SMOOVPAY, TRANSIT 3, YOUTRIP)"
+    - "IPP, MP3, interest, finance charges, cash advances, cash withdrawal, balance transfer, smart cash, AXS, SAM, internet-banking bill payments, DBS fees"
+  mccs:
+    - 4784
+    - 4829
+    - 4900
+    - 5047
+    - 5199
+    - 5960
+    - 5993
+    - 6010
+    - 6011
+    - 6012
+    - 6050
+    - 6051
+    - 6211
+    - 6300
+    - 6381
+    - 6399
+    - 6513
+    - 6529
+    - 6530
+    - 6534
+    - 6540
+    - 7349
+    - 7511
+    - 7523
+    - 7995
+    - 8062
+    - 8211
+    - 8220
+    - 8241
+    - 8244
+    - 8249
+    - 8299
+    - 8398
+    - 8651
+    - 8661
+    - 8699
+    - 8999
+    - 9211
+    - 9222
+    - 9223
+    - 9311
+    - 9399
+    - 9402
+    - 9405
+
+redemption:
+  points_per_mile: 0.5          # Rewards T&C cl. 10.4: 5,000 DBS Points = 10,000 miles
+  admin_fee_sgd: 27.25          # cl. 18; Rewards T&C cl. 10.3
+  points_expiry: "none (cl. 17)"
+
+annual_fee:
+  principal: 196.20             # cl. 19
+  supplementary: 98.10          # cl. 21
+  waiver: "product page: annual fee waiver 1 year"
+  renewal_bonus: "cl. 19: 5,000 DBS Points (10,000 miles) when the S$196.20 fee is charged; reversed if waived (cl. 20)"
+fx_fee: 0.0325                  # DBS Credit Card Agreement cl. 9.1.5; not offset

@@ -1,0 +1,68 @@
+# OCBC Rewards Card — OCBC$ rules.
+# Extracted 2026-12-31 from the OCBC Rewards Card T&C and the OCBC Cards Rewards
+# Transaction Exclusion List under data/sources/ocbc/ (study:
+# studies/market-2026-12/ocbc-trust.md).
+card: ocbc-rewards
+issuer: OCBC
+name: OCBC Rewards Card
+kind: points
+point_name: OCBC$
+source:
+  tnc_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf
+  tnc_version: Updated as of 5 October 2026
+  exclusion_list_url: https://go.ocbc.com/transactionexclusionlist
+  exclusion_list_version: 4 November 2026
+  product_url: https://www.ocbc.com/personal-banking/cards/rewards-card
+  redemption_url: https://www.ocbc.com/personal-banking/cards/rewards-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/ocbc/rewards-card/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf
+    - data/sources/ocbc/rewards-exclusion-list/ocbc-cards-rewards-transaction-exclusion-list-2026-11-04.pdf
+
+period: calendar_month
+
+# cl. 1(a)(i): 5 OCBC$ per S$5 = 1 OCBC$ per S$1 on all spend.
+# cl. 1(a)(ii): 45 OCBC$ per S$5 = 9 OCBC$/S$1 on the shopping categories.
+# Product page: 25,000 OCBC$ = 10,000 KrisFlyer miles -> 1 OCBC$ = 0.4 miles.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 0.4
+  categories:
+    - name: shopping
+      clause: "cl. 1(a)(ii): 45 OCBC$ per S$5 = 9 OCBC$/S$1; MCC 5411 earns no Bonus OCBC$"
+      mccs: [5309, 5311, 5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5699, 5941, 5948]
+      merchants: [ALIBABA, ALIEXPRESS, AMAZON, EZBUY, GUARDIAN, LAZADA, MUSTAFA, NTUC UNITY, SHOPEE, TAOBAO, TIKTOK SHOP, WATSONS]
+      miles_per_dollar: 3.6
+      condition: "local or overseas retail; 'Shopee Pay' under MCC 5262 earns no OCBC$ (cl. 2(c)); merchant list from T&C table"
+  rounding: "cl. 1(c): per block of S$5 per transaction, no partial, transactions not combined"
+points_programme:
+  base_ocbc_dollars_per_sgd: 1  # cl. 1(a)(i)
+  bonus_ocbc_dollars_per_sgd: 9 # cl. 1(a)(ii)
+  miles_per_ocbc_dollar: 0.4    # product page: 25,000 OCBC$ = 10,000 KrisFlyer miles
+
+cap:
+  bonus_miles_per_calendar_month: 4000   # cl. 1(a)(ii)(1)-(3): 10,000 Bonus OCBC$/month shared principal + supplementary = 4,000 miles
+  base: uncapped                # no cap stated
+min_spend: none
+
+# cl. 3(h): OCBC Cards Rewards Transaction Exclusion List; cl. 3(k): SmartChange opt-out earns no OCBC$.
+exclusions:
+  transaction_types:
+    - fees, costs, charges (annual fee, finance, interest, late, cash advance, instalment processing, balance transfer, FX fees)
+    - Cash-on-Instalment, Instalment Payment Plan, PayLite
+    - SmartChange opt-out earns no OCBC$ (cl. 3(k))
+    - "AXS and other list items in the OCBC Cards Rewards Transaction Exclusion List"
+  mccs: [4784, 4829, 4900, 5047, 5199, 5960, 5993, 6010, 6012, 6051, 6211, 6300,
+         6513, 6540, 7349, 7523, 7995, 8062, 8211, 8220, 8241, 8244, 8249, 8299,
+         8398, 8651, 8661, 8675, 8699, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
+  fetched: 2026-12-26
+  points_per_mile: 2.5          # 25,000 OCBC$ = 10,000 KrisFlyer miles
+  points_expiry: "last day of the 24th calendar month from the month earned (cl. 4(a))"
+  notes: "3,600 OCBC$ = S$10 statement credit; partners: KrisFlyer, Flying Blue, BA Executive Club, Cathay, Etihad Guest, United MileagePlus, ALL Accor, IHG One Rewards, Marriott Bonvoy"
+
+annual_fee:
+  principal: 196.20             # incl. GST; product page; waived first 2 years; auto-waived at S$10,000/yr spend
+  supplementary: 98.10          # waived first 2 years
