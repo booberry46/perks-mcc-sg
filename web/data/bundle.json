@@ -893,23 +893,31 @@
  "contributor_tiers": [
   {
    "at": 0,
-   "name": "Newcomer"
+   "name": "Armchair Explorer"
   },
   {
    "at": 1,
-   "name": "Scout"
+   "name": "Mile Curious"
   },
   {
    "at": 5,
-   "name": "Cartographer"
+   "name": "Mile Muncher"
   },
   {
    "at": 15,
-   "name": "Trailblazer"
+   "name": "Lounge Lizard"
   },
   {
    "at": 50,
-   "name": "Ledger Legend"
+   "name": "Mile-a-naire"
+  },
+  {
+   "at": 150,
+   "name": "Frequent Floater"
+  },
+  {
+   "at": 500,
+   "name": "Chief Miles Officer"
   }
  ],
  "repo": "booberry46/perks-mcc-sg",

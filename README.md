@@ -23,15 +23,16 @@ totals. It never guesses.
 - Spend broken down by category, with the MCC shown.
 - An Unconfirmed list where you can enter the MCC from your banking app.
 
-Works with statements from Trust, OCBC, Citi and UOB. The cards modelled today
-are OCBC 365, CIMB World Mastercard, HSBC Revolution, Citi Rewards and Citi
-PremierMiles. The winner is the best among those cards, so read it as a
-comparison of the cards we know, not as financial advice.
+Works with statements from Trust, OCBC, Citi and UOB. 24 cards are modelled
+today, from OCBC 365 to the miles cards in `data/cards/`. The winner is the
+best among those cards, so read it as a comparison of the cards we know, not
+as financial advice.
 
 ## Try it
 
-The hosted GitHub Pages site is under renovation and not live yet. Watch this
-repo, or check back soon.
+Open the hosted app: <https://booberry46.github.io/perks-mcc-sg/>
+
+The developer view is at <https://booberry46.github.io/perks-mcc-sg/dev.html>.
 
 ## Privacy
 
@@ -56,11 +57,11 @@ repo, or check back soon.
 ## Thanks
 
 <!-- contributors:start -->
-Medals 🥇🥈🥉 go to the top 3. Tiers unlock at 1, 5, 15, 50 confirmed ledger entries.
+Medals 🥇🥈🥉 go to the top 3. Tiers unlock at 1, 5, 15, 50, 150, 500 confirmed ledger entries.
 
 | Rank | Contributor | Tier | Progress | Entries |
 | :---: | --- | --- | --- | ---: |
-| 🥇 | **booberry46** | Cartographer | ███░░░░░░░ 30% · 7 to Trailblazer | 8 |
+| 🥇 | **booberry46** | Mile Muncher | ███░░░░░░░ 30% · 7 to Lounge Lizard | 8 |
 <!-- contributors:end -->
 
 ## For developers

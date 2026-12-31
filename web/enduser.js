@@ -144,7 +144,7 @@ function renderContribs() {
   const box = $("contriblist");
   const n = contribs.length;
   const t = tierFor(n);
-  $("you-tier").textContent = n ? `${t.name} · ${n} recorded` : "Newcomer · 0 recorded";
+  $("you-tier").textContent = n ? `${t.name} · ${n} recorded` : `${TIERS[0].name} · 0 recorded`;
   if (!n) {
     box.replaceChildren(h("p", { class: "empty" }, "No contributions recorded yet."));
   } else {
@@ -374,11 +374,13 @@ function renderResults(bundle, s, rerender) {
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 let TIERS = [
-  { at: 0, name: "Newcomer" },
-  { at: 1, name: "Scout" },
-  { at: 5, name: "Cartographer" },
-  { at: 15, name: "Trailblazer" },
-  { at: 50, name: "Ledger Legend" },
+  { at: 0, name: "Armchair Explorer" },
+  { at: 1, name: "Mile Curious" },
+  { at: 5, name: "Mile Muncher" },
+  { at: 15, name: "Lounge Lizard" },
+  { at: 50, name: "Mile-a-naire" },
+  { at: 150, name: "Frequent Floater" },
+  { at: 500, name: "Chief Miles Officer" },
 ];
 function tierFor(n) {
   let cur = TIERS[0];

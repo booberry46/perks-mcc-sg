@@ -11,18 +11,20 @@ import build_web_bundle as bb
 def test_contributors_md_medals_tiers_progress():
     assert bb.contributors_md([]).startswith("- none yet")
     md = bb.contributors_md([
-        {"name": "alice", "entries": 55},
+        {"name": "alice", "entries": 520},
+        {"name": "erin", "entries": 160},
         {"name": "bob", "entries": 7},
         {"name": "carol", "entries": 3},
         {"name": "dan", "entries": 1},
     ])
     lines = md.splitlines()
-    assert "Tiers unlock at 1, 5, 15, 50" in lines[0]
+    assert "Tiers unlock at 1, 5, 15, 50, 150, 500" in lines[0]
     rows = lines[4:]
-    assert rows[0] == "| 🥇 | **alice** | Ledger Legend | ██████████ Max | 55 |"
-    assert rows[1] == "| 🥈 | **bob** | Cartographer | ██░░░░░░░░ 20% · 8 to Trailblazer | 7 |"
-    assert rows[2] == "| 🥉 | **carol** | Scout | █████░░░░░ 50% · 2 to Cartographer | 3 |"
-    assert rows[3] == "| 4 | **dan** | Scout | ░░░░░░░░░░ 0% · 4 to Cartographer | 1 |"
+    assert rows[0] == "| 🥇 | **alice** | Chief Miles Officer | ██████████ Max | 520 |"
+    assert rows[1] == "| 🥈 | **erin** | Frequent Floater | ░░░░░░░░░░ 3% · 340 to Chief Miles Officer | 160 |"
+    assert rows[2] == "| 🥉 | **bob** | Mile Muncher | ██░░░░░░░░ 20% · 8 to Lounge Lizard | 7 |"
+    assert rows[3] == "| 4 | **carol** | Mile Curious | █████░░░░░ 50% · 2 to Mile Muncher | 3 |"
+    assert rows[4] == "| 5 | **dan** | Mile Curious | ░░░░░░░░░░ 0% · 4 to Mile Muncher | 1 |"
 
 
 def test_sc_beyond_status_rates_in_bundle_shape():

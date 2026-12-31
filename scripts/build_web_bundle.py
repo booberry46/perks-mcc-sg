@@ -31,11 +31,13 @@ OUT = ROOT / "web" / "data" / "bundle.json"
 # Contributor tiers: shared by the README leaderboard and the web app
 # (written into the bundle as contributor_tiers).
 CONTRIBUTOR_TIERS = [
-    {"at": 0, "name": "Newcomer"},
-    {"at": 1, "name": "Scout"},
-    {"at": 5, "name": "Cartographer"},
-    {"at": 15, "name": "Trailblazer"},
-    {"at": 50, "name": "Ledger Legend"},
+    {"at": 0, "name": "Armchair Explorer"},
+    {"at": 1, "name": "Mile Curious"},
+    {"at": 5, "name": "Mile Muncher"},
+    {"at": 15, "name": "Lounge Lizard"},
+    {"at": 50, "name": "Mile-a-naire"},
+    {"at": 150, "name": "Frequent Floater"},
+    {"at": 500, "name": "Chief Miles Officer"},
 ]
 MEDALS = ["🥇", "🥈", "🥉"]
 

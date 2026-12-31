@@ -127,8 +127,9 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
 
 Ranked by confirmed ledger entries (each `data/mcc/merchants.yaml` entry with
 a `contributor:` name or GitHub handle counts once). Tiers live in
-`scripts/build_web_bundle.py` (`CONTRIBUTOR_TIERS`: Newcomer 0, Scout 1,
-Cartographer 5, Trailblazer 15, Ledger Legend 50) and are emitted into the
+`scripts/build_web_bundle.py` (`CONTRIBUTOR_TIERS`: Armchair Explorer 0,
+Mile Curious 1, Mile Muncher 5, Lounge Lizard 15, Mile-a-naire 50,
+Frequent Floater 150, Chief Miles Officer 500) and are emitted into the
 bundle as `contributor_tiers`. The README `contributors` block is written by
 `scripts/build_web_bundle.py` (`contributors_md`): medals 🥇🥈🥉 for the top 3,
 tier, unicode progress bar to the next tier. The end-user page shows the same
