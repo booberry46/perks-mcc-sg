@@ -20,6 +20,9 @@ import { summarise, fmtS$, fmtInt } from "./report.js";
 const $ = (id) => document.getElementById(id);
 const OFFSET_KEY = "perks.date_offset_days";
 const CONTRIB_KEY = "perks.contributions.v1";
+const STATUS_KEY = "perks.status.v1";
+let statusChoice = loadStatus();
+let lastReport = null;
 let pendingFiles = [];
 let sessionOffset = null;
 const sessionMapping = {};
@@ -27,6 +30,13 @@ let bundlePromise = null;
 let submitRepo = null;
 let failDebug = null;
 let contribs = loadContribs();
+
+function loadStatus() {
+  try { return localStorage.getItem(STATUS_KEY) || "standard"; } catch { return "standard"; }
+}
+function saveStatus() {
+  try { localStorage.setItem(STATUS_KEY, statusChoice); } catch { /* memory only */ }
+}
 
 function loadContribs() {
   try { return JSON.parse(localStorage.getItem(CONTRIB_KEY)) || []; } catch { return []; }
@@ -178,7 +188,8 @@ function mccForm(kind, descriptor, currentMcc, onDone) {
   return h("div", { class: "formrow" }, mcc, ev, btn);
 }
 
-function renderResults(bundle, s) {
+function renderResults(bundle, s, rerender) {
+  if (bundle.contributor_tiers) TIERS = bundle.contributor_tiers;
   // Summary tiles
   const tiles = [];
   const best = s.best;
@@ -218,6 +229,25 @@ function renderResults(bundle, s) {
   // Best miles
   $("miles-sub").textContent = `One card for all confirmed spend. Miles valued at ${fmtS$(MILE_LOW)}–${fmtS$(MILE_HIGH)} each.` +
     (s.notParsed.length ? ` Not read (format not supported yet): ${s.notParsed.join(", ")}.` : "");
+  // Relationship-status question: only for cards whose earn rate depends on it
+  // (SC Beyond status_rates). Changes the local rate only; default is Standard.
+  const statusCard = bundle.cards.find((c) => c.status_rates && c.status_rates.length > 1);
+  if (statusCard && rerender) {
+    const sel = h("select", { "aria-label": `${statusCard.issuer} relationship status` },
+      ...statusCard.status_rates.map((t) => {
+        const o = h("option", { value: t.id }, t.label);
+        if (t.id === statusChoice) o.selected = true;
+        return o;
+      }));
+    sel.addEventListener("change", () => { statusChoice = sel.value; saveStatus(); rerender(); });
+    $("status-row").replaceChildren(h("label", { class: "status-q" },
+      `Hold the ${statusCard.name.replace(/ Credit Card$/, "")}? Your ${statusCard.issuer} relationship status: `,
+      sel,
+      h("span", { class: "muted" }, "Changes its local earn rate.")));
+  } else {
+    $("status-row").replaceChildren();
+  }
+
   const milesRows = s.best && s.best.totals.miles > 0
     ? s.pointsCards.map((e) => {
       const t = e.totals;
@@ -343,7 +373,7 @@ function renderResults(bundle, s) {
 }
 
 const MEDALS = ["🥇", "🥈", "🥉"];
-const TIERS = [
+let TIERS = [
   { at: 0, name: "Newcomer" },
   { at: 1, name: "Scout" },
   { at: 5, name: "Cartographer" },
@@ -358,6 +388,13 @@ function tierFor(n) {
     else { next = t.at; break; }
   }
   return { name: cur.name, at: cur.at, next };
+}
+
+function showReport() {
+  const { bundle, statements, profile } = lastReport;
+  const s = summarise(bundle, statements, profile, { status: statusChoice });
+  renderResults(bundle, s, showReport);
+  return s;
 }
 
 async function onGo() {
@@ -426,8 +463,8 @@ async function onGo() {
     renderContribs();
     const statements = ok.map((f) => ({ name: f.name, text: f.text }));
     const profile = buildProfile(statements, bundle.ledger, parseStatement);
-    const s = summarise(bundle, statements, profile);
-    renderResults(bundle, s);
+    lastReport = { bundle, statements, profile };
+    const s = showReport();
     show(`Read ${ok.length} statement(s): ${s.months.length} month(s), ${fmtS$(s.spend)} confirmed spend.${notes.length ? " " + notes.join("; ") + "." : ""}`, notes.length ? "warn" : "ok");
     $("results").hidden = false;
   } catch (err) {

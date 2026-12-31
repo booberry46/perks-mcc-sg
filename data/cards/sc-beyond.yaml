@@ -27,12 +27,23 @@ period: statement_month
 earn:
   local_miles_per_dollar: 1.5
   overseas_miles_per_dollar: 3.0
-  relationship_rates:           # conditional on AUM; not scored by the general evaluator
-    priority_banking_local: 2.0     # 5.0 points/S$ (S$200,000 AUM)
-    priority_banking_overseas: 3.5  # 8.75 points/S$
-    priority_private_local: 2.0     # 5.0 points/S$ (S$1.5m AUM)
-    priority_private_overseas: 4.0  # 10.0 points/S$
-    priority_private_overseas_dining: 8.0  # 20.0 points/S$, MCC 5811/5812/5813/5814 outside Singapore
+  # Relationship status tiers (Section 2). The web app asks which one applies
+  # and scores the local rate; overseas is recorded but not scored (statements
+  # carry no foreign-currency flag).
+  status_rates:
+    - id: standard
+      label: Standard
+      local_miles_per_dollar: 1.5
+      overseas_miles_per_dollar: 3.0
+    - id: priority
+      label: Priority Banking (S$200k AUM)
+      local_miles_per_dollar: 2.0     # 5.0 points/S$
+      overseas_miles_per_dollar: 3.5  # 8.75 points/S$
+    - id: priority_private
+      label: Priority Private (S$1.5m AUM)
+      local_miles_per_dollar: 2.0     # 5.0 points/S$
+      overseas_miles_per_dollar: 4.0  # 10.0 points/S$
+      overseas_dining_miles_per_dollar: 8.0  # 20.0 points/S$, MCC 5811/5812/5813/5814 outside Singapore
   rounding: not_found
   categories: []
 points_programme:

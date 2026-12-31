@@ -10,7 +10,7 @@ const s$ = fmtS$;
 const n0 = fmtInt;
 const pad = (s, w) => String(s).padEnd(w);
 
-export function summarise(bundle, statements, profile) {
+export function summarise(bundle, statements, profile, opts = {}) {
   // 1. Measured credits printed on the statements
   const creditTotals = new Map(); // label -> {unit, amount, available}
   for (const st of statements) {
@@ -31,14 +31,14 @@ export function summarise(bundle, statements, profile) {
   const months = [...new Set(rows.map((r) => r.date.slice(0, 7)))].sort();
   const unconf = rows.filter((r) => r.mcc === null && !r.fee);
   const unconfSum = unconf.reduce((a, r) => a + r.amount, 0);
-  const evaluated = bundle.cards.map((c) => evaluateCard(c, rows));
+  const evaluated = bundle.cards.map((c) => evaluateCard(c, rows, opts));
   const pointsCards = evaluated.filter((e) => e.kind === "points").sort((a, b) => b.totals.miles - a.totals.miles);
   const cashCards = evaluated.filter((e) => e.kind !== "points").sort((a, b) => b.totals.s$Low - a.totals.s$Low);
   const best = pointsCards[0];
   const spend = best ? best.totals.eligible : 0;
 
   // 3. Best card per MCC (where the spend is)
-  const mccRows = bestByMcc(profile, bundle.cards).filter((r) => r.spend > 0 && r.offers.length);
+  const mccRows = bestByMcc(profile, bundle.cards, opts).filter((r) => r.spend > 0 && r.offers.length);
 
   // 4. Unconfirmed descriptors grouped
   const byDesc = new Map();
@@ -69,9 +69,9 @@ export function summarise(bundle, statements, profile) {
   };
 }
 
-export function buildReport(bundle, statements, profile) {
+export function buildReport(bundle, statements, profile, opts = {}) {
   const out = [];
-  const s = summarise(bundle, statements, profile);
+  const s = summarise(bundle, statements, profile, opts);
   const banks = s.banks.join(", ") || "none";
 
   out.push(`MEASURED — rewards credited on the statements you gave (${statements.length} file(s); banks: ${banks})`);

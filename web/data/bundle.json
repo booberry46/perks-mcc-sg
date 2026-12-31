@@ -849,6 +849,28 @@
    "entries": 3
   }
  ],
+ "contributor_tiers": [
+  {
+   "at": 0,
+   "name": "Newcomer"
+  },
+  {
+   "at": 1,
+   "name": "Scout"
+  },
+  {
+   "at": 5,
+   "name": "Cartographer"
+  },
+  {
+   "at": 15,
+   "name": "Trailblazer"
+  },
+  {
+   "at": 50,
+   "name": "Ledger Legend"
+  }
+ ],
  "repo": "booberry46/perks-mcc-sg",
  "mcc_names": {
   "3098": "Airlines",
@@ -5939,7 +5961,30 @@
    ],
    "excluded_merchants": [],
    "source": "https://www.sc.com/sg/credit-cards/beyond-credit-card/",
-   "tnc_version": "not stated on page (fetched 2026-12-26)"
+   "tnc_version": "not stated on page (fetched 2026-12-26)",
+   "status_rates": [
+    {
+     "id": "standard",
+     "label": "Standard",
+     "local": 1.5,
+     "overseas": 3.0,
+     "overseas_dining": null
+    },
+    {
+     "id": "priority",
+     "label": "Priority Banking (S$200k AUM)",
+     "local": 2.0,
+     "overseas": 3.5,
+     "overseas_dining": null
+    },
+    {
+     "id": "priority_private",
+     "label": "Priority Private (S$1.5m AUM)",
+     "local": 2.0,
+     "overseas": 4.0,
+     "overseas_dining": 8.0
+    }
+   ]
   },
   {
    "id": "sc-journey",

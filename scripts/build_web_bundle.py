@@ -28,6 +28,47 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "web" / "data" / "bundle.json"
 
+# Contributor tiers: shared by the README leaderboard and the web app
+# (written into the bundle as contributor_tiers).
+CONTRIBUTOR_TIERS = [
+    {"at": 0, "name": "Newcomer"},
+    {"at": 1, "name": "Scout"},
+    {"at": 5, "name": "Cartographer"},
+    {"at": 15, "name": "Trailblazer"},
+    {"at": 50, "name": "Ledger Legend"},
+]
+MEDALS = ["🥇", "🥈", "🥉"]
+
+
+def contributors_md(contributors: list[dict]) -> str:
+    if not contributors:
+        return "- none yet — add `contributor: <name-or-handle>` to a ledger entry"
+    unlocks = ", ".join(str(t["at"]) for t in CONTRIBUTOR_TIERS if t["at"] > 0)
+    lines = [
+        f"Medals {''.join(MEDALS)} go to the top 3. Tiers unlock at {unlocks} confirmed ledger entries.",
+        "",
+        "| Rank | Contributor | Tier | Progress | Entries |",
+        "| :---: | --- | --- | --- | ---: |",
+    ]
+    for i, c in enumerate(contributors):
+        n = c["entries"]
+        cur, nxt = CONTRIBUTOR_TIERS[0], None
+        for t in CONTRIBUTOR_TIERS:
+            if n >= t["at"]:
+                cur = t
+            else:
+                nxt = t
+                break
+        if nxt:
+            pct = (n - cur["at"]) / (nxt["at"] - cur["at"])
+            bar = "█" * round(pct * 10) + "░" * (10 - round(pct * 10))
+            progress = f"{bar} {round(pct * 100)}% · {nxt['at'] - n} to {nxt['name']}"
+        else:
+            progress = "██████████ Max"
+        rank = MEDALS[i] if i < len(MEDALS) else str(i + 1)
+        lines.append(f"| {rank} | **{c['name']}** | {cur['name']} | {progress} | {n} |")
+    return "\n".join(lines)
+
 
 def expand_mccs(items) -> list[str]:
     codes = []
@@ -155,6 +196,14 @@ def norm_card(card: dict) -> dict:
             for key in ("bonus_miles_per_calendar_month", "bonus_miles_per_statement_month"):
                 if key in cap:
                     out["bonus_cap"] = float(cap[key])
+            if earn.get("status_rates"):
+                out["status_rates"] = [{
+                    "id": str(t["id"]),
+                    "label": str(t.get("label") or t["id"]),
+                    "local": float(t.get("local_miles_per_dollar", base)),
+                    "overseas": float(t["overseas_miles_per_dollar"]) if t.get("overseas_miles_per_dollar") is not None else None,
+                    "overseas_dining": float(t["overseas_dining_miles_per_dollar"]) if t.get("overseas_dining_miles_per_dollar") is not None else None,
+                } for t in earn["status_rates"]]
             for cat in earn.get("categories") or []:
                 extra = float(cat.get("miles_per_dollar", 0)) - base
                 if extra > 0:
@@ -227,6 +276,7 @@ def main() -> int:
         "ledger": {"checked": str(ledger.get("checked")), "source": ledger.get("source"), "entries": entries},
         "changes": changes,
         "contributors": contributors,
+        "contributor_tiers": CONTRIBUTOR_TIERS,
         "repo": github_repo(),
         "mcc_names": mcc_names,
         "cards": cards,
@@ -246,8 +296,7 @@ def main() -> int:
             readme.write_text(f"{head}{start}\n{block}\n{end}{tail}", encoding="utf-8")
         cs, ce = "<!-- contributors:start -->", "<!-- contributors:end -->"
         if cs in text and ce in text:
-            lines = [f"| {i} | {c['name']} | {c['entries']} |" for i, c in enumerate(contributors, 1)]
-            block = "\n".join(["| # | Contributor | Ledger entries added |", "| --- | --- | --- |", *lines]) if lines else "- none yet — add `contributor: <name-or-handle>` to a ledger entry"
+            block = contributors_md(contributors)
             head, rest = text.split(cs, 1)
             _, tail = rest.split(ce, 1)
             readme.write_text(f"{head}{cs}\n{block}\n{ce}{tail}", encoding="utf-8")

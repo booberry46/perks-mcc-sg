@@ -56,9 +56,11 @@ repo, or check back soon.
 ## Thanks
 
 <!-- contributors:start -->
-| # | Contributor | Ledger entries added |
-| --- | --- | --- |
-| 1 | booberry46 | 3 |
+Medals 🥇🥈🥉 go to the top 3. Tiers unlock at 1, 5, 15, 50 confirmed ledger entries.
+
+| Rank | Contributor | Tier | Progress | Entries |
+| :---: | --- | --- | --- | ---: |
+| 🥇 | **booberry46** | Scout | █████░░░░░ 50% · 2 to Cartographer | 3 |
 <!-- contributors:end -->
 
 ## For developers

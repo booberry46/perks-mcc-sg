@@ -141,11 +141,21 @@ function emptyMonth() {
   return { spend: 0, cat: new Map(), base: 0, excluded: 0, unconfirmed: 0 };
 }
 
+// Relationship-status rate for cards that carry status_rates (SC Beyond):
+// the chosen tier's local rate, or null when the card has no status tiers.
+function statusLocal(card, statusId) {
+  const tiers = card.status_rates || [];
+  if (!tiers.length) return null;
+  return (tiers.find((t) => t.id === statusId) || tiers[0]).local;
+}
+
 // Model one card over the spend profile: every confirmed, non-excluded row is
 // routed to this card. Returns per-month and total rewards in the card's unit
 // (miles for points cards, S$ for cashback cards) plus the S$ band at 1.5-2 c/mi.
-export function evaluateCard(card, rows) {
+// opts.status selects a relationship-status tier where the card has status_rates.
+export function evaluateCard(card, rows, opts = {}) {
   const ix = cardIndex(card);
+  const basePoints = statusLocal(card, opts.status) ?? card.base_points;
   const months = new Map();
   const totals = { spend: 0, eligible: 0, excluded: 0, unconfirmed: 0, cash: 0, points: 0, miles: 0, altMiles: 0 };
   const byCategory = { base: 0 };
@@ -201,7 +211,7 @@ export function evaluateCard(card, rows) {
       let extra = 0;
       for (const [e, s] of m.cat) extra += (e.extra_points || 0) * s;
       if (card.bonus_cap != null) extra = Math.min(extra, card.bonus_cap);
-      points = card.base_points * (bonusSpend + m.base) + extra;
+      points = basePoints * (bonusSpend + m.base) + extra;
     }
     const miles = card.kind === "points" ? points / card.points_per_mile : 0;
     const altMiles = card.kind === "points" && card.alt ? points / card.alt.points_per_mile : 0;
@@ -224,7 +234,7 @@ export function evaluateCard(card, rows) {
 
 // Best card per MCC over the whole profile, ranked by S$ value per S$1 spent
 // (miles at the 1.5 c/mi low end so cashback is not flattered by the band).
-export function bestByMcc(profile, cards) {
+export function bestByMcc(profile, cards, opts = {}) {
   const spend = new Map();
   for (const row of profile.rows) {
     if (row.mcc === null || row.fee) continue;
@@ -249,7 +259,7 @@ export function bestByMcc(profile, cards) {
         label = `${(rate * 100).toFixed(rate * 100 % 1 ? 2 : 0).replace(/\.?0+$/, "")}% cashback`;
         value = rate;
       } else {
-        const pts = card.base_points + (entry ? entry.extra_points : 0);
+        const pts = (statusLocal(card, opts.status) ?? card.base_points) + (entry ? entry.extra_points : 0);
         if (!pts) continue;
         const mpd = pts / card.points_per_mile;
         label = `${mpd.toFixed(2)} mi/S$`;

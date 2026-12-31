@@ -124,9 +124,13 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
 ## Contributors
 
 Ranked by confirmed ledger entries (each `data/mcc/merchants.yaml` entry with
-a `contributor:` name or GitHub handle counts once). Written by
-`scripts/build_web_bundle.py` into the README `contributors` block; the
-end-user page shows the same ranking.
+a `contributor:` name or GitHub handle counts once). Tiers live in
+`scripts/build_web_bundle.py` (`CONTRIBUTOR_TIERS`: Newcomer 0, Scout 1,
+Cartographer 5, Trailblazer 15, Ledger Legend 50) and are emitted into the
+bundle as `contributor_tiers`. The README `contributors` block is written by
+`scripts/build_web_bundle.py` (`contributors_md`): medals 🥇🥈🥉 for the top 3,
+tier, unicode progress bar to the next tier. The end-user page shows the same
+ranking as a leaderboard.
 
 ## Status
 
@@ -164,8 +168,14 @@ end-user page shows the same ranking.
   SC Journey / Visa Infinite / Rewards Plus / Beyond, UOB Lady's / Lady's
   Solitaire / Visa Signature / PRVI, BOC Elite Miles, Citi PremierMiles.
   Channel/currency/conditional rates that the evaluator cannot score are kept
-  as documentation fields (`conditional_rates`, `relationship_rates`,
-  `promotions`, `outside_cap` notes). No YAML yet: Trust Freedom/Link, DBS yuu,
+  as documentation fields (`conditional_rates`, `promotions`, `outside_cap`
+  notes). SC Beyond carries `earn.status_rates` (Standard / Priority Banking /
+  Priority Private): the bundle emits `status_rates`, the web app shows a
+  status select above the miles table, and `evaluateCard(card, rows, {status})`
+  scores the chosen tier's local rate (overseas is not scored: statements have
+  no foreign-currency flag). Points-card min-spend conditions (SC Visa Infinite
+  S$2,000/statement cycle, UOB Visa Signature S$1,000/statement period,
+  Maybank XL S$500/month) are still not applied by the evaluator. No YAML yet: Trust Freedom/Link, DBS yuu,
   UOB EVOL/One/Absolute, SC Smart, HSBC Live+, OCBC Infinity, DCS, CIMB, Maybank
   other than XL, Amex Platinum (no miles conversion).
 - Next: dashboard; card rule YAMLs for NXT / CIMB once statements exist.

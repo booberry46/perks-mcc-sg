@@ -60,6 +60,8 @@
   .formrow input { width: auto; flex: 1 1 110px; min-width: 80px; padding: 5px 7px; font-size: 13px; }
   .formrow input.mcc { flex: 0 0 72px; min-width: 64px; }
   .formrow input.bad { border-color: var(--bad); }
+  .status-q { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; }
+  .status-q select { font: inherit; padding: 4px 8px; border: 1px solid #c8cbc3; border-radius: 6px; background: var(--card); color: inherit; }
   .corr td { background: var(--soft); }
   .empty { color: var(--muted); font-size: 14px; }
   .lb { display: flex; flex-direction: column; gap: 8px; }
@@ -141,6 +143,7 @@
     <section class="card">
       <h2>Best card for all this spend</h2>
       <p class="sub" id="miles-sub"></p>
+      <div id="status-row"></div>
       <div class="tablewrap"><table id="miles"></table></div>
     </section>
 
