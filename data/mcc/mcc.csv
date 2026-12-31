@@ -1,0 +1,97 @@
+code,description,source
+3098,Airlines,HSBC Revolution T&C 2026-04-01
+4011,Railroads,OCBC 365 T&C 2026-11-01
+4111,"Local and Suburban Commuter Passenger Transportation, Including Ferries",OCBC 365 T&C 2026-11-01
+4112,Passenger Railways,OCBC 365 T&C 2026-11-01
+4121,Taxicabs and Limousines,OCBC 365 T&C 2026-11-01
+4131,Bus Lines,OCBC 365 T&C 2026-11-01
+4722,Travel Agencies and Tour Operators,DBS Chromo T&C 2026-09-05
+4784,Toll and Bridge Fees,OCBC exclusion list 2026-11-04
+4812,Telecommunications Equipment including telephone sales,DBS Chromo T&C 2026-09-05
+4814,"Fax services, Telecommunication Services",DBS Chromo T&C 2026-09-05
+4829,Money Transfer / Wire Transfer Money Orders,OCBC exclusion list 2026-11-04
+4899,"Cable, Satellite and Other Pay Television/Radio/Streaming Services",DBS Chromo T&C 2026-09-05
+4900,"Utilities - Electric, Gas, Heating Oil, Sanitary, Water",OCBC exclusion list 2026-11-04
+5013,Motor Vehicle Supplies and New Parts,CIMB World T&C 2022-11-01
+5047,"Medical, Dental, Ophthalmic and Hospital Equipment and Supplies",OCBC exclusion list 2026-11-04
+5094,"Precious Stones and Metals, Watches and Jewelry",CIMB World T&C 2022-11-01
+5199,Nondurable Goods (Not Elsewhere Classified),OCBC exclusion list 2026-11-04
+5262,Ecommerce site hosted by market place operator with products/services provided by multiple third party suppliers,DBS Chromo T&C 2026-09-05
+5309,Duty Free Store,DBS Chromo T&C 2026-09-05
+5311,Department Stores,DBS Chromo T&C 2026-09-05
+5331,Discount Shops,DBS Live Fresh T&C 2026-01-16
+5399,Miscellaneous General Merchandise,DBS Chromo T&C 2026-09-05
+5411,Grocery Stores and Supermarkets,OCBC 365 T&C 2026-11-01
+5462,Bakeries,DBS Chromo T&C 2026-09-05
+5499,Miscellaneous Food Stores – Convenience Stores and Specialty Markets,DBS Chromo T&C 2026-09-05
+5511,"Automobile and Truck Dealers - Sales, Service, Repairs, Parts, and Leasing",CIMB World T&C 2022-11-01
+5521,Automobile and Truck Dealers (Used Only) Sales,CIMB World T&C 2022-11-01
+5531,"Auto Store, Home Supply Stores",CIMB World T&C 2022-11-01
+5532,Automotive Tire Stores,CIMB World T&C 2022-11-01
+5533,"Automotive Parts, Accessories Stores",CIMB World T&C 2022-11-01
+5541,Service Stations,OCBC 365 T&C 2026-11-01
+5542,Automated Fuel Dispensers,OCBC 365 T&C 2026-11-01
+5592,Motor Home Dealers,CIMB World T&C 2022-11-01
+5621,Women’s Ready-to-Wear Stores,DBS Chromo T&C 2026-09-05
+5641,Children's and Infants' Wear Shops,DBS Live Fresh T&C 2026-01-16
+5651,Family Clothing Shops,DBS Live Fresh T&C 2026-01-16
+5661,Shoe Stores,DBS Chromo T&C 2026-09-05
+5712,"Furniture, Home Furnishings, and Equipment Shops, Except Appliances",DBS Live Fresh T&C 2026-01-16
+5732,Electronics Sale,DBS Chromo T&C 2026-09-05
+5811,Caterers,OCBC 365 T&C 2026-11-01
+5812,Eating Places and Restaurants,OCBC 365 T&C 2026-11-01
+5813,"Bar, Lounge, Disco, Nightclub, Tavern - Alcoholic Drinks",CIMB World T&C 2022-11-01
+5814,Fast Food Restaurants,OCBC 365 T&C 2026-11-01
+5815,Digital Goods - Audiovisual Media,CIMB World T&C 2022-11-01
+5816,Digital Goods - Games,CIMB World T&C 2022-11-01
+5818,Digital Goods - Multi Category,CIMB World T&C 2022-11-01
+5912,Drug Stores and Pharmacies,DBS Chromo T&C 2026-09-05
+5941,Sporting Goods Stores,DBS Chromo T&C 2026-09-05
+5942,Book Stores,HSBC Revolution T&C 2026-04-01
+5944,"Clock, Jewelry, Watch, and Silverware Store",CIMB World T&C 2022-11-01
+5945,"Hobby, Toy, and Game Shops",DBS Chromo T&C 2026-09-05
+5948,Leather Goods and Luggage Stores,CIMB World T&C 2022-11-01
+5960,Direct Marketing Insurance Services,OCBC exclusion list 2026-11-04
+5977,Cosmetic Stores,DBS Chromo T&C 2026-09-05
+5993,Cigar Stores and Stands,OCBC exclusion list 2026-11-04
+6010,Banks - Manual / Automated Cash Disbursement,OCBC exclusion list 2026-11-04
+6012,"Financial Institutions - Merchandise, Services and Debt Repayment",OCBC exclusion list 2026-11-04
+6051,"Foreign Currency, Money Orders, Stored Value and Debt Repayment",OCBC exclusion list 2026-11-04
+6211,Securities - Brokers and Dealers,OCBC exclusion list 2026-11-04
+6300,"Insurance Sales, Underwriting and Premiums",OCBC exclusion list 2026-11-04
+6513,Real Estate Agents and Property Management,OCBC exclusion list 2026-11-04
+6540,Stored Value Card Purchase/Load and Wallet Funding Transactions,OCBC exclusion list 2026-11-04
+7011,"Lodging – Hotels, Motels, Resorts, Central Reservation Services (Not Elsewhere Classified)",DBS Chromo T&C 2026-09-05
+7311,Advertising Services,OCBC 365 T&C 2026-11-01
+7349,Cleaning and Maintenance Services,OCBC exclusion list 2026-11-04
+7399,Business Services (Not Elsewhere Classified),DBS Woman's Card T&C 2026-11-05
+7512,Car Rental Agencies (Not Elsewhere Classified),Citi SMRT T&C 2024-12-16
+7523,Parking Lots, Parking Meters and Garages,OCBC exclusion list 2026-11-04
+7531,Automotive Body Repair Shops,CIMB World T&C 2022-11-01
+7534,Tire Retreading and Repair Shops,CIMB World T&C 2022-11-01
+7535,Automotive Paint Shops,CIMB World T&C 2022-11-01
+7538,Automotive Service Shops,CIMB World T&C 2022-11-01
+7832,Motion Picture - Theaters,CIMB World T&C 2022-11-01
+7995,"Betting, Lottery, Casino Gaming and Gambling Transactions",OCBC exclusion list 2026-11-04
+8011,"Medical Services, Doctors",UOB Absolute T&C 2026-08-04
+8043,"Medical Services, Opticians",UOB Absolute T&C 2026-08-04
+8062,Hospitals,OCBC exclusion list 2026-11-04
+8099,Medical and Health Services,UOB Absolute T&C 2026-08-04
+8211,Elementary and Secondary Schools,OCBC exclusion list 2026-11-04
+8220,"Colleges, Universities and Professional Schools",OCBC exclusion list 2026-11-04
+8241,Correspondence Schools,OCBC exclusion list 2026-11-04
+8244,Business and Secretarial Schools,OCBC exclusion list 2026-11-04
+8249,Vocational and Trade Schools,OCBC exclusion list 2026-11-04
+8299,Schools and Educational Services (Not Elsewhere Classified),OCBC exclusion list 2026-11-04
+8398,Charitable and Social Service Organisations,OCBC exclusion list 2026-11-04
+8651,Political Organisations,OCBC exclusion list 2026-11-04
+8661,Religious Organisations,OCBC exclusion list 2026-11-04
+8675,Automobile Associations,OCBC exclusion list 2026-11-04
+8699,"Membership Organisations, Labour Unions and Professional Associations",OCBC exclusion list 2026-11-04
+9211,"Court Costs, Alimony and Child Support",OCBC exclusion list 2026-11-04
+9222,Fines,OCBC exclusion list 2026-11-04
+9223,Bail and Bond Payments,OCBC exclusion list 2026-11-04
+9311,Tax Payments,OCBC exclusion list 2026-11-04
+9399,Government Services (Not Elsewhere Classified),OCBC exclusion list 2026-11-04
+9402,Postal Services - Government Only,OCBC exclusion list 2026-11-04
+9405,Government Agencies and Intra-Government Purchases,OCBC exclusion list 2026-11-04

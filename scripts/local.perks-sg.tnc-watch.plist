@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Monthly T&C watch. Install (after approval):
+     cp scripts/local.perks-sg.tnc-watch.plist ~/Library/LaunchAgents/
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.perks-sg.tnc-watch.plist
+     Remove: launchctl bootout gui/$(id -u)/local.perks-sg.tnc-watch -->
+<dict>
+  <key>Label</key><string>local.perks-sg.tnc-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/szy/Documents/agentic_projects/perks-sg/scripts/tnc_watch.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/szy/Documents/agentic_projects/perks-sg</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Day</key><integer>26</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/szy/Documents/agentic_projects/perks-sg/data/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/szy/Documents/agentic_projects/perks-sg/data/logs/launchd.err.log</string>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>

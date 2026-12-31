@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>perks-sg — which card earns you the most miles?</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f5f2; --card:#fff; --line:#e1e3dc; --ink:#17201b; --muted:#5d675f; --accent:#1f5c3f; --accent-ink:#fff; --soft:#eef4ef; --bad:#9c2b23; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header.top { display: flex; justify-content: space-between; align-items: center; max-width: 920px; margin: 0 auto; padding: 16px; }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  header.top a { color: var(--muted); font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  main { max-width: 920px; margin: 0 auto; padding: 8px 16px 64px; }
+  .hero { padding: 24px 0 20px; }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.02em; }
+  .hero p { margin: 0; color: var(--muted); max-width: 56ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  h3 { font-size: .95rem; margin: 18px 0 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  input[type=text], input[type=number], textarea { width: 100%; padding: 8px 10px; border: 1px solid #c8cbc3; border-radius: 6px; font: inherit; background: var(--card); color: inherit; }
+  textarea { resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .drop { border: 2px dashed #b7bdb3; border-radius: 10px; padding: 22px; text-align: center; color: var(--muted); background: var(--soft); cursor: pointer; }
+  .drop.over { border-color: var(--accent); }
+  .drop a { color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
+  button { padding: 9px 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 5px 10px; font-size: 13px; }
+  button.small { padding: 5px 10px; font-size: 13px; }
+  button[disabled] { opacity: .5; cursor: default; }
+  .go { margin-top: 14px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .status { font-size: 14px; margin: 0; }
+  .status.ok { color: var(--accent); }
+  .status.bad { color: var(--bad); }
+  .status.warn { color: var(--warn); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .tile .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .tile .v { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; margin: 2px 0; }
+  .tile .d { font-size: 12.5px; color: var(--muted); }
+  .tile.best { border-color: var(--accent); background: var(--soft); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #cats td.nw { white-space: nowrap; }
+  #cats td.wrap { white-space: normal; min-width: 140px; }
+  #cats button.ghost { padding: 3px 8px; font-size: 12px; }
+  td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; word-break: break-word; }
+  .tablewrap { overflow-x: auto; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-weight: 600; }
+  .formrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .formrow input { width: auto; flex: 1 1 110px; min-width: 80px; padding: 5px 7px; font-size: 13px; }
+  .formrow input.mcc { flex: 0 0 72px; min-width: 64px; }
+  .formrow input.bad { border-color: var(--bad); }
+  .corr td { background: var(--soft); }
+  .empty { color: var(--muted); font-size: 14px; }
+  .lb { display: flex; flex-direction: column; gap: 8px; }
+  .lb-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .lb-row.top { border-color: var(--accent); background: var(--soft); }
+  .lb-row.ghost { opacity: .55; border-style: dashed; background: transparent; }
+  .medal { width: 26px; text-align: center; font-size: 18px; flex: none; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: hsl(var(--h, 150) 45% 40%); }
+  .lb-row.ghost .avatar { background: var(--line); color: var(--muted); }
+  .lb-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+  .lb-name { font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lb-count { color: var(--muted); font-size: 13px; }
+  .tier { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); letter-spacing: .03em; }
+  .bar { display: block; height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; max-width: 260px; }
+  .fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .lb-empty { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--soft); margin-bottom: 10px; }
+  .lb-empty-icon { font-size: 28px; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; }
+  footer p { margin: 4px 0; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141815; --card:#1c211d; --line:#2f3832; --ink:#e7ebe6; --muted:#9faa9f; --accent:#6fc394; --accent-ink:#0f1a13; --soft:#1d2a22; --bad:#f08a80; --warn:#d9a94e; }
+    input[type=text], input[type=number], textarea { border-color: #3d473f; }
+    .drop { border-color: #3d473f; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">perks<span>-sg</span></div>
+  <a href="./dev.html" title="developer view: verbatim text and parse process">dev view</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>Which card should your spend sit on?</h1>
+    <p>Drop your statement PDFs. We read them in this tab, hide your name and address, and show the card that earns you the most miles. Nothing is uploaded.</p>
+  </section>
+
+  <section class="card" id="setup">
+    <h2>1. Hide your details</h2>
+    <p class="sub">Type your name and address exactly as printed on the statement. They are replaced with tokens inside this tab before anything is analysed.</p>
+    <div class="row2">
+      <div>
+        <label for="name">Name as printed</label>
+        <input id="name" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <label for="address">Address lines as printed</label>
+        <textarea id="address" rows="2" autocomplete="off" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <h2 style="margin-top:20px">2. Add statements</h2>
+    <p class="sub">PDF or text, one or more banks. Files stay on your device.</p>
+    <div id="drop" class="drop">Drop statements here, or <a id="pick">choose files</a>
+      <input id="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" multiple hidden>
+    </div>
+    <p id="fileinfo" class="muted"></p>
+    <button id="go" class="go" type="button" disabled>Show my best card</button>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <p id="verdict" class="status"></p>
+    <div id="failbody" hidden>
+      <h3>Masked preview — do not share</h3>
+      <p class="sub">This file had values we could not classify, so no report was built. Add the suggested lines above and try again.</p>
+      <pre id="masked" class="muted" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre>
+      <pre id="suggest" class="muted" style="white-space:pre-wrap"></pre>
+      <div style="margin-top:10px">
+        <button id="sendbug" class="ghost small" type="button">Report this file to GitHub</button>
+        <span id="sendbug-note" class="muted" style="font-size:12px">Sends only the masked lines above, not the file.</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="results" hidden>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card">
+      <h2>Best card for all this spend</h2>
+      <p class="sub" id="miles-sub"></p>
+      <div class="tablewrap"><table id="miles"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Cashback, for comparison</h2>
+      <p class="sub">Miles equivalent at 2.0 c/mi.</p>
+      <div class="tablewrap"><table id="cash"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Where your spend is</h2>
+      <p class="sub">Spend grouped by merchant category (MCC). Spotted a wrong category? Tell us.</p>
+      <div class="tablewrap"><table id="cats"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Unconfirmed transactions</h2>
+      <p class="sub" id="unconf-sub"></p>
+      <div class="tablewrap"><table id="unconf"></table></div>
+    </section>
+
+    <section class="card" id="contribcard">
+      <h2>Your contributions <span id="you-tier" class="tier"></span></h2>
+      <p class="sub">Records are saved in this browser as you add them — no file needed. Sending them to the ledger opens with the public repo (one-click GitHub sign-in).</p>
+      <label for="handle">Your name or nickname (optional, credited if accepted)</label>
+      <input id="handle" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Ah Kow or octocat" style="max-width:260px">
+      <div id="contriblist" style="margin-top:10px"></div>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+        <button id="send" class="small" type="button">Send to GitHub</button>
+        <button id="download" class="ghost small" type="button">Export JSON (backup)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Contributors</h2>
+      <p class="sub">Ranked by confirmed MCC ledger entries.</p>
+      <div id="contributors"></div>
+    </section>
+
+  </div>
+</main>
+<script type="module" src="./enduser.js"></script>
+</body>
+</html>

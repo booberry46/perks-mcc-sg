@@ -1,0 +1,91 @@
+# Dated T&C changes and promotion end dates collected in the 2026-12-26 market review.
+# scripts/review_due.py prints events inside a window and stale source snapshots.
+# Re-check the source PDF on/after each date; move the entry to "done" in the study file.
+cadence: monthly
+last_review: 2026-12-26
+next_review: 2027-01-26
+events:
+  - date: 2026-12-31
+    card: hsbc-live-plus
+    what: Additional 3% (8% total) promo on dining/shopping/entertainment ends; applies to cards issued 1 Apr 2025 - 31 Dec 2026 for their first 2 calendar quarters (5% base stays)
+    source: studies/market-2026-12/hsbc-sc.md
+  - date: 2026-12-31
+    card: sc-smart
+    what: EV charging bonus (MCC 5552) ends; additional 3% promo also ends (brought forward from 31 Mar 2027)
+    source: studies/market-2026-12/hsbc-sc.md
+  - date: 2026-12-31
+    card: uob-visa-signature
+    what: 5 mpd overseas dining/shopping campaign (18 Nov - 31 Dec 2026) ends
+    source: studies/market-2026-12/uob.md
+  - date: 2026-12-31
+    card: trust-freedom
+    what: Stockback mode 3% local/3% foreign promo ends; drops to 2% local / 0.5% foreign from 1 Jan 2027
+    source: studies/market-2026-12/ocbc-trust.md
+  - date: 2026-12-31
+    card: ocbc-infinity
+    what: welcome promo 10X cashback on first S$2,000 eligible spend ends
+    source: studies/market-2026-12/ocbc-trust.md
+  - date: 2026-12-31
+    card: dcs-ultimate-platinum-mc
+    what: Travel Cashback Promotion (+2% on airline MCC 3000-3308/4511 and hotel MCC 3501-3999/7011; 4% total, shared S$200/month cap) ends; base 2% stays
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2026-12-31
+    card: amex-kf-ascend
+    what: complimentary Hilton night voucher benefit discontinued; unredeemed vouchers usable to this date
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2027-01-31
+    card: trust-link
+    what: bonus tier KFS images valid 1 Nov 2025 - 31 Jan 2027; re-check tier table after this date
+    source: studies/market-2026-12/ocbc-trust.md
+  - date: 2027-03-31
+    card: ocbc-rewards
+    what: 15x OCBC$ campaign (Watsons, Lazada, Shopee, Taobao, TikTok Shop; extra 5,000 OCBC$/month cap) ends
+    source: studies/market-2026-12/ocbc-trust.md
+  - date: 2027-01-01
+    card: uob-evol
+    what: overseas FX cashback in Australia drops from 1% to 0.5% (China and Europe unchanged) till 31 Dec 2027
+    source: studies/market-2026-12/uob.md
+  - date: 2027-01-06
+    card: dbs-altitude
+    what: Priority Pass visit fee rises US$35 -> US$38
+    source: studies/market-2026-12/dbs-posb.md
+  - date: 2027-01-31
+    card: uob-absolute-cashback
+    what: contactless +0.3% cashback campaign (4 Aug 2026 - 31 Jan 2027) ends
+    source: studies/market-2026-12/uob.md
+  - date: 2027-01-31
+    card: uob-one
+    what: overseas dining/shopping bonus (+2.67%, cap S$120; 1 Nov 2026 - 31 Jan 2027) ends
+    source: studies/market-2026-12/uob.md
+  - date: 2027-01-31
+    card: amex-platinum
+    what: welcome offer campaign (40,000 MR pts new / 20,000 existing, S$4,000 in 3 months) valid until this date; T&C itself undated
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2027-05-18
+    card: amex-kf
+    what: SIA S$100 statement credit campaign ends (charge S$6,000 19 Nov 2026 - 18 May 2027, then book a SIA flight >= S$400 within 2 months)
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2027-06-20
+    card: dcs-ultimate-platinum-up
+    what: Spend & Get promo ends (+4% Mainland China / +2% other, 21 Dec 2026 - 20 Jun 2027; S$10/txn, 5 txns/month, monthly quotas 350/1,000; txn >= S$150)
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2027-10-31
+    card: amex-kf-ascend
+    what: foreign-spend voucher qualification period ends (S$10,000 foreign currency 1 Nov 2026 - 31 Oct 2027 -> 18,000-mile voucher)
+    source: studies/market-2026-12/amex-cimb-dcs.md
+  - date: 2027-03-31
+    card: ocbc-365
+    what: Watsons 3% bonus valid_until 2027-03-31 (see data/cards/ocbc-365.yaml)
+    source: data/cards/ocbc-365.yaml
+  - date: 2027-03-31
+    card: uob-prvi-miles
+    what: Expedia booking period (1 Apr 2026 - 31 Mar 2027) ends
+    source: studies/market-2026-12/uob.md
+  - date: 2027-08-15
+    card: uob-prvi-miles
+    what: Agoda bookings till 15 Aug 2027 (stay till 15 Nov 2027)
+    source: studies/market-2026-12/uob.md
+  - date: 2027-12-31
+    card: uob-evol
+    what: overseas FX cashback campaign ends
+    source: studies/market-2026-12/uob.md

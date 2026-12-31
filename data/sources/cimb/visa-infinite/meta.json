@@ -1,0 +1,9 @@
+{
+  "url": "https://www.cimb.com.sg/content/dam/cimbsg/personal/document/tnc/cards/cards-tnc/vi-card.pdf",
+  "snapshot": "cimb-visa-infinite-tnc.pdf",
+  "title": "Terms and conditions governing CIMB Visa Infinite Cashback Programme",
+  "version": "13 August 2019",
+  "fetched": "2026-12-26",
+  "sha256": "b8cfe8d0035066cde12ec48e2199280e736229f368ac6a697e032227e6ff057f",
+  "note": "cimb.com.sg returns 403 to scripted fetches; fetch via browser/Playwright and compare sha256."
+}

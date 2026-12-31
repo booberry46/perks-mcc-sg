@@ -1,0 +1,11 @@
+{
+  "url": "https://help.heymax.ai/en/articles/11155086-transfer-atome-points-to-max-miles",
+  "snapshot": "article.html",
+  "title": "Transfer Atome+ points to Max Miles",
+  "version": "24 November 2026",
+  "fetched": "2026-12-28",
+  "sha256": "bcf53062327a6efe3f6eed6c3c6c89a6ee9d08ae4ef7295c1b87e0ff205a2677",
+  "source_tier": "provider (non-bank: HeyMax)",
+  "notes": "650 Atome+ Points = 400 Max Miles; 1,600 Atome+ Points = 1,000 Max Miles; cap 6,000 Atome+ points per month; code redeemed in HeyMax app. Page still calls these an introductory rate 'until the end of August 2025'.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

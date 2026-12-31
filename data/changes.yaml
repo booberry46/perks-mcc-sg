@@ -1,0 +1,10 @@
+# Append-only log of card-rule findings from the monthly T&C refresh (Loop 1).
+# Newest first. scripts/build_web_bundle.py copies this list into
+# web/data/bundle.json and rewrites the README "Rule changes" block.
+# Fields: date (ISO), card (card id, or "*" for several), source_url, summary (one line).
+checked: 2026-12-31
+entries:
+  - date: 2026-12-26
+    card: "*"
+    source_url: data/cards/
+    summary: "Initial rules for 5 cards: OCBC 365, CIMB World Mastercard, HSBC Revolution, Citi Rewards, Citi PremierMiles."

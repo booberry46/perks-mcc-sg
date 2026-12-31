@@ -1,0 +1,11 @@
+{
+  "url": "https://help.heymax.ai/en/collections/12669012-transfer-points-to-max-miles",
+  "snapshot": "collection.html",
+  "title": "Transfer points to Max Miles (HeyMax Help collection)",
+  "version": "Live collection fetched 2026-12-28; lists 3 articles",
+  "fetched": "2026-12-28",
+  "sha256": "9e012eac4e6965c6eb3392feb42a9cfa6e6876d17b7efb24278e68e628d61c7f",
+  "source_tier": "provider (non-bank: HeyMax)",
+  "notes": "The whole collection has 3 articles: Transfer yuu Points to Max Miles; Transfer Atome+ points to Max Miles; Earn Max Miles with the Trust Freedom Card.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

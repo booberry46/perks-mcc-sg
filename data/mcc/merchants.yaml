@@ -1,0 +1,832 @@
+# Descriptor -> MCC confirmation ledger.
+#
+# audit.py classifies a transaction only when its statement descriptor matches an
+# entry below (fees are handled by transaction type in audit.py). An unmatched
+# descriptor is reported UNCONFIRMED and the audit exits 1 - the same fail-closed
+# contract as sanitise.py. Do not add an entry without a recorded source.
+#
+# Evidence source: check-mcc.sg merchant-decision API, checked 2026-12-26.
+# status   officially_verified = check-mcc.sg verified tier
+#          user_reported = cardholder confirmed the merchant category
+#                          (entry carries its own `source`)
+# confidence high = merchant-confirmed / processor / agreeing statement reports
+#            limited = verified for the path but with a single/short evidence base
+# NOTE: check-mcc.sg is NOT issuer-authoritative. Only OCBC's own record confirms
+# the MCC of a posted transaction; treat these as reported evidence, cited.
+checked: 2026-12-26
+source: https://www.check-mcc.sg
+entries:
+  - match: "KOUFU"
+    merchant: "Koufu"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KOPITIAM FP APP PAY"
+    merchant: "Kopitiam Investment Pte L (app payment)"
+    mcc: "5814"
+    path: unknown
+    status: officially_verified
+    confidence: limited
+
+  - match: "DIN TAI FUNG"
+    merchant: "Din Tai Fung"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "GETGO"
+    merchant: "Getgo"
+    mcc: "7512"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "7-ELEVEN"
+    merchant: "7-Eleven"
+    mcc: "5499"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PRIME SUPERMARKET"
+    merchant: "Prime Supermarket"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "FAIRPRICE GROUP HAW"
+    merchant: "Fairprice Group Hawker"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SP DIGITAL"
+    merchant: "SP Digital PL-Utilitie"
+    mcc: "4900"
+    path: unknown
+    status: officially_verified
+    confidence: limited
+
+  - match: "DOCTOR ANYWHERE"
+    merchant: "Doctor Anywhere"
+    mcc: "8099"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "SKECHERS"
+    merchant: "Skechers"
+    mcc: "5661"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "TIKTOK SHOP"
+    merchant: "Tiktok Shop"
+    mcc: "5399"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "ESSO"
+    merchant: "Esso"
+    mcc: "5541"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "IHERB"
+    merchant: "Iherb"
+    mcc: "5499"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "SHOPEE APPLEPAY"
+    merchant: "SHOPEE APPLEPAY SINGAPORE"
+    mcc: "5331"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "ZYM MOBILE"
+    merchant: "Zym Mobile"
+    mcc: "4812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MCDONALDS"
+    merchant: "Mcdonalds"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "WHIZ COMMUNICATIONS"
+    merchant: "Whizcomms"
+    mcc: "4814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SPOTIFY"
+    merchant: "Spotify"
+    mcc: "5815"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "SUBWAY"
+    merchant: "Subway"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KRISPY KREME"
+    merchant: "Krispy Kreme"
+    mcc: "5462"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "DECATHLON"
+    merchant: "Decathlon"
+    mcc: "5941"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "TADA"
+    merchant: "Tada"
+    mcc: "4121"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "LUCKIN COFFEE (SGP)"
+    merchant: "Luckin Coffee"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "POPULAR BOOK"
+    merchant: "Popular"
+    mcc: "5942"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "EIGHT TELECOM"
+    merchant: "Eight Telecom"
+    mcc: "4814"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "MYACTIVESG"
+    merchant: "Activesg"
+    mcc: "9399"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "BUS/MRT"
+    merchant: "Simplygo (transit rides)"
+    mcc: "4111"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "TRIP.COM"
+    merchant: "Trip.com"
+    mcc: "4722"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "LAZADA"
+    merchant: "Lazada"
+    mcc: "5311"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "LENSKART"
+    merchant: "Lenskart Singapore"
+    mcc: "8043"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "HDB SEASON PARKING"
+    merchant: "HDB (Season Parking)"
+    mcc: "9399"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PIZZA HUT"
+    merchant: "Pizza Hut"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "WATSONS"
+    merchant: "Watsons"
+    mcc: "5912"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "COLD STORAGE"
+    merchant: "Cold Storage"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PEOPLES ASSOCIATION"
+    merchant: "People's Association"
+    mcc: "9399"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PEOPLE'S ASSOCIATION"
+    merchant: "People's Association"
+    mcc: "9399"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "NETFLIX.COM"
+    merchant: "Netflix.com"
+    mcc: "4899"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "ETIQA INSURANCE"
+    merchant: "Etiqa Insurance"
+    mcc: "6300"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "FWD SINGAPORE"
+    merchant: "FWD insurance"
+    mcc: "6300"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "LUCKINCOFFEE"
+    merchant: "Luckin Coffee"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SWENSEN"
+    merchant: "Swensen's"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "CHATERAISE"
+    merchant: "Chateraise"
+    mcc: "5462"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "ENCIK TAN"
+    merchant: "Encik Tan"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "LLAO LLAO"
+    merchant: "Llao Llao"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "GUARDIAN"
+    merchant: "Guardian"
+    mcc: "5912"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SHENG SIONG"
+    merchant: "Sheng Siong"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "DON DON DONKI"
+    merchant: "Don Don Donki"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "UNIQLO"
+    merchant: "Uniqlo"
+    mcc: "5651"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "STARBUCKS"
+    merchant: "Starbucks"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "CHAGEE"
+    merchant: "Chagee"
+    mcc: "5814"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "AJISEN"
+    merchant: "Ajisen Ramen"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "REDMART"
+    merchant: "Redmart"
+    mcc: "5411"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "NTUC FAIRPRICE"
+    merchant: "NTUC FairPrice"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "JACK S PLACE"
+    merchant: "Jacks Place"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "CABCHARGE"
+    merchant: "Cabcharge Asia"
+    mcc: "7399"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "K COOK"
+    merchant: "K Cook"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "RAFFLES MEDICAL"
+    merchant: "Raffles Medical Clinic"
+    mcc: "8011"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MALAYSIA BOLEH"
+    merchant: "Malaysia Boleh!"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "OLD CHANG KEE"
+    merchant: "Old Chang Kee"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KFC SK"
+    merchant: "KFC"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MCDONALD'S"
+    merchant: "McDonald's"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KOPITIAM INVESTMENT"
+    merchant: "Kopitiam"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "BURGER KING"
+    merchant: "Burger King"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "POLAR PUFFS"
+    merchant: "Polar Puffs & Cakes"
+    mcc: "5462"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "BREADTALK"
+    merchant: "Breadtalk"
+    mcc: "5462"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "ASTONS"
+    merchant: "Aston's"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SERAYA ENERGY"
+    merchant: "Seraya Energy (electricity retailer)"
+    mcc: "4900"
+    path: merchant_website
+    status: user_reported
+    confidence: high
+    source: "cardholder, 2026-12-26: utilities"
+
+  - match: "RITZ CARLTON MILLENIA"
+    merchant: "The Ritz-Carlton Millenia (dining)"
+    mcc: "5812"
+    path: in_store_terminal
+    status: user_reported
+    confidence: high
+    source: "cardholder, 2026-12-26: dining"
+
+  - match: "RAFFLES JUNIOR-WATE"
+    merchant: "Raffles Medical (statement descriptor)"
+    mcc: "8011"
+    path: unknown
+    status: user_reported
+    confidence: high
+    source: "cardholder, 2026-12-26: Raffles Medical (medical)"
+
+  - match: "GIVING.SG"
+    merchant: "Giving.sg (charity)"
+    mcc: "8398"
+    path: online
+    status: user_reported
+    confidence: high
+    source: "cardholder, 2026-12-26: charity"
+
+  # --- CUSTOMER_B intake, 2026-12-26: check-mcc.sg probes (batch 1-3) ---
+
+  - match: "AIA PZ"
+    merchant: "AIA Insurance (statement prefix AIA PZEC / AIA PZWC)"
+    mcc: "6300"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "ASIANA"
+    merchant: "Asiana Airlines"
+    mcc: "3098"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SHOPEE SG MP"
+    merchant: "Shopee SG MP (Diginut Official SG)"
+    mcc: "5262"
+    path: unknown
+    status: officially_verified
+    confidence: limited
+
+  - match: "SHOPEE SINGAPORE MP"
+    merchant: "Shopee (marketplace)"
+    mcc: "5262"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: limited
+
+  - match: "SHOPEEPAY"
+    merchant: "SHOPEEPAY SG SPL (wallet top-up)"
+    mcc: "6540"
+    path: unknown
+    status: officially_verified
+    confidence: limited
+
+  - match: "KOPITIAM"
+    merchant: "Kopitiam"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "FAIRPRICE"
+    merchant: "NTUC FairPrice"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "NTUC FP"
+    merchant: "NTUC FairPrice (statement abbreviation)"
+    mcc: "5411"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PANDUO"
+    merchant: "Pinduoduo (statement 'WEIXIN*PANDUO PLATFORM' = Pinduoduo via WeChat Pay)"
+    mcc: "5399"
+    path: merchant_website
+    status: officially_verified
+    confidence: limited
+
+  - match: "SOLIS BREAST"
+    merchant: "Solis Breast Care & Surgery"
+    mcc: "5047"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MINMED"
+    merchant: "Minmed"
+    mcc: "8099"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "PAN PACIFIC"
+    merchant: "Pan Pacific Hotel"
+    mcc: "7011"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PEACH GARDEN"
+    merchant: "Peach Garden"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "HARVEY NORMAN"
+    merchant: "Harvey Norman"
+    mcc: "5732"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "TAOBAO"
+    merchant: "Taobao"
+    mcc: "5311"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "PURPUR"
+    merchant: "Purpur"
+    mcc: "5621"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "HOOGA"
+    merchant: "HOOGA (home furnishings; Mid Valley 5712 / Plaza Sing 5719)"
+    mcc: "5712"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: limited
+
+  - match: "DAISO"
+    merchant: "Daiso"
+    mcc: "5311"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "ONITSUKA TIGER"
+    merchant: "Onitsuka Tiger"
+    mcc: "5661"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "LOVEBONITO"
+    merchant: "Love Bonito (online)"
+    mcc: "5621"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "LOVE BONITO"
+    merchant: "Love Bonito"
+    mcc: "5621"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "EU YAN SANG (SINGAPORE)"
+    merchant: "Eu Yan Sang (Stores)"
+    mcc: "5499"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: limited
+
+  - match: "EU YAN SANG INTEGRAT"
+    merchant: "Eu Yan Sang (TCM clinic)"
+    mcc: "8099"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: limited
+
+  - match: "TENDERBEST"
+    merchant: "Tenderbest Hgg"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SHILLA"
+    merchant: "Shilla Duty Free"
+    mcc: "5309"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "PACIFIC BOOKSTORES"
+    merchant: "Pacific Bookstores"
+    mcc: "5942"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MITSUBA"
+    merchant: "Mitsuba Japanese Restaurant"
+    mcc: "5812"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "OLIVE YOUNG"
+    merchant: "Olive Young"
+    mcc: "5977"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KKH"
+    merchant: "KKH Retail Pharmacy"
+    mcc: "8062"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "SINGHEALTH"
+    merchant: "SingHealth"
+    mcc: "9399"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  # --- CUSTOMER_B intake, 2026-12-26: check-mcc.sg probes (batch 4-5) ---
+
+  - match: "GOJEK"
+    merchant: "Gojek"
+    mcc: "4121"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "UBER"
+    merchant: "Uber (rides; Uber Eats is 5812 - descriptor is bare UBER)"
+    mcc: "4121"
+    path: merchant_website
+    status: officially_verified
+    confidence: limited
+
+  - match: "APPLE.COM/BILL"
+    merchant: "Apple digital services (iCloud/App Store billing descriptor)"
+    mcc: "5818"
+    path: merchant_website
+    status: officially_verified
+    confidence: limited
+
+  - match: "KFC"
+    merchant: "KFC"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KIDDY PALACE"
+    merchant: "Kiddy Palace"
+    mcc: "5641"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "ISETAN"
+    merchant: "Isetan (department store)"
+    mcc: "5311"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "MUJI"
+    merchant: "Muji"
+    mcc: "5331"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "TOYS R US"
+    merchant: "Toys R Us"
+    mcc: "5945"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "GRABTAXI"
+    merchant: "Grab (rides)"
+    mcc: "4121"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "GRAB* A-"
+    merchant: "Grab (rides; statement descriptor 'GRAB* A-<code>')"
+    mcc: "4121"
+    path: merchant_website
+    status: officially_verified
+    confidence: limited
+
+  - match: "WATSON'S"
+    merchant: "Watsons (statement apostrophe variant)"
+    mcc: "5912"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "BUS / MRT"
+    merchant: "SimplyGo (transit rides; statement spacing variant)"
+    mcc: "4111"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  # --- CUSTOMER_B intake, 2026-12-26: check-mcc.sg probes (batch 6) ---
+
+  - match: "TOYS'R'US"
+    merchant: "Toys R Us (statement apostrophe variant)"
+    mcc: "5945"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "KRIS SHOP"
+    merchant: "KrisShop (SIA duty free)"
+    mcc: "5309"
+    path: merchant_website
+    status: officially_verified
+    confidence: high
+
+  - match: "MONEYMAX"
+    merchant: "MoneyMax"
+    mcc: "5944"
+    path: merchant_website
+    status: officially_verified
+    confidence: high

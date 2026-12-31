@@ -1,0 +1,119 @@
+# Citi PremierMiles Card — Citi Miles rules.
+# Extracted 2026-12-26 from the PremierMiles Program T&C (Part B of the
+# Cardmember's Agreement), the Citi rewards exclusion list and the product page.
+# Snapshots under data/sources/citi/.
+card: citi-premiermiles
+issuer: Citi
+name: Citi PremierMiles Card
+kind: points                       # earns Citi Miles, not cashback
+point_name: Citi Miles
+source:
+  tnc_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card/pdf/citi-premiermiles-card-members-agreement.pdf
+  tnc_version: Printed Feb 2025, effective 1 May 2025 (Part B, clause 3)
+  exclusion_list_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+  exclusion_list_version: Updated November 2024, effective 16 December 2024
+  product_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
+  redemption_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/citi/premiermiles-program/citi-premiermiles-card-members-agreement.pdf
+    - data/sources/citi/rewards-exclusion-list/rewards-exclusion-list.pdf
+
+# cl. 3.1: Citi Miles credited monthly from each retail purchase.
+period: statement_month
+
+earn:
+  local_miles_per_dollar: 1.2      # cl. 3.1: local (S$ denominated) retail purchases
+  overseas_miles_per_dollar: 2.2   # cl. 3.1: overseas (non-S$) retail purchases
+  rounding: "cl. 3.2: each retail purchase rounded down to the nearest Citi Mile"
+  supplementary: "cl. 3.1: supplementary card spend is aggregated with the principal; supplementary cardmembers do not earn Citi Miles"
+
+cap: none                          # cl. 3: no cap in the PremierMiles Program T&C
+points_expiry: none                # cl. 3.6: "There is no expiry date for Citi Miles."
+
+# cl. 3.3: excluded from retail purchases -> no Citi Miles.
+exclusions:
+  transaction_types:
+    - annual fees, interest, late payment charges, GST, cash advances, instalment/easy/extended/equal payment plans, preferred payment plans, balance transfers, quasi-cash, fees
+    - funds transfers using the card as source of funds
+    - bill payments (Citibank Online or any channel/agent)
+    - payments to educational institutions
+    - payments to government institutions and services (court cases, fines, bail and bonds, tax, postal services, parking lots and garages, intra-government purchases)
+    - payments to insurance companies (sales, underwriting, premiums)
+    - payments to financial institutions (banks and brokerages)
+    - payments to non-profit organisations
+    - betting or gambling
+    - top-ups or payment of funds to payment service providers, prepaid cards and prepaid accounts
+    - transit-related transactions
+    - excluded MCCs / merchants in the exclusion list (cl. 3.3(xii))
+  mccs:
+    - 4829  # Wire Transfer Money Orders
+    - 4900  # Utilities – Electric, Gas, Water, Sanitary
+    - 5199  # Nondurable Goods (NEC)
+    - 5960  # Direct Marketing – Insurance Services
+    - 5993  # Cigar Stores and Stands
+    - 6012  # Financial Institutions – Merchandise, Services, Debt Repayment
+    - 6050  # Quasi Cash – Financial Institutions
+    - 6051  # Non-Financial Institutions – FX, Money Orders, Stored Value, Travellers Cheques, Debt Repayment
+    - 6211  # Securities – Brokers and Dealers
+    - 6300  # Insurance Sales, Underwriting and Premiums
+    - 6513  # Real Estate Agents and Managers – Rentals
+    - "6529-6540"  # Quasi Cash / Financial Services
+    - 7349  # Cleaning and Maintenance, Janitorial Services
+    - 7511  # Quasi Cash – Truck Stop Transactions
+    - 7523  # Parking Lots, Parking Meters and Garages
+    - 7800  # Government-Owned Lotteries (US region only)
+    - 7995  # Betting, Lottery, Casino Gaming, Off-Track Betting
+    - 8062  # Hospitals
+    - "8211-8299"  # Education institutions
+    - 8398  # Charitable and Social Service Organizations
+    - 8651  # Political Organizations
+    - 8661  # Religious Organizations
+    - "9000-9999"  # Government services
+    - 9754  # Quasi Cash – Gambling – Horse Racing, Dog Racing, State Lotteries
+  merchants:
+    - AXS
+    - "AMAZE* AXS"
+    - BANC DE BINARY
+    - BUS/MRT
+    - "AMAZE* BUS/MRT"
+    - EZ-link
+    - "AMAZE* EZ-link"
+    - OANDA ASIA PAC
+    - SAM
+    - Saxo Cap Mkts Pte Ltd
+    - "SIMPLYGO*"
+    - "SPL AUTO*"
+    - "SPL ATU*"
+    - "SPL ONLINE*"
+    - SKYFX.COM
+    - TL-ABT
+    - TRANSIT
+    - "AMAZE* TRANSIT"
+    - Transit Link
+    - Youtrip Singapore SG
+
+# cl. 3.4 / 3.5: 10,000 Citi Miles on annual membership renewal, if retail purchases were charged that year and the annual fee is paid in cash.
+renewal_bonus:
+  miles: 10000
+  clauses: "cl. 3.4 / 3.5"
+
+redemption:
+  source_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
+  fetched: 2026-12-26
+  rates:
+    - from: Citi Miles
+      points: 10000
+      airline_miles: 10000   # 1:1
+  effective_miles_per_dollar:
+    local: 1.2
+    overseas: 2.2
+
+annual_fee:
+  principal: 196.20
+  supplementary: 0
+  clause: "product page 2026-12-26"
+min_income:
+  singaporean_pr: 30000
+  foreigner: 42000
+  clause: "product page 2026-12-26"

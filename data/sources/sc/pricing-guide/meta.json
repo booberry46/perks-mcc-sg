@@ -1,0 +1,9 @@
+{
+  "url": "https://www.sc.com/sg/pricing-guide/",
+  "snapshot": "pricing-guide.html",
+  "title": "Standard Chartered Singapore Pricing Guide",
+  "version": "not stated on page; individual items carry own effective dates (fetched 2026-12-26)",
+  "fetched": "2026-12-26",
+  "sha256": "0cf373a6cfd90d763a367e17d7c245186fe74ce131cc19723fef78df668d5ab4",
+  "volatile": "Incapsula script tag appended to the raw HTML intermittently (verified 2026-12-28); page body otherwise identical"
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card",
+  "snapshot": "90-degrees-travel-credit-card-product.md",
+  "title": "OCBC 90°N Card product page",
+  "version": "Live page read via r.jina.ai on 2026-12-28",
+  "fetched": "2026-12-28",
+  "sha256": "f1381479ec6efbe2bfccfd3b71381489097d0f5852077d31736940d773be1969",
+  "retrieved_via": "r.jina.ai reader text of the live OCBC product page (live ocbc.com returns HTTP 403 Incapsula from this network; page content renders client-side)",
+  "source_tier": "issuer (OCBC Bank)",
+  "notes": "1 90°N Mile = 1 KrisFlyer Mile or 1% cashback; same 9 airline/hotel partners as the Rewards Card page. No Max Miles, HeyMax or yuu."
+}

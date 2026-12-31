@@ -1,0 +1,90 @@
+# CIMB World Mastercard — cashback rules.
+# Extracted 2026-12-26 from the T&C PDF under data/sources/cimb/ and the
+# product page. Every rule names the clause it came from.
+card: cimb-world-mastercard
+issuer: CIMB
+name: CIMB World Mastercard
+source:
+  tnc_url: https://www.cimb.com.sg/content/dam/cimbsg/personal/document/cards/terms-and-conditions/tnc-worldmastercard-wef-1nov22.pdf
+  tnc_version: 1 November 2022
+  product_url: https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards/cimb-world-mastercard.html
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/cimb/world-mastercard/tnc-worldmastercard-wef-1nov22.pdf
+
+# T&C cl. 1b/1e/2b: minimum spend is on Retail Transactions posted in the
+# SAME STATEMENT MONTH (statement period, not calendar month).
+period: statement_month
+
+# Tiers (cl. 1a-1c, 2a-2b). Retail posted = eligible + other, excluding Clause 4.
+tiers:
+  - when_retail_posted_at_least: 1000
+    eligible_rate: 0.02           # cl. 1b: 2% unlimited on Eligible Categories
+    other_rate: 0.01              # cl. 2a/2b: 1% on all other, min S$500 met
+  - when_retail_posted_at_least: 500
+    eligible_rate: 0.01           # cl. 1c: below S$1,000 -> 1% on Eligible Categories
+    other_rate: 0.01
+  - when_retail_posted_at_least: 0
+    eligible_rate: 0.01           # cl. 1c
+    other_rate: 0                # cl. 2b: 1% on other spend needs S$500
+# ponytail: the <S$500 other_rate=0 follows cl. 2b literally; cl. 1c does not
+# restate a floor for the 1% eligible rate. Confirm with CIMB if it ever bites.
+
+cap: none                          # cl. 1f / 2e: no cap on cashback earnings
+
+# Clause 3: Eligible Categories (2% tier). All local and overseas.
+eligible_categories:
+  - name: wine_dine_food_delivery
+    mccs: [5811, 5812, 5813, 5814]
+    merchants: [Deliveroo, Foodpanda, WhyQ, Airasia Food]
+    merchant_notes:
+      - GrabFood only when the Grab transaction is classified MCC 5814
+      - Online food delivery merchants whose main business is Wine & Dine are included
+    not_eligible:
+      - wedding banquets
+      - bars, lounges, clubs, restaurants and other eating places within hotels
+      - Grab transactions not classified MCC 5814
+      - top-ups of funds to service providers incl GrabPay
+  - name: movies_digital_entertainment
+    mccs: [5815, 5816, 5818, 7832]
+    merchants: [Youtube, VIMEO, Apple, Viu, Netflix, Spotify, iTunes, Google Play Store, Disney+, Amazon Prime Video]
+    merchant_condition: online transactions with POS entry mode 09, 10 or 81
+    not_eligible:
+      - subscriptions with Starhub and Singtel
+  - name: taxi_automobile
+    mccs: [4121, 5013, 5511, 5521, 5531, 5532, 5533, 5592, 7531, 7534, 7535, 7538]
+    not_eligible:
+      - top-ups of funds to service providers incl GrabPay
+  - name: luxury_goods
+    mccs: [5094, 5944, 5948]
+
+# Clause 4: excluded from Retail Transactions, minimum spend and cashback.
+exclusions:
+  items:
+    - ez-Link / Transit Link top-up or reload
+    - payments to CardUp, iPaymy, Mileslife, SmoovPay, YouTrip
+    - top-ups or payment of funds to payment service providers (GrabPay, Singtel Dash, ShopeePay, Lazada top-ups)
+    - online trading platforms and brokerages
+    - cryptocurrency transactions
+    - cash advances
+    - gambling-related transactions
+    - quasi-cash transactions
+    - payments to insurance companies
+    - payments to government institutions (incl. government services, postal services, purchases, court costs, fines, bail, tax payments)
+    - donations or payments to non-profit organisations (incl. religious, charitable, social services)
+    - payments for utilities (electric, gas, heating oil, sanitary, water)
+    - payments via AXS network
+    - payments via SAM network
+    - late payment or interest charges
+    - fees for transfer of debit balance from another credit card
+    - other interest, fees and charges (cash advance, annual/monthly fees)
+    - balance or funds transfers to/from own CIMB credit card account
+    - cancelled, voided or reversed transactions
+    - any other transactions prescribed by the Bank
+
+notes:
+  - cl. 5a: supplementary card spend counts toward minimum spend; cashback credits to principal account
+  - cl. 5b: i.Pay Plan instalment payments do not count toward minimum spend
+  - cl. 1e/2d: transactions posted after the statement month count toward the following month
+
+annual_fee: 0   # no annual fee for life (product page 2026-12-26)

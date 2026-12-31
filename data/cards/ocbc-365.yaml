@@ -1,0 +1,136 @@
+# OCBC 365 Credit Card — cashback rules.
+# Extracted 2026-12-26 from the T&C PDF and exclusion list under
+# data/sources/ocbc/. Every rule names the clause it came from.
+# Refresh: scripts/refresh.py -- card hand-check on hash change.
+card: ocbc-365
+issuer: OCBC
+name: OCBC 365 Credit Card
+source:
+  tnc_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf
+  tnc_version: 1 November 2026
+  exclusion_list_url: https://go.ocbc.com/transactionexclusionlist
+  exclusion_list_version: 4 November 2026
+  product_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/ocbc/365-credit-card/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf
+    - data/sources/ocbc/rewards-exclusion-list/ocbc-cards-rewards-transaction-exclusion-list-2026-11-04.pdf
+
+# T&C cl. 4a: cashback computed on posted transactions in the calendar month.
+period: calendar_month
+
+min_spend:
+  amount: 800
+  clause: "3a: Minimum Spend Requirement S$800; aggregable across principal and supplementary; excludes 3(c) Exclusions"
+  meets: posted Card Transactions in the calendar month, excluding Clause 3(c) Exclusions
+
+cap:
+  amount: 160
+  applies_to: Clause 2A cashback (the 6% categories plus Watsons) per card account per calendar month
+  clause: "3a: maximum amount of Cashback ... under Clause 2A is S$160"
+  other_caps: none for 2C/2D (cl. 3b)
+
+# Clause 2A — these rates require min_spend to be met; otherwise they earn base_rate.
+bonus_categories:
+  - name: dining
+    rate: 0.06
+    mccs: [5811, 5812, 5814]
+    not_eligible:
+      - hotel dining and wedding banquet transactions not classified under these MCCs
+      - transactions made by telephone order or mail order
+  - name: groceries
+    rate: 0.06
+    mccs: [5411]
+  - name: land_transport
+    rate: 0.06
+    mccs: [4011, 4111, 4112, 4121, 4131]
+    not_eligible:
+      - EZ-Link and Transit Link top-ups
+  - name: petrol
+    rate: 0.06
+    mccs: [5541, 5542]
+    not_eligible:
+      - fleet card top-ups e.g. Abecha Esso Fleet Card or Speedpass
+  - name: watsons
+    rate: 0.03
+    valid_until: 2027-03-31        # cl. 2A(b): "valid till 31 March 2027"
+    merchants: ["WATSONS*", "Watsons"]
+    not_eligible:
+      - Watsons purchases on online marketplaces e.g. Lazada, Shopee, Amazon
+
+# Clause 2B: 0.25% on all Card Transactions when min_spend is not met; and on
+# everything outside Clause 2A when it is met.
+base_rate: 0.0025
+
+# Clause 2C / 2D — no minimum spend, no cap. Excluded from 2A cap.
+ad_platform:
+  full_payment_rate: 0.01
+  instalment_rate: 0.005
+  merchants: ["99.CO", "EDGEPROP", "PROPERTYGURU", "STREETSINE"]
+  facebook_meta_mcc: 7311
+  not_eligible:
+    - payments made via mobile wallet services
+  clause: "2C / 2D / 3b"
+
+# Clause 3(c) -> OCBC Cards Rewards Transaction Exclusion List (updated 2026-11-04).
+# Excluded transactions earn no cashback and do not count toward min_spend.
+exclusions:
+  fees_and_charges:
+    - annual card fees, finance, interest, late payment, cash advance,
+      instalment processing, balance transfer, admin, collection, returned
+      payment, FX conversion, dynamic currency conversion
+  transaction_types:
+    - Cash-on-Instalment
+    - Instalment Payment Plan
+    - PayLite
+  mccs:
+    - "4784"  # Toll and Bridge Fees
+    - "4829"  # Money Transfer / Wire Transfer Money Orders
+    # "4900" Utilities — remains eligible for OCBC 365 (no 6%, earns base 0.25%)
+    - "5047"  # Medical, Dental, Ophthalmic and Hospital Equipment and Supplies
+    - "5199"  # Nondurable Goods (Not Elsewhere Classified)
+    - "5960"  # Direct Marketing Insurance Services
+    - "5993"  # Cigar Stores and Stands
+    - "6010"  # Banks – Manual/Automated Cash Disbursement
+    - "6012"  # Financial Institutions – Merchandise, Services and Debt Repayment
+    - "6051"  # Foreign Currency, Money Orders, Stored Value and Debt Repayment
+    - "6211"  # Securities – Brokers and Dealers
+    - "6300"  # Insurance Sales, Underwriting and Premiums
+    - "6513"  # Real Estate Agents and Property Management
+    - "6540"  # Stored Value Card Purchase/Load and Wallet Funding Transactions
+    - "7349"  # Cleaning and Maintenance Services
+    - "7523"  # Parking Lots, Parking Meters and Garages
+    - "7995"  # Betting, Lottery, Casino Gaming and Gambling Transactions
+    - "8062"  # Hospitals
+    - "8211"  # Elementary and Secondary Schools
+    - "8220"  # Colleges, Universities and Professional Schools
+    - "8241"  # Correspondence Schools
+    - "8244"  # Business and Secretarial Schools
+    - "8249"  # Vocational and Trade Schools
+    - "8299"  # Schools and Educational Services (Not Elsewhere Classified)
+    - "8398"  # Charitable and Social Service Organisations
+    - "8651"  # Political Organisations
+    - "8661"  # Religious Organisations
+    - "8675"  # Automobile Associations
+    - "8699"  # Membership Organisations, Labour Unions and Professional Associations
+    - "9211"  # Court Costs, Alimony and Child Support
+    - "9222"  # Fines
+    - "9223"  # Bail and Bond Payments
+    - "9311"  # Tax Payments
+    - "9399"  # Government Services (Not Elsewhere Classified)
+    - "9402"  # Postal Services – Government Only
+    - "9405"  # Government Agencies and Intra-Government Purchases
+  merchants:
+    - AXS
+    - SAM
+    - EZ-Link
+    - Transit Link
+    - ShopeePay
+    - "PAY+EARN*"
+
+annual_fee:
+  principal: 196.20
+  supplementary: 98.10
+  waived_first_years: 2
+  auto_waiver_spend_per_year: 10000
+  clause: "product page 2026-12-26"

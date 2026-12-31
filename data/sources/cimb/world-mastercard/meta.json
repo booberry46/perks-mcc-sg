@@ -1,0 +1,9 @@
+{
+  "url": "https://www.cimb.com.sg/content/dam/cimbsg/personal/document/cards/terms-and-conditions/tnc-worldmastercard-wef-1nov22.pdf",
+  "snapshot": "tnc-worldmastercard-wef-1nov22.pdf",
+  "title": "Terms and conditions governing CIMB World Mastercard Cashback Programme",
+  "version": "1 November 2022",
+  "fetched": "2026-12-26",
+  "sha256": "7af607a42690205cbb80ea07e6562579c71914ec8a0940c29e8f3dcf74d290d4",
+  "note": "cimb.com.sg returns 403 to scripted fetches; fetch via browser/Playwright and compare sha256."
+}

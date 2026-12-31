@@ -1,0 +1,11 @@
+{
+  "url": "https://www.americanexpress.com/en-sg/rewards/membership-rewards/travel/airlines/?currenttravelproducttype=Travel",
+  "snapshot": "mr-travel-partners.html",
+  "title": "Membership Rewards Travel Partners",
+  "version": "Live page fetched 2026-12-28 (no version stated)",
+  "fetched": "2026-12-28",
+  "sha256": "f639394cbb3b497d35a2db54228f5f37212df00a0528b37ce5067f71f2c5f387",
+  "source_tier": "issuer (American Express SG)",
+  "notes": "Logged-out SG view. Lists 7 airline partners (Cathay Asia Miles, EVA AIR, Malaysia Enrich, Qantas, Singapore KrisFlyer, Thai Royal Orchid Plus, The British Airways Club; all 550 MR = 250 miles) and 2 hotel partners (ALL Accor 1,000 = 400; Hilton Honors 1,000 = 1,250). No Max Miles, HeyMax or yuu.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

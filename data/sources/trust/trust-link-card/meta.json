@@ -1,0 +1,26 @@
+{
+  "url": "https://www.trustbank.sg/legal/key-facts-sheet-credit-card/",
+  "snapshot": "key-facts-sheet.html",
+  "title": "Trust Link Credit Card and NTUC Link Credit Card Key Facts Sheet",
+  "version": "17 November 2026, Version 36",
+  "fetched": "2026-12-26",
+  "sha256": "b92821d0038fa6c30e1496d8140109a8f013b80dea54a6a38911845ab41f0303",
+  "other_snapshots": [
+    {
+      "snapshot": "product-terms.html",
+      "sha256": "3ffbb8addfa93c8d415014522dbb3af3b47a74c8f8039a5a677ca8864f8ef199"
+    },
+    {
+      "snapshot": "kfs-bonus-tiers-union.png",
+      "sha256": "5da602bb88946c112622a9d82c56556cc27ef0103196431d08ba2e2f6c06a067"
+    },
+    {
+      "snapshot": "kfs-bonus-tiers-non-union.png",
+      "sha256": "c698b72690d7c6e2cdec601464dd26c131bd71eb8bffbf0d0ab8f936f03a8587"
+    },
+    {
+      "snapshot": "kfs-perks-and-features.png",
+      "sha256": "d3e90391217a010f2efd63b923c972dfaa20f8c8e54618e3d1760b137d651bfe"
+    }
+  ]
+}

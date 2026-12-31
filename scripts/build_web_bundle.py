@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Bundle the card rules + MCC ledger into web/data/bundle.json for the static app.
+
+usage: .venv/bin/python scripts/build_web_bundle.py
+
+Reads data/cards/*.yaml (except _dates.yaml), data/mcc/merchants.yaml, data/mcc/mcc.csv,
+data/changes.yaml. Writes web/data/bundle.json (checked in; rerun after editing a card
+YAML or the ledger) and rewrites the README "Rule changes" block.
+Each card is normalised to one runtime shape:
+  kind cashback: base_rate (decimal), bonus[].rate, bonus_cap (S$), min_spend
+  kind points:   base_points, bonus[].extra_points, bonus_cap (points),
+                 points_per_mile (3 pts = 1 mile -> 3.0), optional alt cashback tier
+  CIMB tiered:   tiers[{min_retail, eligible_rate, other_rate}] + bonus[] with rate null
+"""
+from __future__ import annotations
+
+import csv
+import datetime
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+OUT = ROOT / "web" / "data" / "bundle.json"
+
+
+def expand_mccs(items) -> list[str]:
+    codes = []
+    for item in items or []:
+        text = str(item)
+        if "-" in text:
+            lo, hi = text.split("-", 1)
+            codes.extend(f"{n:04d}" for n in range(int(lo), int(hi) + 1))
+        else:
+            codes.append(f"{int(item):04d}")
+    return codes
+
+
+def norm_bonus(category, value_key, value, mccs=(), merchants=(), valid_until=None,
+               outside_cap=False, condition=None) -> dict:
+    return {
+        "category": category,
+        "rate": value if value_key == "rate" else None,
+        "extra_points": value if value_key == "extra_points" else None,
+        "mccs": expand_mccs(mccs),
+        "merchants": [str(m).upper() for m in (merchants or [])],
+        "valid_until": str(valid_until) if valid_until is not None else None,
+        "outside_cap": outside_cap,
+        "condition": condition,
+    }
+
+
+def norm_exclusions(card: dict) -> dict:
+    excl = card.get("exclusions") or {}
+    return {
+        "excluded_mccs": expand_mccs(excl.get("mccs") or []),
+        "excluded_merchants": [str(m).upper() for m in excl.get("merchants") or []],
+    }
+
+
+def norm_card(card: dict) -> dict:
+    cid = card["card"]
+    out = {
+        "id": cid,
+        "name": card.get("name", cid),
+        "issuer": card.get("issuer"),
+        "kind": "cashback",
+        "unit": "S$",
+        "period": card.get("period", "calendar_month"),
+        "base_rate": float(card.get("base_rate", 0) or 0),
+        "base_points": None,
+        "points_per_mile": None,
+        "alt": None,
+        "bonus_cap": None,
+        "min_spend": float((card.get("min_spend") or {}).get("amount", 0) or 0) or None,
+        "rounding": "none",
+        "bonus": [],
+        "tiers": None,
+        **norm_exclusions(card),
+        "source": (card.get("source") or {}).get("product_url"),
+        "tnc_version": (card.get("source") or {}).get("tnc_version"),
+    }
+
+    if card.get("tiers"):
+        # CIMB World: cashback tiers over retail posted; eligible categories earn the tier rate.
+        out["base_rate"] = None
+        out["tiers"] = [
+            {
+                "min_retail": float(t["when_retail_posted_at_least"]),
+                "eligible_rate": float(t["eligible_rate"]),
+                "other_rate": float(t["other_rate"]),
+            }
+            for t in sorted(card["tiers"], key=lambda t: -float(t["when_retail_posted_at_least"]))
+        ]
+        for cat in card.get("eligible_categories") or []:
+            out["bonus"].append(norm_bonus(cat["name"], "rate", None, cat.get("mccs"),
+                                           cat.get("merchants")))
+        return out
+
+    if card.get("kind") == "points":
+        earn = card.get("earn") or {}
+        if "base_points_per_dollar" in earn:
+            base = float(earn["base_points_per_dollar"])
+            eligible = float(earn["eligible_points_per_dollar"])
+            red = card.get("redemption") or {}
+            eff = red.get("effective_miles_per_dollar") or {}
+            # Best headline conversion: KrisFlyer where both exist (matches the study).
+            per_mile = 3.0 if "eligible_krisflyer" in eff else 2.5
+            out.update({
+                "kind": "points",
+                "unit": "points",
+                "base_rate": None,
+                "base_points": base,
+                "points_per_mile": per_mile,
+                "alt": {"label": "Asia Miles", "points_per_mile": 2.5} if per_mile == 3.0 else None,
+                "rounding": "month_floor" if "per calendar month" in str(earn.get("rounding", "")) else "txn_floor",
+            })
+            cap = card.get("cap") or {}
+            for key in ("bonus_points_per_calendar_month", "bonus_points_per_statement_month"):
+                if key in cap:
+                    out["bonus_cap"] = float(cap[key])
+            categories = (card.get("eligible_transactions") or {}).get("categories") or []
+            for cat in categories:
+                out["bonus"].append(norm_bonus(
+                    cat["name"], "extra_points", eligible - base, cat.get("mccs"),
+                    condition=(card.get("eligible_transactions") or {}).get("channel", {}).get("note")))
+            mcc_block = (card.get("eligible_transactions") or {}).get("mccs") or {}
+            if mcc_block.get("list"):
+                out["bonus"].append(norm_bonus(
+                    "shopping", "extra_points", eligible - base, mcc_block["list"],
+                    condition=str(mcc_block.get("note", ""))))
+        else:
+            # Citi PremierMiles: direct Citi Miles per dollar, local rate (overseas not visible on statement).
+            out.update({
+                "kind": "points",
+                "unit": "miles",
+                "base_rate": None,
+                "base_points": float(earn.get("local_miles_per_dollar", 1.2)),
+                "points_per_mile": 1.0,
+                "rounding": "txn_floor",
+            })
+        return out
+
+    # Cashback card in the bonus_categories shape (OCBC 365).
+    cap = card.get("cap") or {}
+    out["bonus_cap"] = float(cap["amount"]) if cap.get("amount") else None
+    for cat in card.get("bonus_categories") or []:
+        out["bonus"].append(norm_bonus(
+            cat["name"], "rate", float(cat["rate"]), cat.get("mccs"),
+            cat.get("merchants"), cat.get("valid_until")))
+    ad = card.get("ad_platform") or {}
+    if ad.get("merchants"):
+        out["bonus"].append(norm_bonus(
+            "ad_platform", "rate", float(ad.get("full_payment_rate", 0)), [],
+            ad.get("merchants"), outside_cap=True,
+            condition="1% full payment / 0.5% instalment; outside the 2A cap (cl. 2C/2D)"))
+    return out
+
+
+def github_repo() -> str | None:
+    """owner/repo from the git origin remote, or PERKS_REPO env; None when unset."""
+    url = os.environ.get("PERKS_REPO", "")
+    if not url:
+        try:
+            url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"],
+                                 capture_output=True, text=True).stdout.strip()
+        except OSError:
+            url = ""
+    m = re.search(r"github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?$", url)
+    return m.group(1) if m else None
+
+
+def main() -> int:
+    cards = []
+    for path in sorted((DATA / "cards").glob("*.yaml")):
+        if path.name.startswith("_"):
+            continue
+        cards.append(norm_card(yaml.safe_load(path.read_text(encoding="utf-8"))))
+
+    ledger = yaml.safe_load((DATA / "mcc" / "merchants.yaml").read_text(encoding="utf-8"))
+    entries = [
+        {k: (str(v) if k == "mcc" else v) for k, v in e.items() if k in ("match", "mcc", "merchant", "confidence", "status", "contributor")}
+        for e in ledger.get("entries") or []
+    ]
+    for e in entries:
+        e["mcc"] = f"{int(e['mcc']):04d}"
+
+    tally = {}
+    for e in entries:
+        who = e.get("contributor")
+        if who:
+            tally[who] = tally.get(who, 0) + 1
+    contributors = [{"name": n, "entries": c} for n, c in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+    mcc_names = {}
+    with open(DATA / "mcc" / "mcc.csv", newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            mcc_names[f"{int(row['code']):04d}"] = row["description"]
+
+    changes = (yaml.safe_load((DATA / "changes.yaml").read_text(encoding="utf-8")) or {}).get("entries") or []
+    changes = sorted(({**c, "date": str(c["date"])} for c in changes), key=lambda c: c["date"], reverse=True)
+
+    bundle = {
+        "generated": datetime.date.today().isoformat(),
+        "ledger": {"checked": str(ledger.get("checked")), "source": ledger.get("source"), "entries": entries},
+        "changes": changes,
+        "contributors": contributors,
+        "repo": github_repo(),
+        "mcc_names": mcc_names,
+        "cards": cards,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(bundle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    readme = ROOT / "README.md"
+    if readme.exists():
+        text = readme.read_text(encoding="utf-8")
+        start, end = "<!-- changes:start -->", "<!-- changes:end -->"
+        if start in text and end in text:
+            lines = [f"- {c['date']} — {c['card']} — {c['summary']} ({c['source_url']})" for c in changes]
+            block = "\n".join(lines) if lines else "- none recorded yet"
+            head, rest = text.split(start, 1)
+            _, tail = rest.split(end, 1)
+            readme.write_text(f"{head}{start}\n{block}\n{end}{tail}", encoding="utf-8")
+        cs, ce = "<!-- contributors:start -->", "<!-- contributors:end -->"
+        if cs in text and ce in text:
+            lines = [f"| {i} | {c['name']} | {c['entries']} |" for i, c in enumerate(contributors, 1)]
+            block = "\n".join(["| # | Contributor | Ledger entries added |", "| --- | --- | --- |", *lines]) if lines else "- none yet — add `contributor: <name-or-handle>` to a ledger entry"
+            head, rest = text.split(cs, 1)
+            _, tail = rest.split(ce, 1)
+            readme.write_text(f"{head}{cs}\n{block}\n{ce}{tail}", encoding="utf-8")
+
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(cards)} cards, {len(entries)} ledger entries, {len(mcc_names)} MCC names, {len(changes)} changes, {len(contributors)} contributors")
+    for c in cards:
+        print(f"  {c['id']:<24} {c['kind']:<9} bonus={len(c['bonus'])} excl_mcc={len(c['excluded_mccs'])} cap={c['bonus_cap']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

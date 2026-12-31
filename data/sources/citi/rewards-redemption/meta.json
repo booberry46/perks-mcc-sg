@@ -1,0 +1,11 @@
+{
+  "url": "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html",
+  "snapshot": "points-transfer.html",
+  "title": "Convert Points to Miles | Rewards Redemption | Citibank Singapore",
+  "version": "Live page fetched 2026-12-28 (no version stated)",
+  "fetched": "2026-12-28",
+  "sha256": "e9dc8850382c6943d99d862cf434f5c2fe66a3baf1e6e3e2ded41c3705dba4d2",
+  "source_tier": "issuer (Citibank Singapore)",
+  "notes": "Points Transfer partners: 11 airlines/hotels, 25,000 ThankYou Points or 10,000 Citi Miles = 10,000 miles/points (Singapore Airlines KrisFlyer 25,000 / 10,000 -> 10,000). No Max Miles, HeyMax or yuu.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

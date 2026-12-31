@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.playwright-mcp/
+.DS_Store
+data/logs/
+data/raw/
+data/customers/
+studies/

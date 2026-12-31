@@ -1,0 +1,10 @@
+{
+  "url": "https://help.heymax.ai/en/articles/9502850-flight-booking-eligibility",
+  "snapshot": "article.html",
+  "title": "FlyAnywhere flight booking eligibility",
+  "version": "Live article fetched 2026-12-28 (date shown as 'Updated over a week ago')",
+  "fetched": "2026-12-28",
+  "sha256": "5a51128d7a12deba646ed2a9e1a8e8f74453579b866176124600a37b428baf28",
+  "source_tier": "provider (non-bank: HeyMax)",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

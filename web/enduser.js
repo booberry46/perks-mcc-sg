@@ -1,0 +1,519 @@
+// End-user page: drop statements, see the best card, confirm unconfirmed MCCs.
+// Everything runs in this tab; contributions are kept in this browser only.
+import { extractText } from "./extract.js";
+import {
+  sanitise,
+  loadIdentities,
+  mask,
+  maskUnclassified,
+  unmatchedIdentities,
+  unclassifiedExcerpts,
+  reportLines,
+  suggestedEntries,
+  MIN_OFFSET_DAYS,
+  MAX_OFFSET_DAYS,
+} from "./sanitise.js";
+import { buildProfile, MILE_LOW, MILE_HIGH } from "./audit.js";
+import { parseStatement } from "./statements.js";
+import { summarise, fmtS$, fmtInt } from "./report.js";
+
+const $ = (id) => document.getElementById(id);
+const OFFSET_KEY = "perks.date_offset_days";
+const CONTRIB_KEY = "perks.contributions.v1";
+let pendingFiles = [];
+let sessionOffset = null;
+const sessionMapping = {};
+let bundlePromise = null;
+let submitRepo = null;
+let failDebug = null;
+let contribs = loadContribs();
+
+function loadContribs() {
+  try { return JSON.parse(localStorage.getItem(CONTRIB_KEY)) || []; } catch { return []; }
+}
+function saveContribs() {
+  try { localStorage.setItem(CONTRIB_KEY, JSON.stringify(contribs)); } catch { /* memory only */ }
+}
+
+function loadBundle() {
+  if (!bundlePromise) {
+    bundlePromise = fetch("./data/bundle.json").then((r) => {
+      if (!r.ok) throw new Error(`card bundle HTTP ${r.status}`);
+      return r.json();
+    });
+  }
+  return bundlePromise;
+}
+
+function randBelow(n) {
+  const limit = Math.floor(0x100000000 / n) * n;
+  const buf = new Uint32Array(1);
+  let v;
+  do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+  return v % n;
+}
+
+function offsetForSession() {
+  if (sessionOffset !== null) return sessionOffset;
+  const param = new URLSearchParams(location.search).get("offset");
+  if (param !== null && /^-?\d+$/.test(param) && Number(param) !== 0) {
+    sessionOffset = Number(param);
+    return sessionOffset;
+  }
+  try {
+    const stored = sessionStorage.getItem(OFFSET_KEY);
+    if (stored) { sessionOffset = Number(stored); return sessionOffset; }
+  } catch { /* storage blocked */ }
+  const days = MIN_OFFSET_DAYS + randBelow(MAX_OFFSET_DAYS - MIN_OFFSET_DAYS + 1);
+  sessionOffset = randBelow(2) ? -days : days;
+  try { sessionStorage.setItem(OFFSET_KEY, String(sessionOffset)); } catch { /* ignore */ }
+  return sessionOffset;
+}
+
+function identityText() {
+  const lines = [];
+  const name = $("name").value.trim();
+  if (name) lines.push(`person: ${name}`);
+  for (const raw of $("address").value.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line) lines.push(`address: ${line}`);
+  }
+  return lines.join("\n");
+}
+
+function setFiles(list) {
+  pendingFiles = [...list].filter(Boolean);
+  $("go").disabled = pendingFiles.length === 0;
+  const total = pendingFiles.reduce((n, f) => n + f.size, 0);
+  $("fileinfo").textContent = pendingFiles.length === 1
+    ? `${pendingFiles[0].name} (${(pendingFiles[0].size / 1024).toFixed(0)} KB) — stays in this tab`
+    : pendingFiles.length
+      ? `${pendingFiles.length} files (${(total / 1024).toFixed(0)} KB) — stay in this tab`
+      : "";
+}
+
+function show(text, cls) {
+  const el = $("verdict");
+  el.textContent = text;
+  el.className = `status ${cls || ""}`;
+}
+
+// Minimal DOM builder: text is always set as text nodes, never HTML.
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid.nodeType ? kid : String(kid));
+  }
+  return el;
+}
+
+function table(el, headers, rows) {
+  el.replaceChildren(
+    h("thead", null, h("tr", null, headers.map(([label, cls]) => h("th", { class: cls || null }, label)))),
+    h("tbody", null, rows),
+  );
+}
+
+function addContribution(rec) {
+  contribs.push({
+    ...rec,
+    contributor: $("handle").value.trim() || null,
+    recorded_at: new Date().toISOString(),
+  });
+  saveContribs();
+  renderContribs();
+}
+
+function renderContribs() {
+  const box = $("contriblist");
+  const n = contribs.length;
+  const t = tierFor(n);
+  $("you-tier").textContent = n ? `${t.name} · ${n} recorded` : "Newcomer · 0 recorded";
+  if (!n) {
+    box.replaceChildren(h("p", { class: "empty" }, "No contributions recorded yet."));
+  } else {
+    box.replaceChildren(
+      h("table", null,
+        h("thead", null, h("tr", null, ["Action", "Descriptor", "MCC", "Evidence", "Status"].map((t) => h("th", null, t)))),
+        h("tbody", null, contribs.map((c) => h("tr", null,
+          h("td", null, c.action),
+          h("td", { class: "mono" }, c.descriptor),
+          h("td", null, `${c.current_mcc ? c.current_mcc + " → " : ""}${c.proposed_mcc}`),
+          h("td", null, c.evidence),
+          h("td", null, c.submitted_at ? h("span", { class: "pill" }, "sent ✓") : h("span", { class: "muted" }, "pending")),
+        ))),
+      ),
+    );
+  }
+  $("download").disabled = contribs.length === 0;
+  const send = $("send");
+  send.disabled = contribs.length === 0 || !submitRepo;
+  send.textContent = contribs.length ? `Send ${contribs.length} to GitHub` : "Send to GitHub";
+  send.title = submitRepo
+    ? `Opens a prefilled issue on ${submitRepo}`
+    : "Opens when the public repo is live (set the git origin remote, then rebuild the bundle)";
+  return n;
+}
+
+function mccForm(kind, descriptor, currentMcc, onDone) {
+  const mcc = h("input", { class: "mcc", type: "text", inputmode: "numeric", maxlength: "4", placeholder: "MCC", "aria-label": "MCC code (4 digits)" });
+  const ev = h("input", { type: "text", placeholder: kind === "confirm" ? "How you know — e.g. banking app" : "Why is this wrong?", "aria-label": "Evidence" });
+  const btn = h("button", { class: "small", type: "button" }, kind === "confirm" ? "Record" : "Record correction");
+  btn.addEventListener("click", () => {
+    const code = mcc.value.trim();
+    const evidence = ev.value.trim();
+    mcc.classList.toggle("bad", !/^\d{4}$/.test(code));
+    ev.classList.toggle("bad", evidence.length < 3);
+    if (!/^\d{4}$/.test(code) || evidence.length < 3) return;
+    const rec = { action: kind, descriptor, current_mcc: currentMcc, proposed_mcc: code, evidence };
+    addContribution(rec);
+    onDone(rec);
+  });
+  return h("div", { class: "formrow" }, mcc, ev, btn);
+}
+
+function renderResults(bundle, s) {
+  // Summary tiles
+  const tiles = [];
+  const best = s.best;
+  if (best && best.totals.miles > 0) {
+    tiles.push(h("div", { class: "tile best" },
+      h("div", { class: "k" }, "Best card for all this spend"),
+      h("div", { class: "v" }, best.name),
+      h("div", { class: "d" }, `${fmtInt(best.totals.miles)} mi ≈ ${fmtS$(best.totals.s$Low)}–${fmtS$(best.totals.s$High)}`),
+    ));
+  } else {
+    tiles.push(h("div", { class: "tile" },
+      h("div", { class: "k" }, "Best card"),
+      h("div", { class: "v" }, "—"),
+      h("div", { class: "d" }, "no confirmed spend yet"),
+    ));
+  }
+  tiles.push(h("div", { class: "tile" },
+    h("div", { class: "k" }, "Confirmed spend"),
+    h("div", { class: "v" }, fmtS$(s.spend)),
+    h("div", { class: "d" }, `${s.months.length} month(s)${s.months.length ? `, ${s.months[0]} to ${s.months[s.months.length - 1]}` : ""}`),
+  ));
+  tiles.push(h("div", { class: "tile" },
+    h("div", { class: "k" }, "Unconfirmed"),
+    h("div", { class: "v" }, fmtS$(s.unconfSum)),
+    h("div", { class: "d" }, `${s.unconf.length} tx across ${s.unconfRows.length} descriptor(s)`),
+  ));
+  for (const c of s.credits) {
+    const amt = c.unit === "miles" ? `${fmtInt(c.amount)} mi` : fmtS$(c.amount);
+    tiles.push(h("div", { class: "tile" },
+      h("div", { class: "k" }, "Printed on statement"),
+      h("div", { class: "v" }, amt),
+      h("div", { class: "d" }, c.label + (c.available !== null ? ` · ${c.unit === "miles" ? fmtInt(c.available) + " mi" : fmtS$(c.available)} available` : "")),
+    ));
+  }
+  $("tiles").replaceChildren(...tiles);
+
+  // Best miles
+  $("miles-sub").textContent = `One card for all confirmed spend. Miles valued at ${fmtS$(MILE_LOW)}–${fmtS$(MILE_HIGH)} each.` +
+    (s.notParsed.length ? ` Not read (format not supported yet): ${s.notParsed.join(", ")}.` : "");
+  const milesRows = s.best && s.best.totals.miles > 0
+    ? s.pointsCards.map((e) => {
+      const t = e.totals;
+      const card = bundle.cards.find((c) => c.id === e.id);
+      const notes = [];
+      if (card.unit !== "miles") notes.push("KrisFlyer");
+      if (card.alt) notes.push(`${fmtInt(t.altMiles)} ${card.alt.label}`);
+      return h("tr", null,
+        h("td", null, e.name),
+        h("td", { class: "num" }, `${fmtInt(t.miles)} mi`),
+        h("td", { class: "num" }, `${fmtS$(t.s$Low)}–${fmtS$(t.s$High)}`),
+        h("td", { class: "num" }, `${fmtInt(t.miles / Math.max(1, t.months))}/mo`),
+        h("td", { class: "muted" }, notes.join(" · ")),
+      );
+    })
+    : [h("tr", null, h("td", { colspan: "5", class: "empty" }, "No confirmed spend — miles not estimated."))];
+  table($("miles"), [["Card"], ["Miles", "num"], ["Worth", "num"], ["Per month", "num"], ["Notes"]], milesRows);
+
+  // Cashback
+  const cashRows = s.cashCards.map((e) => {
+    const t = e.totals;
+    return h("tr", null,
+      h("td", null, e.name),
+      h("td", { class: "num" }, fmtS$(t.cash)),
+      h("td", { class: "num" }, `${fmtInt(t.cash / MILE_HIGH)} mi`),
+      h("td", { class: "num" }, `${fmtS$(t.cash / Math.max(1, t.months))}/mo`),
+    );
+  });
+  table($("cash"), [["Card"], ["Cashback", "num"], ["Miles equivalent", "num"], ["Per month", "num"]], cashRows);
+
+  // Categories — every row stays on one line: short card names, label without
+  // the bracketed alternative (full text in the title tooltip), category clipped.
+  const shortName = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
+  const shortLabel = (l) => l.split(" (")[0];
+  const offer = (o) => `${shortName(o.name)} ${shortLabel(o.label)}`;
+  const catRows = [];
+  for (const r of s.mccRows.slice(0, 15)) {
+    const name = bundle.mcc_names[r.mcc] || "";
+    const top = r.offers[0];
+    const second = r.offers[1];
+    const tr = h("tr", null,
+      h("td", { class: "mono nw" }, r.mcc),
+      h("td", { class: "wrap" }, name || "—"),
+      h("td", { class: "num" }, fmtS$(r.spend)),
+      h("td", { class: "nw" }, h("span", { class: "pill", title: `${top.name} ${top.label}` }, offer(top))),
+      h("td", { class: "muted nw", title: second ? `${second.name} ${second.label}` : null }, second ? offer(second) : "—"),
+      h("td", { class: "nw" }),
+    );
+    const btn = h("button", { class: "ghost small", type: "button" }, "Wrong MCC?");
+    btn.addEventListener("click", () => {
+      if (tr.nextElementSibling && tr.nextElementSibling.classList.contains("corr")) {
+        tr.nextElementSibling.remove();
+        return;
+      }
+      const corr = h("tr", { class: "corr" },
+        h("td", { colspan: "6" }, mccForm("correct", `${r.mcc} ${name}`.trim(), r.mcc, () => {
+          corr.replaceChildren(h("td", { colspan: "6", class: "muted" }, `Recorded correction for ${r.mcc} → see Your contributions.`));
+        })),
+      );
+      tr.after(corr);
+    });
+    tr.lastChild.append(btn);
+    catRows.push(tr);
+  }
+  table($("cats"), [["MCC"], ["Category"], ["Spend", "num"], ["Best card"], ["Next best"], ["Is this wrong?"]],
+    catRows.length ? catRows : [h("tr", null, h("td", { colspan: "6", class: "empty" }, "No confirmed spend to group."))]);
+
+  // Unconfirmed
+  $("unconf-sub").textContent = s.unconf.length
+    ? `${s.unconf.length} tx, ${fmtS$(s.unconfSum)} across ${s.unconfRows.length} descriptor(s). Not counted toward any card until you confirm the MCC.`
+    : "Nothing unconfirmed — every transaction has a known category.";
+  const unconfRows = s.unconfRows.map((v) => {
+    const cell = h("td", null, mccForm("confirm", v.desc, null, () => {
+      cell.replaceChildren(h("span", { class: "pill" }, "Recorded ✓"));
+    }));
+    return h("tr", null,
+      h("td", { class: "mono" }, v.desc),
+      h("td", { class: "num" }, `x${v.count}`),
+      h("td", { class: "num" }, fmtS$(v.amount)),
+      cell,
+    );
+  });
+  table($("unconf"), [["Descriptor"], ["Txns", "num"], ["Total", "num"], ["What MCC is it?"]],
+    unconfRows.length ? unconfRows : [h("tr", null, h("td", { colspan: "4", class: "empty" }, "None."))]);
+
+  // Contributors — leaderboard: medals for the top 3, rank tier and progress bar.
+  const cs = bundle.contributors || [];
+  if (!cs.length) {
+    $("contributors").replaceChildren(
+      h("div", { class: "lb-empty" },
+        h("div", { class: "lb-empty-icon" }, "🏆"),
+        h("div", null,
+          h("strong", null, "The leaderboard is wide open."),
+          h("div", { class: "muted" }, "Be the first to confirm an MCC and claim the Scout badge below."),
+        ),
+      ),
+      h("div", { class: "lb-row ghost" },
+        h("span", { class: "medal" }, "🥇"), h("span", { class: "avatar" }, "?"),
+        h("span", { class: "lb-name muted" }, "First contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+      h("div", { class: "lb-row ghost" },
+        h("span", { class: "medal" }, "🥈"), h("span", { class: "avatar" }, "?"),
+        h("span", { class: "lb-name muted" }, "Second contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+      h("div", { class: "lb-row ghost" },
+        h("span", { class: "medal" }, "🥉"), h("span", { class: "avatar" }, "?"),
+        h("span", { class: "lb-name muted" }, "Third contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+    );
+  } else {
+    const max = Math.max(1, cs[0].entries);
+    $("contributors").replaceChildren(h("div", { class: "lb" }, cs.map((c, i) => {
+      const t = tierFor(c.entries);
+      const pct = t.next ? Math.round(((c.entries - t.at) / (t.next - t.at)) * 100) : 100;
+      return h("div", { class: `lb-row${i < 3 ? " top" : ""}` },
+        h("span", { class: "medal" }, MEDALS[i] || String(i + 1)),
+        h("span", { class: "avatar", style: `--h:${(c.name.length * 47 + c.name.charCodeAt(0) * 13) % 360}` }, c.name.slice(0, 2).toUpperCase()),
+        h("span", { class: "lb-main" },
+          h("span", { class: "lb-name" }, c.name, h("span", { class: "tier" }, t.name)),
+          h("span", { class: "bar" }, h("span", { class: "fill", style: `width:${pct}%` })),
+        ),
+        h("span", { class: "lb-count num" }, `${fmtInt(c.entries)} ${c.entries === 1 ? "entry" : "entries"}`),
+      );
+    })));
+  }
+}
+
+const MEDALS = ["🥇", "🥈", "🥉"];
+const TIERS = [
+  { at: 0, name: "Newcomer" },
+  { at: 1, name: "Scout" },
+  { at: 5, name: "Cartographer" },
+  { at: 15, name: "Trailblazer" },
+  { at: 50, name: "Ledger Legend" },
+];
+function tierFor(n) {
+  let cur = TIERS[0];
+  let next = null;
+  for (const t of TIERS) {
+    if (n >= t.at) cur = t;
+    else { next = t.at; break; }
+  }
+  return { name: cur.name, at: cur.at, next };
+}
+
+async function onGo() {
+  const files = pendingFiles.slice();
+  if (!files.length) return;
+  const identities = loadIdentities(identityText());
+  const live = Object.values(identities).reduce((n, v) => n + v.length, 0);
+  if (live === 0) {
+    $("result").hidden = false;
+    $("failbody").hidden = true;
+    $("results").hidden = true;
+    show("Add your name (and address if printed) under “Hide your details” first. Without them names and addresses would pass through untouched.", "bad");
+    return;
+  }
+  $("go").disabled = true;
+  $("results").hidden = true;
+  $("failbody").hidden = true;
+  show(`Reading ${files.length} file(s) in this tab…`, "");
+  $("result").hidden = false;
+  try {
+    const offset = offsetForSession();
+    const mapping = sessionMapping;
+    const noun = live === 1 ? "entry" : "entries";
+    const done = [];
+    for (const file of files) {
+      const extracted = await extractText(file);
+      if (!extracted.text.trim()) {
+        done.push({ name: file.name, text: "", report: [], unclassified: [], blank: extracted.blank, pages: extracted.pages, empty: true });
+        continue;
+      }
+      const [cleaned, report, unclassified] = sanitise(extracted.text, mapping, identities, offset);
+      const stem = sanitise(file.name.replace(/\.[^.]+$/, ""), mapping, identities, offset)[0];
+      const excerpts = unclassifiedExcerpts(cleaned, unclassified);
+      const lines = reportLines(stem, live, noun, unmatchedIdentities(extracted.text, identities), report, unclassified, excerpts);
+      done.push({ name: file.name, text: cleaned, report: lines, unclassified, blank: extracted.blank, pages: extracted.pages, empty: false });
+    }
+    const bad = done.find((f) => f.unclassified.length);
+    if (bad) {
+      show(`Stopped: ${bad.name} contains ${bad.unclassified.length} value(s) we could not hide. No report was built.`, "bad");
+      $("failbody").hidden = false;
+      $("masked").textContent = maskUnclassified(bad.text, bad.unclassified);
+      $("suggest").textContent = "Add these to the matching box above, then try again:\n" +
+        suggestedEntries(bad.unclassified).map((l) => `  ${l}`).join("\n");
+      const stem = sanitise(bad.name.replace(/\.[^.]+$/, ""), mapping, identities, offset)[0];
+      failDebug = {
+        stem,
+        count: bad.unclassified.length,
+        suggestions: [...new Set(bad.unclassified)].map((v) => mask(v)),
+        excerpts: unclassifiedExcerpts(bad.text, bad.unclassified),
+      };
+      return;
+    }
+    failDebug = null;
+    const ok = done.filter((f) => !f.empty);
+    const empty = done.filter((f) => f.empty);
+    const blanks = done.reduce((n, f) => n + (f.blank || 0), 0);
+    const notes = [];
+    if (blanks) notes.push(`${blanks} page(s) had no text (probably scans) and were skipped`);
+    if (empty.length) notes.push(`${empty.length} file(s) unreadable: ${empty.map((f) => f.name).join(", ")}`);
+    if (!ok.length) {
+      show("No readable statement text found. " + (notes.join("; ") || ""), "bad");
+      return;
+    }
+    const bundle = await loadBundle();
+    submitRepo = bundle.repo || null;
+    renderContribs();
+    const statements = ok.map((f) => ({ name: f.name, text: f.text }));
+    const profile = buildProfile(statements, bundle.ledger, parseStatement);
+    const s = summarise(bundle, statements, profile);
+    renderResults(bundle, s);
+    show(`Read ${ok.length} statement(s): ${s.months.length} month(s), ${fmtS$(s.spend)} confirmed spend.${notes.length ? " " + notes.join("; ") + "." : ""}`, notes.length ? "warn" : "ok");
+    $("results").hidden = false;
+  } catch (err) {
+    show(`Could not read that file: ${err && err.message ? err.message : err}`, "bad");
+  } finally {
+    $("go").disabled = pendingFiles.length === 0;
+  }
+}
+
+$("file").addEventListener("change", (e) => setFiles(e.target.files));
+$("pick").addEventListener("click", () => $("file").click());
+const drop = $("drop");
+drop.addEventListener("click", (e) => { if (e.target === drop) $("file").click(); });
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => {
+  e.preventDefault();
+  drop.classList.remove("over");
+  if (e.dataTransfer.files.length) setFiles(e.dataTransfer.files);
+});
+$("go").addEventListener("click", onGo);
+$("sendbug").addEventListener("click", async () => {
+  if (!failDebug) return;
+  let repo = submitRepo;
+  if (!repo) {
+    try { repo = (await loadBundle()).repo || null; } catch { /* no bundle */ }
+  }
+  if (!repo) {
+    $("sendbug-note").textContent = "No GitHub repo configured for this page.";
+    return;
+  }
+  const body = [
+    "A statement was not recognised by the sanitiser, so no report was built.",
+    "",
+    `File: ${failDebug.stem}`,
+    `Unclassified values: ${failDebug.count}`,
+    "",
+    "Suggested lines (masked):",
+    "```",
+    ...failDebug.suggestions,
+    "```",
+    "",
+    "Masked excerpts (digits partly hidden):",
+    "```",
+    ...failDebug.excerpts.slice(0, 20).map(([n, t]) => `line ${n}: ${t}`),
+    "```",
+    "",
+    "Only this masked text is prefilled — review it before submitting. Do not add the raw statement.",
+  ].join("\n");
+  const q = new URLSearchParams({
+    title: `Statement not recognised: ${failDebug.stem} (${failDebug.count} unclassified)`,
+    body,
+    labels: "parser",
+  });
+  window.open(`https://github.com/${repo}/issues/new?${q}`, "_blank", "noopener");
+});
+
+$("send").addEventListener("click", () => {
+  if (!contribs.length || !submitRepo) return;
+  const esc = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+  const rows = contribs.map((c) =>
+    `| ${c.action} | \`${esc(c.descriptor)}\` | ${c.current_mcc || "—"} | ${c.proposed_mcc} | ${esc(c.evidence)} | ${esc(c.contributor || "—")} |`);
+  const body = [
+    "MCC contribution submission",
+    "",
+    "| Action | Descriptor | Current MCC | Proposed MCC | Evidence | Contributor |",
+    "| --- | --- | --- | --- | --- | --- |",
+    ...rows,
+    "",
+    "```json",
+    JSON.stringify(contribs, null, 2),
+    "```",
+  ].join("\n");
+  const q = new URLSearchParams({ title: `MCC contributions (${contribs.length})`, body, labels: "mcc-contribution" });
+  window.open(`https://github.com/${submitRepo}/issues/new?${q}`, "_blank", "noopener");
+  const now = new Date().toISOString();
+  for (const c of contribs) c.submitted_at = now;
+  saveContribs();
+  renderContribs();
+});
+$("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(contribs, null, 2) + "\n"], { type: "application/json" });
+  const a = h("a", { href: URL.createObjectURL(blob), download: "contributions.json" });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+renderContribs();

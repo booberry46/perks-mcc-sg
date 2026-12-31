@@ -1,0 +1,30 @@
+{
+  "url": "https://www.trustbank.sg/legal/trust-freedom-credit-card-key-facts-sheet/",
+  "snapshot": "key-facts-sheet.html",
+  "title": "Trust Freedom Credit Card Key Facts Sheet",
+  "version": "17 November 2026, Version 4",
+  "fetched": "2026-12-26",
+  "sha256": "1dddd5ef2cc5ad9e456b31eb2c30b5f9ba81fc132fd5afe7cbaa95d6770c45ef",
+  "other_snapshots": [
+    {
+      "snapshot": "product-terms.html",
+      "sha256": "1966564dedd11d9ddb487ce1ab12915b09e7799b5f6f191e1121fc6353c6eecd"
+    },
+    {
+      "snapshot": "kfs-reward-modes-overview.jpg",
+      "sha256": "6be20bb232abe1bb0ead3cf066e4345777afd25bcc8bf73667847e852b1d75cb"
+    },
+    {
+      "snapshot": "kfs-bonus-cashback-mode.jpg",
+      "sha256": "e8034618e1ec3897fed82dc35543122cc0357d4791ef39cf7e9ad49b3c074251"
+    },
+    {
+      "snapshot": "kfs-stockback-mode.jpg",
+      "sha256": "e70dba3f2a4134c149b01f5becb671a79c952d182591a9be6e10e6065957b19f"
+    },
+    {
+      "snapshot": "kfs-miles-mode.png",
+      "sha256": "90f2e777c10aef9daf9c7c870b3be15fad23478f97ea35888a7a9b2c2a9f2bdb"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://www.ocbc.com/personal-banking/cards/rewards-card",
+  "snapshot": "rewards-card-product.md",
+  "title": "OCBC Rewards Card product page (OCBC$ redemption and airline/hotel partners)",
+  "version": "Live page read via r.jina.ai on 2026-12-28",
+  "fetched": "2026-12-28",
+  "sha256": "7dad042e6b71662e4af2bd9cc9a1fea0e0ca05d664b460ecea815b3109aeaf7e",
+  "retrieved_via": "r.jina.ai reader text of the live OCBC product page (live ocbc.com returns HTTP 403 Incapsula from this network; page content renders client-side)",
+  "source_tier": "issuer (OCBC Bank)",
+  "notes": "Lists airlines: Singapore Airlines KrisFlyer, Air France-KLM Flying Blue, British Airways Executive Club, Cathay, Etihad Guest, United MileagePlus; hotels: ALL Accor, IHG One Rewards, Marriott Bonvoy. 25,000 OCBC$ = 10,000 KrisFlyer Miles. No Max Miles, HeyMax or yuu."
+}

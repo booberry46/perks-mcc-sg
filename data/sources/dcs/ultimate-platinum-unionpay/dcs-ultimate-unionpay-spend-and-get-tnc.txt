@@ -1,0 +1,229 @@
+=== PAGE 1 ===
+ 
+  
+DCS Ultimate Platinum UnionPay Spend & Get Cashback Campaign Promotion  
+ 
+Terms and Conditions 
+ 
+These terms and conditions govern the DCS Ultimate Platinum UnionPay Spend & Get Cashback 
+Campaign (the “Promotion”) offered by DCS Card Centre Pte. Ltd. (“DCS”) to Principal Cardmembers 
+of the DCS Ultimate Platinum UnionPay Card. 
+  
+Promotion 
+1. The Promotion is valid from 21 December 2026 to 20 June 2027, both dates inclusive (the 
+“Promotion Period”). All dates and times stated in these terms and conditions refer to Singapore 
+time. 
+ 
+2. During the Promotion Period, Eligible Cardmembers may earn additional cashback (the 
+“Promotional Cashback”) on Eligible Transactions, subject to the terms and conditions set out 
+below. 
+Eligible Cardmember 
+3. The Promotion is open exclusively to Principal Cardmembers of DCS Ultimate Platinum 
+UnionPay Card (an “Eligible Card”). Supplementary Cardmembers are not eligible to participate 
+in the Promotion. 
+ 
+4. To qualify for this Promotion, a Principal Cardmember must: 
+ 
+(a) hold an Eligible Card and a corresponding Card Account that is valid (i.e. not suspended, 
+cancelled, closed or terminated), is in good standing and is conducted in a proper and 
+satisfactory manner, as determined by DCS at its discretion, at the time of transaction and 
+when the Promotional Cashback is credited;  
+ 
+(b) make an Eligible Transaction during the Promotion Period; 
+ 
+(such Principal Cardmember, an “Eligible Cardmember”). 
+Eligible Transactions 
+5. For the purposes of this Promotion, an “Eligible Transaction” refers to a retail transaction 
+charged to an Eligible Card during the Promotion Period which: 
+ 
+(a) has a final posted transaction amount equivalent to at least S$150, based on the 
+Singapore Dollar equivalent recorded by DCS; 
+ 
+(b) is successfully authorised, captured and posted to the corresponding Card Account within 
+the Promotion Period;  
+ 
+(c) falls within either Mainland China Spend or Other Spend, as defined below: and 
+ 
+(d) is not otherwise excluded under these terms and conditions. 
+ 
+6. Each Eligible Transactions will be classified as follows:  
+(a)  “Mainland China Spend” means an Eligible Transaction made at a merchant identified in 
+DCS’s transaction records as being geographically located in Mainland China, irrespective 
+of the transaction currency; and 
+=== PAGE 2 ===
+ 
+ 
+(b) “Other Spend” means an Eligible Transaction made at a merchant identified in DCS’s 
+transaction records as being geographically located outside Mainland China, irrespective 
+of the transaction currency. 
+ 
+7. The currency in which a transaction is denominated does not determine whether it constitutes 
+Mainland China Spend or Other Spend. 
+ 
+8. The location of a merchant and classification of a transaction as Mainland China Spend or 
+Other Spend shall be determined based on the merchant location, merchant country code 
+and/or other transaction information received by DCS from UnionPay, the merchant, the 
+merchant’s acquirer or other relevant payment-processing parties. DCS is not responsible for 
+any incorrect or incomplete merchant or transaction classification provided by such parties. 
+ 
+9. Without limitation, the following transactions shall not qualify as Eligible Transactions: 
+ 
+(a) transactions with a final posted transaction amount equivalent to less than S$150; 
+ 
+(b) transactions which are cancelled, voided, reversed, refunded or disputed; 
+ 
+(c) cash advances, cash withdrawals, balance transfers and other cash-equivalent 
+transactions; 
+ 
+(d) fees, charges, interest, finance charges, late payment charges and other amounts 
+imposed by DCS; 
+ 
+(e) transactions made using a Supplementary Card; 
+ 
+(f) transactions made through or processed via Alipay or WeChat Pay; 
+ 
+(g) transactions which DCS reasonably determines to be fraudulent, abusive or otherwise 
+inconsistent with the purpose or intent of this Promotion; and 
+ 
+(h) any other transaction that is excluded from earning cashback under the prevailing terms 
+and conditions governing the DCS Ultimate Platinum UnionPay Card. 
+ 
+10. Eligible Transactions must be successfully authorised, captured and posted to the associated 
+Card Account within the Promotion Period. DCS shall not be responsible or liable for any failure 
+or delay by a merchant, UnionPay, merchant acquirer or other third party in transmitting or 
+posting a transaction. For illustration, a transaction made on 20 June 2027 but posted to the 
+associated Card Account on 21 June 2027 will not qualify as Eligible Transaction. 
+Promotional Cashback 
+11. Subject to these terms and conditions, Eligible Cardmembers may receive the following 
+Promotional Cashback: 
+Eligible Transaction Promotional Cashback 
+Mainland China Spend Additional 4% cashback 
+Other Spend Additional 2% cashback 
+ 
+=== PAGE 3 ===
+ 
+12. The Promotional Cashback is additional to any prevailing base cashback which the Eligible 
+Cardmember may otherwise be entitled to receive under the applicable terms and conditions 
+governing the Eligible Card. 
+ 
+13. Promotional Cashback is calculated based on the Singapore Dollar equivalent of the final 
+posted Eligible Transaction amount as recorded by DCS. 
+ 
+14. The Promotional Cashback awarded for each Eligible Transaction is capped at S$10, 
+regardless of the amount of the Eligible Transaction. For illustration: 
+ 
+(a) a Mainland China Spend of S$150 equivalent will receive S$6 Promotional Cashback; 
+ 
+(b) a Mainland China Spend of S$500 equivalent would qualify for S$20 Promotional 
+Cashback at the 4% rate, but the Promotional Cashback awarded will be capped at S$10; 
+ 
+(c) an Other Spend of S$150 equivalent will receive S$3 Promotional Cashback; and 
+ 
+(d) an Other Spend of S$600 equivalent would qualify for S$12 Promotional Cashback at the 
+2% rate, but the Promotional Cashback awarded will be capped at S$10. 
+ 
+15. A maximum of five (5) Eligible Transactions per Principal Card Account per calendar month 
+may earn Promotional Cashback under this Promotion. This five-transaction monthly limit 
+applies collectively across Mainland China Spend and Other Spend. It does not constitute a 
+separate limit of five (5) transactions for each classification. 
+ 
+16. Subject to the five-transaction limit in paragraph 15, Promotional Cashback is further limited 
+each calendar month to: 
+ 
+(a) the first 350 Eligible Transactions classified as Mainland China Spend; and 
+ 
+(b) the first 1,000 Eligible Transactions classified as Other Spend, 
+ 
+across all Eligible Cardmembers. It applies separately to Mainland China Spend and Other 
+Spend. Accordingly, utilisation of the quota for one classification will not affect the quota 
+available for the other classification. 
+ 
+17. The monthly transaction quotas in paragraph 16 will be allocated on a first-come, first-served 
+basis according to the date and time each Eligible Transaction is successfully posted and 
+recorded in DCS’s systems (the “Posted Timestamp”). Once the applicable monthly quota has 
+been fully utilised, no further Promotional Cashback will be awarded for Eligible Transactions 
+falling within that classification for the remainder of that calendar month, and the monthly 
+transaction quotas shall reset at the beginning of each calendar month during the Promotion 
+Period. 
+ 
+18. An Eligible Cardmember is not guaranteed Promotional Cashback merely because an Eligible 
+Transaction satisfies the applicable eligibility requirements, as the applicable monthly 
+transaction quota may have been fully utilised. 
+Crediting of Promotional Cashback 
+19. Promotional Cashback earned in each calendar month will be credited to the relevant Principal 
+Card Account by the end of the following calendar month. 
+ 
+=== PAGE 4 ===
+ 
+20. Promotional Cashback will be calculated using transaction information available in DCS’s 
+systems. DCS may at any time rectify any error in the computation or award of Promotional 
+Cashback, including by withdrawing, reversing, debiting or otherwise recovering any 
+Promotional Cashback credited in error. 
+ 
+21. Where an Eligible Transaction is subsequently cancelled, reversed, refunded or disputed, 
+whether in whole or in part, including after the expiry or termination of the Promotion, DCS 
+reserves the right to exclude the transaction from the Promotion and/or claw back any 
+Promotional Cashback previously awarded in connection with that transaction. 
+ 
+22. Promotional Cashback awarded under this Promotion is non-transferable and non-
+exchangeable for cash, cashier’s orders, reward points, gifts or other benefits, whether in whole 
+or in part. 
+General Terms and Conditions 
+23. The eligibility of any Principal Cardmember of Eligible Card to participate in this Promotion 
+and/or receive Promotional Cashback shall be determined by DCS based on its records. 
+ 
+24. DCS reserves the right to disqualify any Principal Cardmember of Eligible Card from 
+participating in the Promotion where DCS reasonably determines that the Principal 
+Cardmember of Eligible Card has: 
+ 
+(a) breached these terms and conditions or any terms governing the relevant Card Account; 
+ 
+(b) engaged in fraudulent or abusive conduct; 
+ 
+(c) artificially split, structured or otherwise manipulated transactions for the purpose of 
+obtaining additional Promotional Cashback; or 
+ 
+(d) otherwise participated in the Promotion in a manner inconsistent with its intended purpose. 
+ 
+25. DCS may, without liability, rectify any error, including but not limited to, any error in determining 
+an Eligible Transaction, the applicable Eligible Transaction classification, the applicable monthly 
+transaction quota, the number of Eligible Transactions attributed to an Eligible Cardmember or 
+the amount of Promotional Cashback awarded. 
+ 
+26. By participating in the Promotion, Eligible Cardmembers consent, where applicable, to the 
+collection, use and disclosure of their personal data by DCS and its agents, vendors and 
+service providers for the administration and fulfilment of the Promotion, subject to DCS’s 
+prevailing Privacy Policy. 
+ 
+27. To the maximum extent permitted by law, DCS, its related corporations, employees and/or 
+agents shall not be liable for any loss, injury, liability, expense or damage whatsoever or 
+howsoever incurred or sustained by any cardmembers of DCS and/or other person arising from 
+or in connection with the Promotion, including any indirect or consequential loss. 
+ 
+28. DCS reserves the right to vary, delete or add to these terms and conditions or to withdraw, 
+suspend or terminate the Promotion at any time, in accordance with applicable requirements. 
+ 
+29. DCS’s decision on all matters relating to the Promotion, including the eligibility and 
+classification of transactions and calculation and award of Promotional Cashback, shall be final 
+and binding, subject to applicable law. 
+ 
+=== PAGE 5 ===
+ 
+30. In the event of any inconsistency between these terms and conditions and any brochure, 
+marketing communication, advertisement or other promotional material relating to this 
+Promotion, these terms and conditions shall prevail. 
+ 
+31. These terms and conditions are to be read together with the prevailing DCS Cards Terms and 
+Conditions, and any other applicable product terms. In the event of any inconsistency, these 
+terms and conditions shall prevail only to the extent of such inconsistency. 
+ 
+32. All information is correct at the time of publication. 
+ 
+33. DCS shall not be liable for any failure to perform its obligations under this Promotion where 
+such failure is caused by circumstances beyond its reasonable control, including but not limited 
+to system outages, interruptions involving UnionPay or other payment networks, acts of God, 
+natural disasters, epidemic or pandemic, or government restrictions. 
+ 
+34. These terms and conditions shall be governed by and construed in accordance with the laws of 
+Singapore, and the parties submit to the exclusive jurisdiction of the Singapore courts. 
+ 

@@ -1,0 +1,11 @@
+{
+  "url": "https://help.heymax.ai/en/articles/15690201-transfer-yuu-points-to-max-miles",
+  "snapshot": "article.html",
+  "title": "Transfer yuu Points to Max Miles",
+  "version": "24 November 2026",
+  "fetched": "2026-12-28",
+  "sha256": "b0e1382ee719fc829320d49826e5335e4a66b15d0a0da07899019b463692eea5",
+  "source_tier": "provider (non-bank: HeyMax)",
+  "notes": "3.6 yuu Points = 1 Max Mile; fixed voucher amounts of 500 / 1,000 / 10,000 Max Miles (1,800 / 3,600 / 36,000 yuu); cap 50,000 Max Miles per HeyMax account per calendar month across all voucher partners; SG accounts only; code redeemed in HeyMax app.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

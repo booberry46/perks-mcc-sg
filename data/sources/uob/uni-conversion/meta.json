@@ -1,0 +1,10 @@
+{
+  "url": "https://www.uob.com.sg/personal/cards/rewards/convert-uni.page",
+  "snapshot": "convert-uni.html",
+  "title": "Convert your UNI$ | UOB Singapore",
+  "version": "Live page fetched 2026-12-28 (no version stated)",
+  "fetched": "2026-12-28",
+  "sha256": "91e806cbe66081200c7d6c34e11415a787544691fc75839aa6b32b0708a3b2a1",
+  "source_tier": "issuer (UOB)",
+  "notes": "Server HTML carries site navigation only; the conversion UI renders client-side. Official partner names are in data/sources/uob/ladys-card/ladys-cards-tcs.txt cl. 3: UNI$ can be converted to KrisFlyer or Asia miles in blocks of 10,000 miles at UNI$1 = 2 miles. No Max Miles, HeyMax or yuu."
+}

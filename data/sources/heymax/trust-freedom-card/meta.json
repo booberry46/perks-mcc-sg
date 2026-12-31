@@ -1,0 +1,11 @@
+{
+  "url": "https://help.heymax.ai/en/articles/16917571-earn-max-miles-with-the-trust-freedom-card",
+  "snapshot": "article.html",
+  "title": "Earn Max Miles with the Trust Freedom Card",
+  "version": "24 November 2026",
+  "fetched": "2026-12-28",
+  "sha256": "a6a3c32a0bfaeed2b405c262a3f4e245c900003a41f2737f991f245285855e83",
+  "source_tier": "provider (non-bank: HeyMax)",
+  "notes": "Miles mode: 1.3 Trust Miles per S$1 local and FX, no minimum spend, no cap, per S$5 block (6.5 per block); transfer to Max Miles at 1:1 instantly; Trust's conversion fee S$27.25 per transfer; rewards mode chosen quarterly.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

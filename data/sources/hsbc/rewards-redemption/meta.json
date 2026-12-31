@@ -1,0 +1,11 @@
+{
+  "url": "https://www.hsbc.com.sg/credit-cards/rewards/",
+  "snapshot": "rewards.html",
+  "title": "Rewards On Credit Cards | Credit Card Offers - HSBC SG",
+  "version": "Live page fetched 2026-12-28 (no version stated)",
+  "fetched": "2026-12-28",
+  "sha256": "c9d1862b08fb4fe9b2803fe8795f018e3bf4068f99c640ed1e989a01cf4c0fb5",
+  "source_tier": "issuer (HSBC Singapore)",
+  "notes": "Redemption partner table: 15 airline partners; Singapore Airlines KrisFlyer 30,000 HSBC points = 10,000 air miles. No Max Miles, HeyMax or yuu.",
+  "volatile": "per-request token/nonce changes the raw body on every fetch (verified 2026-12-28); compare the .txt extract by hand"
+}

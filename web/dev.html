@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>perks-sg — developer view</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f6f4; color: #1b1b1a; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  p.lede { margin: 0 0 24px; color: #5a5a57; }
+  section { background: #fff; border: 1px solid #dedcd6; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: 1rem; margin: 0 0 10px; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; }
+  .hint { font-weight: 400; color: #5a5a57; }
+  input[type=text], textarea { width: 100%; padding: 8px 10px; border: 1px solid #c8c5bd; border-radius: 6px; font: inherit; background: #fff; color: inherit; }
+  textarea { resize: vertical; }
+  .drop { border: 2px dashed #b7b3a8; border-radius: 8px; padding: 18px; text-align: center; color: #5a5a57; }
+  .drop.over { border-color: #2b6a4a; background: #eef6f1; }
+  button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 6px; background: #1f5c3f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button[disabled] { opacity: .5; cursor: default; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f4f3ef; border: 1px solid #dedcd6; border-radius: 6px; padding: 12px; max-height: 420px; overflow: auto; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; white-space: pre-wrap; }
+  .ok { color: #1f5c3f; }
+  .bad { color: #9c2b23; }
+  .warn { color: #8a5a00; }
+  .muted { color: #5a5a57; font-size: 13px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #161615; color: #e8e6e1; }
+    section { background: #1f1f1d; border-color: #35342f; }
+    input[type=text], textarea { background: #161615; border-color: #4a4842; }
+    pre { background: #161615; border-color: #35342f; }
+    p.lede, .hint, .muted, .drop { color: #a9a69d; }
+    .ok { color: #6fbf95; }
+    .bad { color: #f08a80; }
+    .warn { color: #d9a94e; }
+    .drop.over { background: #1e2d25; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>perks-sg — sanitise a statement in your browser</h1>
+  <p class="lede">Everything runs in this tab. The file you pick is read here, never uploaded. Identity becomes tokens, money stays exact, dates are shifted. Developer view — <a href="./">end-user page</a>.</p>
+
+  <section>
+    <h2>1. Who is on the statement</h2>
+    <p class="hint">Type these exactly as printed on the statement. Card numbers, NRIC, email and phone are found by shape; full card number is not needed — the statement only prints the masked last 4, and that is redacted automatically.</p>
+    <label for="name">Name as printed</label>
+    <input id="name" type="text" autocomplete="off" spellcheck="false">
+    <label for="address">Address lines as printed <span class="hint">(one line per box line)</span></label>
+    <textarea id="address" rows="3" autocomplete="off" spellcheck="false"></textarea>
+  </section>
+
+  <section>
+    <h2>2. Statement files</h2>
+    <div id="drop" class="drop">Drop one or more PDF or text statements here, or <label for="file" style="display:inline;font-weight:600;text-decoration:underline;cursor:pointer">choose files</label>
+      <input id="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" multiple hidden>
+    </div>
+    <p id="fileinfo" class="muted"></p>
+    <button id="go" type="button" disabled>Sanitise &amp; audit</button>
+  </section>
+
+  <section id="result" hidden>
+    <h2>3. Result</h2>
+    <p id="verdict" class="status"></p>
+    <pre id="report" class="status"></pre>
+    <h2 id="previewtitle" style="margin-top:16px">Preview</h2>
+    <pre id="preview"></pre>
+  </section>
+
+  <section id="plan" hidden>
+    <h2>4. Rewards report — best miles</h2>
+    <p class="hint">Built from the sanitised statements in this tab. Nothing is sent anywhere; the card rules and MCC ledger are a static bundle.</p>
+    <pre id="planreport"></pre>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

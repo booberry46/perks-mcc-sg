@@ -1,0 +1,164 @@
+# HSBC Revolution Credit Card — HSBC Reward Points rules.
+# Extracted 2026-12-26 from the T&C PDFs under data/sources/hsbc/ and the
+# product page. Every rule names the clause it came from.
+card: hsbc-revolution
+issuer: HSBC
+name: HSBC Revolution Credit Card
+kind: points                       # earns Reward Points, not cashback
+point_name: HSBC Reward Points
+source:
+  tnc_url: https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/credit-cards/revolution/offers/revolution-credit-card-reward-points-terms-and-conditions.pdf
+  tnc_version: Effective 1 April 2026
+  rewards_tnc_url: https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/credit-cards/rewards/terms-and-conditions-wef-2025.pdf
+  rewards_tnc_version: Effective 31 March 2025
+  product_url: https://www.hsbc.com.sg/credit-cards/revolution/
+  redemption_url: https://www.hsbc.com.sg/credit-cards/rewards/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/hsbc/revolution-credit-card/revolution-credit-card-reward-points-terms-and-conditions.pdf
+    - data/sources/hsbc/rewards-programme/terms-and-conditions-wef-2025.pdf
+
+# cl. 7.2: Eligible Transactions are totalled per calendar month.
+period: calendar_month
+
+earn:
+  base_points_per_dollar: 1               # cl. 8: all other Qualifying Transactions
+  eligible_points_per_dollar: 10          # cl. 7.1: 1 Base + 9 Bonus
+  eligible_points_per_dollar_ega_adb_50k: 20   # cl. 7.1(ii)(b): 1 Base + 19 Bonus when Deposits ADB >= S$50,000 in the sole HSBC Everyday Global Account for that calendar month
+  rounding: "cl. 7.2: total Eligible Transactions per calendar month, rounded down to nearest S$1"
+
+cap:
+  bonus_points_per_calendar_month: 9000          # cl. 7.2(i) = S$1,000 of Eligible Transactions at 9 Bonus points/S$
+  bonus_points_per_calendar_month_ega_adb_50k: 22800  # cl. 7.2(ii) = S$1,200 at 19 Bonus points/S$
+  base_points: uncapped                            # cl. 7.2: "Base Points are not subject to any cap"
+
+# cl. 5 / 6 / 7: only Selected Contactless Payments OR Selected Online Transactions
+# in one of these MCCs earn 10x. Everything else qualifying earns 1x.
+eligible_transactions:
+  channel:
+    contactless: "Visa contactless via Visa payWave, Apple Pay, Google Pay, Samsung Pay (cl. 5)"
+    online: "internet transactions processed by the merchant/acquirer as an online transaction through Visa, including credential-on-file (cl. 6)"
+    note: "HSBC decides the channel from system indicators set by the merchant/acquirer (cl. 6). A posted statement does not show the channel."
+  categories:
+    - name: travel
+      clause: "cl. 7 table rows 1-4"
+      mccs: ["3000-3350", 4511, "3351-3500", "3501-3999", 7011, 4411]
+    - name: retail
+      clause: "cl. 7 table rows 5-42"
+      mccs: [4816, 5045, 5262, 5309, 5310, 5311, 5331, 5399,
+             5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5699,
+             5732, 5733, 5734, 5735, 5912,
+             5942, 5944, 5945, 5946, 5947, 5948, 5949,
+             "5964-5969",
+             5970, 5992, 5999]
+    - name: dining_excluding_hotel_dining
+      clause: "cl. 7 table rows 43-47 (heading: 'Dining excluding hotel dining')"
+      mccs: [5441, 5462, 5811, 5812, 5813]
+      not_eligible:
+        - hotel dining
+    - name: others
+      clause: "cl. 7 table rows 48-49"
+      mccs: [4121, 7997]
+  not_in_eligible_mcc_list:
+    - "5814 fast food is not in the cl. 7 table"
+    - "5411 supermarkets, 5541 petrol, 4111/4112 transit, 4814 telecom, 4899 cable, 5499 misc food are not in the cl. 7 table"
+    - "5812 dining inside hotels is excluded by the cl. 7 heading even though 5812 is listed"
+
+# cl. 4: not Qualifying Transactions -> no points at all.
+qualifying_transactions:
+  definition: posted retail purchases, primary + supplementary combined (cl. 3)
+  excludes:
+    - foreign exchange transactions
+    - donations and payments to charitable, social and religious organisations
+    - quasi-cash transactions (money orders, travellers cheques, gaming, lottery, gambling)
+    - payments to financial institutions, securities brokerages or dealers (incl. investments and crypto)
+    - money payments/transfers (PayPal, Skrill, CardUp, SmoovPay, iPayMy)
+    - professional services providers (Google Ads, Facebook Ads, AWS)
+    - top-ups, money transfers or purchase of credits of prepaid cards, stored-value cards or e-wallets (EZ-Link, Transitlink, NETS Flashpay, YouTrip)
+    - government institutions and services (court costs, fines, bail, bond)
+    - AXS and ATM transactions
+    - tax payments (except HSBC Tax Payment Facility)
+    - cleaning, maintenance and janitorial services (incl. property management fees)
+    - insurance companies (sales, underwriting, premiums)
+    - educational institutions
+    - utilities (electric, gas, water, sanitary)
+    - balance transfers, fund transfers, cash advances, finance/late charges, fees, instalment plans
+    - unposted, cancelled, disputed and refunded transactions
+
+# cl. 4.2: MCCs that earn no Reward Points.
+exclusions:
+  mccs:
+    - 4829  # Money Transfer
+    - 4900  # Utilities – Electric, Gas, Water and Sanitary
+    - 5199  # Nondurable Goods
+    - 5960  # Direct Marketing – Insurance Services
+    - 6010  # Financial Institutions – Manual Cash Disbursements
+    - 6011  # Financial Institutions – Automated Cash Disbursements
+    - 6012  # Financial Institutions – Merchandise, Services, and Debt Repayment
+    - 6050  # Quasi Cash – Customer Financial Institution
+    - 6051  # Non-Financial Institutions – Foreign Currency, Crypto, Money Orders, Travellers Cheques, Debt Repayment
+    - 6211  # Security Brokers/Dealers
+    - 6300  # Insurance Sales, Underwriting, and Premiums
+    - 6513  # Real Estate Agents & Managers – Rentals
+    - 6529  # Remote Stored Value Load – Member
+    - 6530  # Remote Stored Value Load – Merchant
+    - 6532  # PSP – Member – Payment Transaction
+    - 6533  # PSP – Merchant – Payment Transaction
+    - 6534  # Money Transfer Member
+    - 6536  # Moneysend – Intracountry
+    - 6537  # Moneysend – Intercountry
+    - 6538  # Moneysend funding
+    - 6540  # Stored Value Card Purchase/Load
+    - 6555  # Mastercard Imitated Rebate
+    - 7299  # Other Services – Not Elsewhere Classified
+    - 7399  # Business Services (Not Elsewhere Classified)
+    - 7349  # Clean/Maint/Janitorial Services
+    - 7511  # Quasi Cash – Truck Stop
+    - 7523  # Automobile Parking Lots and Garages
+    - 7801  # Government Licensed On-Line Casinos (US region only)
+    - 7995  # Betting, Lottery, Casino Gaming, Off-Track Betting
+    - 8062  # Hospitals
+    - 8211  # Elementary and Secondary Schools
+    - 8220  # Colleges, Universities, Professional Schools
+    - 8241  # Correspondence Schools
+    - 8244  # Business and Secretarial Schools
+    - 8249  # Vocational and Trade Schools
+    - 8299  # Schools and Educational Services (NEC)
+    - 8398  # Charitable Social Service Organizations
+    - 8651  # Political Organizations
+    - 8661  # Religious Organizations
+    - 8999  # Professional Services (NEC)
+    - 9211  # Court Costs
+    - 9222  # Fines
+    - 9223  # Bail and Bond Payments
+    - 9311  # Tax Payments
+    - 9399  # Government Services (NEC)
+    - 9402  # Postal Services – Government Only
+    - 9405  # Intra-Government Purchases – Government Only
+    - 9754  # Gambling – Horse Racing, Dog Racing, State Lotteries
+
+# Redemption rates: HSBC Rewards page, fetched 2026-12-26 (not in the T&C snapshot).
+redemption:
+  source_url: https://www.hsbc.com.sg/credit-cards/rewards/
+  fetched: 2026-12-26
+  rates:
+    - partner: Singapore Airlines KrisFlyer
+      points: 30000
+      miles: 10000            # 3 Reward Points per KrisFlyer mile
+    - partner: Cathay Pacific Asia Miles
+      points: 25000
+      miles: 10000            # 2.5 Reward Points per Asia Mile
+    - partner: Qatar Privilege Club / Turkish Miles&Smiles / United MileagePlus / Air Canada Aeroplan
+      points: 35000
+      miles: 10000
+    - partner: Japan Airlines JAL Mileage Bank
+      points: 50000
+      miles: 10000
+  effective_miles_per_dollar:
+    eligible_krisflyer: 3.33   # 10 points / 3 points per mile
+    eligible_asia_miles: 4.0   # 10 points / 2.5 points per mile
+    base_krisflyer: 0.33
+    base_asia_miles: 0.40
+
+annual_fee:
+  principal: waived   # product page 2026-12-26: "We're waiving your HSBC Revolution Credit Card annual fee."
