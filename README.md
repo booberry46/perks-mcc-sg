@@ -60,7 +60,7 @@ Medals 🥇🥈🥉 go to the top 3. Tiers unlock at 1, 5, 15, 50 confirmed ledg
 
 | Rank | Contributor | Tier | Progress | Entries |
 | :---: | --- | --- | --- | ---: |
-| 🥇 | **booberry46** | Scout | █████░░░░░ 50% · 2 to Cartographer | 3 |
+| 🥇 | **booberry46** | Cartographer | ███░░░░░░░ 30% · 7 to Trailblazer | 8 |
 <!-- contributors:end -->
 
 ## For developers

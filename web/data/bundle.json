@@ -832,6 +832,46 @@
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
+   },
+   {
+    "match": "DDULEJUILEU MYEONGDONGYEOSEOUL KR",
+    "merchant": "DDULEJUILEU MYEONGDONGYEOSEOUL KR",
+    "mcc": "5441",
+    "status": "user_reported",
+    "confidence": "limited",
+    "contributor": "booberry46"
+   },
+   {
+    "match": "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR",
+    "merchant": "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR",
+    "mcc": "5812",
+    "status": "user_reported",
+    "confidence": "limited",
+    "contributor": "booberry46"
+   },
+   {
+    "match": "CO., LTD. TABLE 1157039SEOUL KR",
+    "merchant": "CO., LTD. TABLE 1157039SEOUL KR",
+    "mcc": "5812",
+    "status": "user_reported",
+    "confidence": "limited",
+    "contributor": "booberry46"
+   },
+   {
+    "match": "KERENLAI TASTE SDN BHD 80150 MY",
+    "merchant": "KERENLAI TASTE SDN BHD 80150 MY",
+    "mcc": "5812",
+    "status": "user_reported",
+    "confidence": "limited",
+    "contributor": "booberry46"
+   },
+   {
+    "match": "GRAB",
+    "merchant": "GRAB",
+    "mcc": "4121",
+    "status": "user_reported",
+    "confidence": "limited",
+    "contributor": "booberry46"
    }
   ]
  },
@@ -846,7 +886,7 @@
  "contributors": [
   {
    "name": "booberry46",
-   "entries": 3
+   "entries": 8
   }
  ],
  "contributor_tiers": [

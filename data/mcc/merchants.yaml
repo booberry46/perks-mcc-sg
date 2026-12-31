@@ -859,3 +859,50 @@ entries:
     confidence: limited
     source: "github issue #1"
     contributor: "booberry46"
+
+  # --- github issue #2, 2026-12-31 ---
+
+  - match: "DDULEJUILEU MYEONGDONGYEOSEOUL KR"
+    merchant: "DDULEJUILEU MYEONGDONGYEOSEOUL KR"
+    mcc: "5441"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #2"
+    contributor: "booberry46"
+
+  - match: "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR"
+    merchant: "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #2"
+    contributor: "booberry46"
+
+  - match: "CO., LTD. TABLE 1157039SEOUL KR"
+    merchant: "CO., LTD. TABLE 1157039SEOUL KR"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #2"
+    contributor: "booberry46"
+
+  - match: "KERENLAI TASTE SDN BHD 80150 MY"
+    merchant: "KERENLAI TASTE SDN BHD 80150 MY"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #2"
+    contributor: "booberry46"
+
+  - match: "GRAB"
+    merchant: "GRAB"
+    mcc: "4121"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #2"
+    contributor: "booberry46"
