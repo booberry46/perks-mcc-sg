@@ -20,7 +20,8 @@ export const PREFIX = {
 export const RULES = [
   ["nric", /[STFGM]\d{7}[A-Z]/g],
   ["email", /\b[\w.+-]+@[\w-]+\.[\w.-]+\b/g],
-  ["phone", /(?:\+?65[\s-]?)?\b[89]\d{3}[\s-]?\d{4}\b|\+\d{1,3}[\s-]?\d{7,12}\b/g],
+  // US number printed without the "+", e.g. "DeepSeek 18811630207 HK".
+  ["phone", /(?:\+?65[\s-]?)?\b[89]\d{3}[\s-]?\d{4}\b|\+\d{1,3}[\s-]?\d{7,12}\b|\b1[2-9]\d{9}\b/g],
   ["card", /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g],
   ["card", /(?<!\w)\d{0,6}[ -]?[*\u2022xX][*\u2022xX -]*\d{4}(?!\w)/g],
   ["ref", /(?<=BUS\/MRT )\d{9}(?!\d)/g],

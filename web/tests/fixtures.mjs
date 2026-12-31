@@ -94,4 +94,11 @@ export const FIXTURES = [
     identities: "",
     offset: 122,
   },
+  {
+    // Trust prints a merchant's US number without the "+".
+    name: "bare_us_phone_tokenised",
+    text: "DeepSeek 18811630207 HK\nDEEPSEERWEA 18658850911 HK\n",
+    identities: "",
+    offset: 0,
+  },
 ];

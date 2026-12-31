@@ -138,3 +138,13 @@ def test_day_month_followed_by_money_amount_shifted():
     assert "09 Oct 11 Oct  124,000.00 KRW 122.39" in cleaned
     assert "30 Oct 30 Oct 00000 CN 9.12 CNY +1.76" in cleaned
     assert not unclassified
+
+
+def test_bare_us_phone_tokenised():
+    # Trust prints a merchant's US number without the "+".
+    cleaned, _, unclassified = sanitise.sanitise(
+        "DeepSeek 18811630207 HK\nDEEPSEERWEA 18658850911 HK\n", {}, {}, 0
+    )
+    assert "18811630207" not in cleaned and "18658850911" not in cleaned
+    assert "PHONE_A" in cleaned and "PHONE_B" in cleaned
+    assert not unclassified

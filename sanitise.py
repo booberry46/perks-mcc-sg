@@ -88,6 +88,8 @@ RULES = [
     ("email", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
     ("phone", re.compile(
         r"(?:\+?65[\s-]?)?\b[89]\d{3}[\s-]?\d{4}\b|\+\d{1,3}[\s-]?\d{7,12}\b"
+        # US number printed without the "+", e.g. "DeepSeek 18811630207 HK".
+        r"|\b1[2-9]\d{9}\b"
     )),
     # Card number: 13-19 digits, optionally grouped (e.g. 4111 2222 3333 4444).
     ("card", re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")),

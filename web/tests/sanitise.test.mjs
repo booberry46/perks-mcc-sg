@@ -128,3 +128,11 @@ test("UOB ref tokenised, dollar amount with 10 digits is not unclassified", () =
   has(cleaned, "$1234567890.00");
   assert.deepEqual(unclassified, []);
 });
+
+test("bare US phone tokenised", () => {
+  const [cleaned, , unclassified] = run("bare_us_phone_tokenised");
+  assert.ok(!cleaned.includes("18811630207") && !cleaned.includes("18658850911"));
+  has(cleaned, "PHONE_A");
+  has(cleaned, "PHONE_B");
+  assert.deepEqual(unclassified, []);
+});
