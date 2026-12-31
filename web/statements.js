@@ -39,11 +39,20 @@ const UOB_TXN = /^(\d{2}) ([A-Z]{3}) (\d{2}) ([A-Z]{3})\s+(.*)$/;
 const UOB_AMT = /^\s*(-?[\d,]+\.\d{2})\s*(CR|DR)?\s*$/;
 const UOB_CARDS = ["UOB ABSOLUTE CASHBACK AMEX", "UOB ONE CARD", "LADY'S CARD"];
 const TRUST_CYCLE = /Statement cycle .*? - (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})/;
+// pdf.js splits the header ("Block 262B 22 Aug 2026 - 20 Sep" / "Statement cycle"
+// / "08 - 109 2026"), so fall back to the date range anywhere in the text.
+const TRUST_CYCLE_RANGE = /(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}) - (\d{1,2}) ([A-Z][a-z]{2})(?!\d)/;
 const TRUST_TXN = /^(\d{2}) ([A-Z][a-z]{2}) (\d{2}) ([A-Z][a-z]{2})(.*)$/;
 const TRUST_RATE = /1 [A-Z]{3} = [\d.]+ SGD/;
 const TRUST_RATE_FULL = /^1 [A-Z]{3} = [\d.]+ SGD$/;
 const TRUST_FX_INLINE = /1 [A-Z]{3} = [\d.]+ SGD\s+[\d,]+\.\d{2} [A-Z]{3}\s+([+-]?[\d,]+\.\d{2})/;
 const TRUST_CARD_LABELS = ["Cashback credit card", "Freedom credit card", "Link credit card"];
+// Trust pdf.js layout: the description is printed on the line above the dates,
+// and the date line carries "[desc tail] [CC] FCY CCY SGD" with the rate on the
+// line below, e.g. "21 Nov 23 Nov  192.36 CNY 37.26" / "1 CNY = 0.1937 SGD".
+const TRUST_NOISE = /^(?:Trust Bank Singapore Limited|GST Reg No:.*|TRANSACTION DETAILS|Transaction\b.*|Posting date\b.*|Description Amount in FCY|Amount in\b.*|date(?:\s+date)?\s*(?:SGD)?|Page \d+ of \d+)$/;
+const TRUST_PDF_FX = /^(.*?)\s*([+-]?[\d,]+\.\d{2})\s+([A-Z]{3})\s+([+-]?[\d,]+\.\d{2})\s*$/;
+const TRUST_PDF_SGD = /^(.*?)\s*([+-]?[\d,]+\.\d{2})\s*$/;
 const NON_SPEND = /FAST (?:INCOMING|CREDIT) PAYMENT|CREDIT CARD PAYMENT|CCRD|PAYMENT AT AXS|PAYMENT THANK|CASHBACK|FEE|REVERSAL|INTEREST/i;
 const FEE = /\bFEE\b|MEMBERSHIP|ANNUAL|OVER LIMIT/i;
 
@@ -175,27 +184,37 @@ export function parseTrust(lines, stmtIso) {
   const stmtYear = Number(stmtIso.slice(0, 4));
   let i = 0;
   const n = lines.length;
+  let pending = []; // description lines printed above the date line (pdf.js)
   while (i < n) {
     const s = lines[i].trim();
     if (TRUST_CARD_LABELS.includes(s)) {
       cur = s;
+      pending = [];
       i++;
       continue;
     }
     const m = TRUST_TXN.exec(s);
     if (!m) {
+      if (TRUST_NOISE.test(s) || TRUST_RATE.test(s)) pending = [];
+      else if (s) pending.push(s);
       i++;
       continue;
     }
     const [, dd, mon, , , restRaw] = m;
     const rest = restRaw.trim();
+    const above = pending.join(" ").trim();
+    pending = [];
     const block = rest ? [rest] : [];
     let j = i + 1;
+    let rateLine = null;
     if (!rest) {
       while (j < n && !TRUST_TXN.test(lines[j].trim())) {
         block.push(lines[j].trim());
         j++;
       }
+    } else if (j < n && TRUST_RATE.test(lines[j].trim())) {
+      rateLine = lines[j].trim();
+      j++;
     }
     i = j;
     const text = block.join(" ");
@@ -210,7 +229,7 @@ export function parseTrust(lines, stmtIso) {
       const raw = fx[1];
       credit = raw.startsWith("+") || raw.startsWith("-");
       amount = Math.abs(num(raw));
-      desc = text.slice(0, fx.index).trim();
+      desc = [above, text.slice(0, fx.index).trim()].filter(Boolean).join(" ");
       hasRate = true;
     } else if (TRUST_RATE.test(text)) {
       const last = block[block.length - 1].trim();
@@ -225,17 +244,35 @@ export function parseTrust(lines, stmtIso) {
       desc = desc.replace(/[+-]?[\d,]+\.\d{2} [A-Z]{3} [+-]?[\d,]+\.\d{2}$/, "").trim();
       hasRate = true;
     } else {
-      const m2 = /([+-]?[\d,]+\.\d{2})\s*$/.exec(text);
-      if (!m2) continue;
-      const raw = m2[1];
-      credit = raw.startsWith("+") || raw.startsWith("-");
-      amount = Math.abs(num(raw));
-      desc = text.slice(0, m2.index).trim();
+      const pf = TRUST_PDF_FX.exec(text);
+      if (pf) {
+        const [, mid, , , raw] = pf;
+        credit = raw.startsWith("+") || raw.startsWith("-");
+        amount = Math.abs(num(raw));
+        desc = [above, mid.trim()].filter(Boolean).join(" ");
+        hasRate = true;
+      } else {
+        const m2 = TRUST_PDF_SGD.exec(text);
+        if (!m2) continue;
+        const raw = m2[2];
+        credit = raw.startsWith("+") || raw.startsWith("-");
+        amount = Math.abs(num(raw));
+        // A wrapped FCY row prints the FCY amount at the end of the description
+        // line and only the SGD amount beside the dates ("GEJOA ... KR 250,000.00"
+        // / "12 Dec 14 Dec  245.89"). Strip it from the description.
+        const wrap = rateLine && !m2[1].trim() ? /^(.*?)\s+([\d,]+\.\d{2})$/.exec(above) : null;
+        if (wrap) {
+          desc = wrap[1];
+          hasRate = true;
+        } else {
+          desc = [above, m2[1].trim()].filter(Boolean).join(" ");
+        }
+      }
     }
     if (amount === null) continue;
     if (credit && NON_SPEND.test(desc)) continue;
     if (!credit && FEE.test(desc)) continue;
-    const rate = /1 ([A-Z]{3}) = [\d.]+ SGD/.exec(text);
+    const rate = /1 ([A-Z]{3}) = [\d.]+ SGD/.exec(rateLine || text);
     let fxCcy = rate ? rate[1] : null;
     if (!fxCcy) {
       const tail = /([A-Z]{3})\s+[+-]?[\d,]+\.\d{2}$/.exec(text);
@@ -258,6 +295,12 @@ export function statementDate(text) {
   if (m) return iso(Number(m[3]), MONTHS[m[2]], Number(m[1]));
   m = TRUST_CYCLE.exec(text);
   if (m) return iso(Number(m[3]), MONTHS[m[2].toUpperCase()], Number(m[1]));
+  m = TRUST_CYCLE_RANGE.exec(text);
+  if (m) {
+    const y = Number(m[3]);
+    const sm = MONTHS[m[2].toUpperCase()], em = MONTHS[m[5].toUpperCase()];
+    if (sm && em) return iso(em < sm ? y + 1 : y, em, Number(m[4]));
+  }
   return null;
 }
 
