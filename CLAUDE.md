@@ -96,6 +96,10 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
 - To add a confirmation, record descriptor match, MCC, seller/merchant name,
   source and confidence in `merchants.yaml`, then re-run `audit.sh` and
   `.venv/bin/python scripts/build_web_bundle.py`.
+- `data/mcc/batch/` holds the check-mcc.sg plain-text batches fetched 2026-12-31:
+  921 MCC codes (826 not yet in `mcc.csv`) and 5,110 merchant entries
+  (`check-mcc-merchants.txt`). Merchant-level only: a ledger entry still needs the
+  statement descriptor `match`.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
   JSON block or an attached `contributions.json` (the end-user page prefills
   the issue while the URL is ≤ 7,000 chars; above that it downloads the file,

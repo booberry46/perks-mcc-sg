@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-31",
  "ledger": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-31",
   "source": "https://www.check-mcc.sg",
   "entries": [
    {
@@ -993,6 +993,20 @@
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
+   },
+   {
+    "match": "COFFEE BEAN",
+    "merchant": "The Coffee Bean & Tea Leaf",
+    "mcc": "5814",
+    "status": "officially_verified",
+    "confidence": "high"
+   },
+   {
+    "match": "TAKASHIMAYA (S) LTD",
+    "merchant": "Takashimaya (department store)",
+    "mcc": "5311",
+    "status": "officially_verified",
+    "confidence": "high"
    }
   ]
  },

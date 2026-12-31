@@ -13,7 +13,7 @@
 #            limited = verified for the path but with a single/short evidence base
 # NOTE: check-mcc.sg is NOT issuer-authoritative. Only OCBC's own record confirms
 # the MCC of a posted transaction; treat these as reported evidence, cited.
-checked: 2026-12-26
+checked: 2026-12-31
 source: https://www.check-mcc.sg
 entries:
   - match: "KOUFU"
@@ -1044,3 +1044,19 @@ entries:
     confidence: limited
     source: "github issue #4"
     contributor: "booberry46"
+
+  # --- check-mcc.sg probes, 2026-12-31 ---
+
+  - match: "COFFEE BEAN"
+    merchant: "The Coffee Bean & Tea Leaf"
+    mcc: "5814"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
+
+  - match: "TAKASHIMAYA (S) LTD"
+    merchant: "Takashimaya (department store)"
+    mcc: "5311"
+    path: in_store_terminal
+    status: officially_verified
+    confidence: high
