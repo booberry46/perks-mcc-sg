@@ -404,13 +404,6 @@ async function onGo() {
   if (!files.length) return;
   const identities = loadIdentities(identityText());
   const live = Object.values(identities).reduce((n, v) => n + v.length, 0);
-  if (live === 0) {
-    $("result").hidden = false;
-    $("failbody").hidden = true;
-    $("results").hidden = true;
-    show("Add your name (and address if printed) under “Hide your details” first. Without them names and addresses would pass through untouched.", "bad");
-    return;
-  }
   $("go").disabled = true;
   $("results").hidden = true;
   $("failbody").hidden = true;
@@ -454,6 +447,7 @@ async function onGo() {
     const empty = done.filter((f) => f.empty);
     const blanks = done.reduce((n, f) => n + (f.blank || 0), 0);
     const notes = [];
+    if (live === 0) notes.push("no name entered, so any name printed in the statement was not masked — add it above and run again");
     if (blanks) notes.push(`${blanks} page(s) had no text (probably scans) and were skipped`);
     if (empty.length) notes.push(`${empty.length} file(s) unreadable: ${empty.map((f) => f.name).join(", ")}`);
     if (!ok.length) {

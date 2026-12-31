@@ -62,6 +62,9 @@
   .formrow input.bad { border-color: var(--bad); }
   .status-q { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; }
   .status-q select { font: inherit; padding: 4px 8px; border: 1px solid #c8cbc3; border-radius: 6px; background: var(--card); color: inherit; }
+  .tip { background: var(--soft); border-radius: 8px; padding: 8px 12px; }
+  details.opt { margin-top: 12px; }
+  details.opt summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
   .corr td { background: var(--soft); }
   .empty { color: var(--muted); font-size: 14px; }
   .lb { display: flex; flex-direction: column; gap: 8px; }
@@ -101,18 +104,16 @@
   </section>
 
   <section class="card" id="setup">
-    <h2>1. Hide your details</h2>
-    <p class="sub">Type your name and address exactly as printed on the statement. They are replaced with tokens inside this tab before anything is analysed.</p>
-    <div class="row2">
-      <div>
-        <label for="name">Name as printed</label>
-        <input id="name" type="text" autocomplete="off" spellcheck="false">
-      </div>
-      <div>
-        <label for="address">Address lines as printed</label>
-        <textarea id="address" rows="2" autocomplete="off" spellcheck="false"></textarea>
-      </div>
-    </div>
+    <h2>1. Mask your details before analysis</h2>
+    <p class="sub">Your name is replaced with a token like PERSON_A before anything is analysed. What you type here stays in this tab: it is never saved, stored or uploaded.</p>
+    <p class="sub tip"><strong>Tip:</strong> crop or black out the name and address lines at the top of the statement first. Then you can leave the name box empty.</p>
+    <label for="name">Name as printed <span class="muted">— leave empty if you cropped the header</span></label>
+    <input id="name" type="text" autocomplete="off" spellcheck="false">
+    <details class="opt">
+      <summary>Add address (optional)</summary>
+      <label for="address">Address lines as printed</label>
+      <textarea id="address" rows="2" autocomplete="off" spellcheck="false"></textarea>
+    </details>
 
     <h2 style="margin-top:20px">2. Add statements</h2>
     <p class="sub">PDF or text, one or more banks. Files stay on your device.</p>
