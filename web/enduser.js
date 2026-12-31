@@ -176,7 +176,8 @@ function renderContribs() {
 
 function mccForm(kind, descriptor, currentMcc, onDone) {
   const mcc = h("input", { class: "mcc", type: "text", inputmode: "numeric", maxlength: "4", placeholder: "MCC", "aria-label": "MCC code (4 digits)" });
-  const ev = h("input", { type: "text", placeholder: kind === "confirm" ? "How you know — e.g. banking app" : "Why is this wrong?", "aria-label": "Evidence" });
+  const ev = h("input", { type: "text", value: kind === "confirm" ? "banking app" : "",
+    placeholder: kind === "confirm" ? "How you know — e.g. banking app" : "Why is this wrong?", "aria-label": "Evidence" });
   const btn = h("button", { class: "small", type: "button" }, kind === "confirm" ? "Record" : "Record correction");
   btn.addEventListener("click", () => {
     const code = mcc.value.trim();
