@@ -30,15 +30,8 @@ comparison of the cards we know, not as financial advice.
 
 ## Try it
 
-The page is static, so any web server can host it. Locally:
-
-```sh
-python3 -m http.server 8765 --directory web --bind 127.0.0.1
-# then open http://127.0.0.1:8765/
-```
-
-Fill in your name and address as printed on the statement so the page can mask
-them, then drop one or more PDFs and press "Show my best card".
+The hosted GitHub Pages site is under renovation and not live yet. Watch this
+repo, or check back soon.
 
 ## Privacy
 
