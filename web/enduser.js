@@ -145,19 +145,22 @@ function renderContribs() {
   const n = contribs.length;
   const t = tierFor(n);
   $("you-tier").textContent = n ? `${t.name} · ${n} recorded` : `${TIERS[0].name} · 0 recorded`;
+  $("you-tier").dataset.at = String(t.at);
   if (!n) {
     box.replaceChildren(h("p", { class: "empty" }, "No contributions recorded yet."));
   } else {
     box.replaceChildren(
-      h("table", null,
-        h("thead", null, h("tr", null, ["Action", "Descriptor", "MCC", "Evidence", "Status"].map((t) => h("th", null, t)))),
-        h("tbody", null, contribs.map((c) => h("tr", null,
-          h("td", null, c.action),
-          h("td", { class: "mono" }, c.descriptor),
-          h("td", null, `${c.current_mcc ? c.current_mcc + " → " : ""}${c.proposed_mcc}`),
-          h("td", null, c.evidence),
-          h("td", null, c.submitted_at ? h("span", { class: "pill" }, "sent ✓") : h("span", { class: "muted" }, "pending")),
-        ))),
+      h("div", { class: "tablewrap" },
+        h("table", null,
+          h("thead", null, h("tr", null, ["Action", "Descriptor", "MCC", "Evidence", "Status"].map((t) => h("th", null, t)))),
+          h("tbody", null, contribs.map((c) => h("tr", null,
+            h("td", null, c.action),
+            h("td", { class: "mono" }, c.descriptor),
+            h("td", null, `${c.current_mcc ? c.current_mcc + " → " : ""}${c.proposed_mcc}`),
+            h("td", null, c.evidence),
+            h("td", null, c.submitted_at ? h("span", { class: "pill" }, "sent ✓") : h("span", { class: "muted" }, "pending")),
+          ))),
+        ),
       ),
     );
   }
@@ -249,13 +252,13 @@ function renderResults(bundle, s, rerender) {
   }
 
   const milesRows = s.best && s.best.totals.miles > 0
-    ? s.pointsCards.map((e) => {
+    ? s.pointsCards.map((e, i) => {
       const t = e.totals;
       const card = bundle.cards.find((c) => c.id === e.id);
       const notes = [];
       if (card.unit !== "miles") notes.push("KrisFlyer");
       if (card.alt) notes.push(`${fmtInt(t.altMiles)} ${card.alt.label}`);
-      return h("tr", null,
+      return h("tr", i === 0 ? { class: "best-row" } : null,
         h("td", null, e.name),
         h("td", { class: "num" }, `${fmtInt(t.miles)} mi`),
         h("td", { class: "num" }, `${fmtS$(t.s$Low)}–${fmtS$(t.s$High)}`),
@@ -341,18 +344,18 @@ function renderResults(bundle, s, rerender) {
         h("div", { class: "lb-empty-icon" }, "🏆"),
         h("div", null,
           h("strong", null, "The leaderboard is wide open."),
-          h("div", { class: "muted" }, "Be the first to confirm an MCC and claim the Scout badge below."),
+          h("div", { class: "muted" }, "Be the first to confirm an MCC and claim a tier badge below."),
         ),
       ),
       h("div", { class: "lb-row ghost" },
         h("span", { class: "medal" }, "🥇"), h("span", { class: "avatar" }, "?"),
-        h("span", { class: "lb-name muted" }, "First contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+        h("span", { class: "lb-name muted" }, "First contributor"), h("span", { class: "tier", "data-at": TIERS[1].at }, TIERS[1].name), h("span", { class: "num muted" }, "1")),
       h("div", { class: "lb-row ghost" },
         h("span", { class: "medal" }, "🥈"), h("span", { class: "avatar" }, "?"),
-        h("span", { class: "lb-name muted" }, "Second contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+        h("span", { class: "lb-name muted" }, "Second contributor"), h("span", { class: "tier", "data-at": TIERS[1].at }, TIERS[1].name), h("span", { class: "num muted" }, "1")),
       h("div", { class: "lb-row ghost" },
         h("span", { class: "medal" }, "🥉"), h("span", { class: "avatar" }, "?"),
-        h("span", { class: "lb-name muted" }, "Third contributor"), h("span", { class: "tier" }, "Scout"), h("span", { class: "num muted" }, "1")),
+        h("span", { class: "lb-name muted" }, "Third contributor"), h("span", { class: "tier", "data-at": TIERS[1].at }, TIERS[1].name), h("span", { class: "num muted" }, "1")),
     );
   } else {
     const max = Math.max(1, cs[0].entries);
@@ -363,7 +366,7 @@ function renderResults(bundle, s, rerender) {
         h("span", { class: "medal" }, MEDALS[i] || String(i + 1)),
         h("span", { class: "avatar", style: `--h:${(c.name.length * 47 + c.name.charCodeAt(0) * 13) % 360}` }, c.name.slice(0, 2).toUpperCase()),
         h("span", { class: "lb-main" },
-          h("span", { class: "lb-name" }, c.name, h("span", { class: "tier" }, t.name)),
+          h("span", { class: "lb-name" }, c.name, h("span", { class: "tier", "data-at": t.at }, t.name)),
           h("span", { class: "bar" }, h("span", { class: "fill", style: `width:${pct}%` })),
         ),
         h("span", { class: "lb-count num" }, `${fmtInt(c.entries)} ${c.entries === 1 ? "entry" : "entries"}`),
@@ -473,7 +476,7 @@ async function onGo() {
 $("file").addEventListener("change", (e) => setFiles(e.target.files));
 $("pick").addEventListener("click", () => $("file").click());
 const drop = $("drop");
-drop.addEventListener("click", (e) => { if (e.target === drop) $("file").click(); });
+drop.addEventListener("click", (e) => { if (!e.target.closest("#pick")) $("file").click(); });
 drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
 drop.addEventListener("dragleave", () => drop.classList.remove("over"));
 drop.addEventListener("drop", (e) => {
