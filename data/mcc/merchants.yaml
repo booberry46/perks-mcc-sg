@@ -830,3 +830,32 @@ entries:
     path: merchant_website
     status: officially_verified
     confidence: high
+
+  # --- github issue #1, 2026-12-31 ---
+
+  - match: "SSIYU(CU) MYONGDONGYUK SEOUL KR"
+    merchant: "SSIYU(CU) MYONGDONGYUK SEOUL KR"
+    mcc: "5331"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #1"
+    contributor: "booberry46"
+
+  - match: "MAEGAEMZISSIKEOPI MYON SEOUL KR"
+    merchant: "MAEGAEMZISSIKEOPI MYON SEOUL KR"
+    mcc: "5814"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #1"
+    contributor: "booberry46"
+
+  - match: "GIGI COFFEE-ST GILES JB JOHOR BAHRU MY"
+    merchant: "GIGI COFFEE-ST GILES JB JOHOR BAHRU MY"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #1"
+    contributor: "booberry46"

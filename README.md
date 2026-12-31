@@ -56,7 +56,9 @@ repo, or check back soon.
 ## Thanks
 
 <!-- contributors:start -->
-- none yet — add `contributor: <name-or-handle>` to a ledger entry
+| # | Contributor | Ledger entries added |
+| --- | --- | --- |
+| 1 | booberry46 | 3 |
 <!-- contributors:end -->
 
 ## For developers

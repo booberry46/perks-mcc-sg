@@ -95,9 +95,17 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
   source and confidence in `merchants.yaml`, then re-run `audit.sh` and
   `.venv/bin/python scripts/build_web_bundle.py`.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
-  JSON block (see `web/enduser.js`). Nothing consumes them automatically yet.
-  Manual intake: add each as a `status: user_reported` ledger entry with
-  `source: github issue #<n>`, `contributor`, then rebuild the bundle.
+  JSON block (see `web/enduser.js`), labelled `mcc-contribution`.
+  `.github/workflows/contributions.yml` runs `scripts/apply_contributions.py`
+  on issue opened/edited/labeled. Gate: authors with `author_association`
+  OWNER/MEMBER/COLLABORATOR are applied automatically; anyone else waits until
+  a maintainer adds the `mcc-ok` label (re-triggers the workflow). Only
+  `confirm` rows become ledger entries (`status: user_reported`,
+  `confidence: limited`, `source: github issue #<n>`); `correct` rows are
+  flagged in the issue comment for manual review. Entries whose `match` is
+  already in the ledger are skipped; a different MCC for an existing match is
+  reported, never overwritten. Applied runs rebuild the bundle, commit to
+  `main`, comment and close the issue.
 
 ## Refresh plan (monthly)
 
@@ -149,8 +157,15 @@ end-user page shows the same ranking.
   HSBC PDFs yield no text layer and are refused (exit 2).
 - `audit.sh` merges calendar months across statements. 2026 OCBC 365 ledger:
   126 unconfirmed transactions left; monthly result and gap in the audit run.
-- Web app currently models 5 cards only. The market review covers more
-  (Trust Freedom/Link, DBS Altitude/yuu, UOB EVOL/One/PRVI/Visa Signature/Absolute,
-  Amex KF Ascend/Platinum, SC Smart, HSBC Live+, OCBC Infinity/Rewards, DCS,
-  CIMB, Maybank) but they have no `data/cards/*.yaml` yet.
+- Web app models 24 cards (2 cashback, 22 points/miles). Miles YAMLs were
+  added 2026-12-31 for the market-review cards plus the extra miles cards
+  with snapshots: HSBC TravelOne, Maybank XL, DBS Woman's World, DBS Altitude
+  Visa, Amex KF / KF Ascend, KrisFlyer UOB, OCBC 90°N / Rewards / Voyage,
+  SC Journey / Visa Infinite / Rewards Plus / Beyond, UOB Lady's / Lady's
+  Solitaire / Visa Signature / PRVI, BOC Elite Miles, Citi PremierMiles.
+  Channel/currency/conditional rates that the evaluator cannot score are kept
+  as documentation fields (`conditional_rates`, `relationship_rates`,
+  `promotions`, `outside_cap` notes). No YAML yet: Trust Freedom/Link, DBS yuu,
+  UOB EVOL/One/Absolute, SC Smart, HSBC Live+, OCBC Infinity, DCS, CIMB, Maybank
+  other than XL, Amex Platinum (no miles conversion).
 - Next: dashboard; card rule YAMLs for NXT / CIMB once statements exist.

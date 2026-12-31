@@ -1,0 +1,62 @@
+name: Apply MCC contributions
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  apply:
+    if: >
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'mcc-contribution') ||
+       startsWith(github.event.issue.title, 'MCC contributions'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -r requirements.txt
+
+      - name: Gate and apply to ledger
+        id: gate
+        env:
+          ISSUE_JSON: ${{ toJSON(github.event.issue) }}
+        run: |
+          printf '%s' "$ISSUE_JSON" > "$RUNNER_TEMP/issue.json"
+          python3 scripts/apply_contributions.py "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/result.json"
+          cat "$RUNNER_TEMP/result.json"
+          echo "status=$(jq -r .status "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild bundle
+        if: steps.gate.outputs.status == 'applied'
+        run: python3 scripts/build_web_bundle.py
+
+      - name: Commit and push to main
+        if: steps.gate.outputs.status == 'applied'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mcc/merchants.yaml web/data/bundle.json README.md
+          git commit -m "MCC ledger: apply contribution from issue #${ISSUE}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Comment or close
+        if: steps.gate.outputs.status != 'needs_approval' || github.event.action == 'opened'
+        run: |
+          jq -r .comment "$RUNNER_TEMP/result.json" > "$RUNNER_TEMP/comment.md"
+          status="${{ steps.gate.outputs.status }}"
+          if [ "$status" = "applied" ] || [ "$status" = "nochange" ]; then
+            gh issue close "$ISSUE" --comment "$(cat "$RUNNER_TEMP/comment.md")"
+          else
+            gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          fi
