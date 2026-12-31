@@ -1066,8 +1066,28 @@
     }
    ],
    "tiers": null,
-   "excluded_mccs": [],
-   "excluded_merchants": [],
+   "excluded_mccs": [
+    "4900",
+    "8062",
+    "8211",
+    "8220",
+    "8241",
+    "8244",
+    "8249",
+    "8299",
+    "8398",
+    "6300",
+    "5960",
+    "6540",
+    "4111"
+   ],
+   "excluded_merchants": [
+    "SPC",
+    "SINGHEALTH",
+    "KKH",
+    "HEALTHHUB",
+    "SP SERVICES"
+   ],
    "source": "https://www.americanexpress.com/sg/credit-cards/singapore-airlines-krisflyer-ascend-credit-card/",
    "tnc_version": "Revised 1 November 2026"
   },
@@ -1117,8 +1137,28 @@
     }
    ],
    "tiers": null,
-   "excluded_mccs": [],
-   "excluded_merchants": [],
+   "excluded_mccs": [
+    "4900",
+    "8062",
+    "8211",
+    "8220",
+    "8241",
+    "8244",
+    "8249",
+    "8299",
+    "8398",
+    "6300",
+    "5960",
+    "6540",
+    "4111"
+   ],
+   "excluded_merchants": [
+    "SPC",
+    "SINGHEALTH",
+    "KKH",
+    "HEALTHHUB",
+    "SP SERVICES"
+   ],
    "source": "https://www.americanexpress.com/sg/credit-cards/singapore-airlines-krisflyer-credit-card/",
    "tnc_version": "Revised 1 November 2026 (SIA cashback revised 19 November 2026)"
   },

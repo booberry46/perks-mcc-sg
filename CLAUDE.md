@@ -182,7 +182,13 @@ ranking as a leaderboard.
   scores the chosen tier's local rate (overseas is not scored: statements have
   no foreign-currency flag). Points-card min-spend conditions (SC Visa Infinite
   S$2,000/statement cycle, UOB Visa Signature S$1,000/statement period,
-  Maybank XL S$500/month) are still not applied by the evaluator. No YAML yet: Trust Freedom/Link, DBS yuu,
+  Maybank XL S$500/month) are still not applied by the evaluator.
+  Amex SG exclusions are listed by merchant type with no MCC list; both Amex
+  SIA YAMLs map those types to standard ISO 18245 MCCs (plus named
+  public-health/utility descriptors) so the evaluator excludes them. The web
+  report labels the best-card tile as confirmed spend only, notes the printed
+  miles cover the whole statement, tags the card printed on the statement in
+  the miles table, and compares the two on the same confirmed spend. No YAML yet: Trust Freedom/Link, DBS yuu,
   UOB EVOL/One/Absolute, SC Smart, HSBC Live+, OCBC Infinity, DCS, CIMB, Maybank
   other than XL, Amex Platinum (no miles conversion).
 - Next: dashboard; card rule YAMLs for NXT / CIMB once statements exist.

@@ -1,6 +1,6 @@
 // Turns sanitised statements into numbers: printed credits, modelled value
 // per card (miles first), best card per MCC, and unconfirmed descriptors.
-import { evaluateCard, bestByMcc, MILE_LOW, MILE_HIGH } from "./audit.js";
+import { evaluateCard, bestByMcc, normDesc, MILE_LOW, MILE_HIGH } from "./audit.js";
 import { parseStatement } from "./statements.js";
 import { statementCredits } from "./credits.js";
 
@@ -10,12 +10,38 @@ const s$ = fmtS$;
 const n0 = fmtInt;
 const pad = (s, w) => String(s).padEnd(w);
 
+const STOP_WORDS = new Set(["CREDIT", "CARD", "MASTERCARD", "VISA", "AMEX"]);
+function nameTokens(s) {
+  return new Set(normDesc(s).replace(/[^A-Z0-9' ]+/g, " ").split(" ").filter((t) => t && !STOP_WORDS.has(t)));
+}
+
+// Match a card label printed on the statement (plus its bank) to a bundle card:
+// every label token must appear in the card name; fewest extra card tokens wins.
+export function matchHeldCard(label, bank, cards) {
+  const lt = nameTokens(label);
+  if (bank) for (const t of nameTokens(bank)) lt.add(t);
+  if (!lt.size) return null;
+  let best = null, bestExtra = Infinity;
+  for (const c of cards) {
+    const ct = nameTokens(c.name);
+    let ok = true;
+    for (const t of lt) if (!ct.has(t)) { ok = false; break; }
+    if (!ok) continue;
+    const extra = ct.size - lt.size;
+    if (extra < bestExtra) { best = c.id; bestExtra = extra; }
+  }
+  return best;
+}
+
 export function summarise(bundle, statements, profile, opts = {}) {
   // 1. Measured credits printed on the statements
   const creditTotals = new Map(); // label -> {unit, amount, available}
+  const heldLabels = new Map(); // card label printed on a statement -> bank
   for (const st of statements) {
-    const bank = parseStatement(st.text).bank;
+    const parsed = parseStatement(st.text);
+    const bank = parsed.bank;
     if (!bank) continue;
+    for (const t of parsed.txns) if (t.card && !heldLabels.has(t.card)) heldLabels.set(t.card, bank);
     for (const item of statementCredits(st.text, bank)) {
       const key = `${item.unit}|${item.label.replace(/ \(\d+ lines?\)$/, "")}`;
       const cur = creditTotals.get(key) || { unit: item.unit, label: item.label, amount: 0, available: null };
@@ -35,7 +61,9 @@ export function summarise(bundle, statements, profile, opts = {}) {
   const pointsCards = evaluated.filter((e) => e.kind === "points").sort((a, b) => b.totals.miles - a.totals.miles);
   const cashCards = evaluated.filter((e) => e.kind !== "points").sort((a, b) => b.totals.s$Low - a.totals.s$Low);
   const best = pointsCards[0];
-  const spend = best ? best.totals.eligible : 0;
+  // Confirmed spend: every non-fee row with a confirmed MCC, before any card's
+  // exclusions (best.totals.eligible is lower when the best card excludes rows).
+  const spend = rows.filter((r) => !r.fee && r.mcc !== null).reduce((a, r) => a + r.amount, 0);
 
   // 3. Best card per MCC (where the spend is)
   const mccRows = bestByMcc(profile, bundle.cards, opts).filter((r) => r.spend > 0 && r.offers.length);
@@ -52,9 +80,20 @@ export function summarise(bundle, statements, profile, opts = {}) {
     .map(([desc, v]) => ({ desc, count: v.count, amount: v.amount }))
     .sort((a, b) => b.amount - a.amount);
 
+  // Cards printed on the statements, matched to bundle cards so the report can
+  // compare the model and the printed credits on the same spend.
+  const held = [...heldLabels]
+    .map(([label, bank]) => {
+      const cardId = matchHeldCard(label, bank, bundle.cards);
+      const e = cardId ? evaluated.find((x) => x.id === cardId) : null;
+      return { label, cardId, name: e ? e.name : null, miles: e ? e.totals.miles : 0, eligible: e ? e.totals.eligible : 0 };
+    })
+    .filter((h) => h.cardId);
+
   return {
     banks: profile.banks,
     credits: [...creditTotals.values()],
+    held,
     notParsed: profile.notParsed,
     months,
     unconf,

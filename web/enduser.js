@@ -198,9 +198,13 @@ function renderResults(bundle, s, rerender) {
   const best = s.best;
   if (best && best.totals.miles > 0) {
     tiles.push(h("div", { class: "tile best" },
-      h("div", { class: "k" }, "Best card for all this spend"),
+      h("div", { class: "k" }, "Best card on confirmed spend"),
       h("div", { class: "v" }, best.name),
-      h("div", { class: "d" }, `${fmtInt(best.totals.miles)} mi ≈ ${fmtS$(best.totals.s$Low)}–${fmtS$(best.totals.s$High)}`),
+      h("div", { class: "d" }, `${fmtInt(best.totals.miles)} mi ≈ ${fmtS$(best.totals.s$Low)}–${fmtS$(best.totals.s$High)}` +
+        (best.totals.eligible < s.spend - 0.005
+          ? ` · on ${fmtS$(best.totals.eligible)} eligible of ${fmtS$(s.spend)} confirmed`
+          : ` · on ${fmtS$(s.spend)} confirmed`) +
+        (s.unconfSum > 0 ? `; ${fmtS$(s.unconfSum)} unconfirmed not counted` : "")),
     ));
   } else {
     tiles.push(h("div", { class: "tile" },
@@ -224,10 +228,27 @@ function renderResults(bundle, s, rerender) {
     tiles.push(h("div", { class: "tile" },
       h("div", { class: "k" }, "Printed on statement"),
       h("div", { class: "v" }, amt),
-      h("div", { class: "d" }, c.label + (c.available !== null ? ` · ${c.unit === "miles" ? fmtInt(c.available) + " mi" : fmtS$(c.available)} available` : "")),
+      h("div", { class: "d" }, c.label + (c.available !== null ? ` · ${c.unit === "miles" ? fmtInt(c.available) + " mi" : fmtS$(c.available)} available` : "") +
+        ` · whole statement spend` + (s.unconfSum > 0 ? `, incl. ${fmtS$(s.unconfSum)} unconfirmed` : "")),
     ));
   }
   $("tiles").replaceChildren(...tiles);
+
+  // Same-basis note: the card on the statement, modelled on the confirmed spend
+  // the best-card tile uses, next to the printed miles that also cover unconfirmed spend.
+  const held = (s.held || []).filter((x) => x.miles > 0);
+  const basis = $("basis-note");
+  if (held.length && (s.unconfSum > 0 || s.credits.some((c) => c.unit === "miles"))) {
+    const lead = held.map((x) => `${x.name} (the card on this statement) models ${fmtInt(x.miles)} mi on the same confirmed spend (${fmtS$(x.eligible)} eligible of ${fmtS$(s.spend)})`).join("; ");
+    const tail = s.unconfSum > 0
+      ? `The printed miles cover the whole statement, including ${fmtS$(s.unconfSum)} unconfirmed spend the model did not score, so they are not like-for-like.`
+      : "The printed miles cover the same statement spend.";
+    basis.textContent = `${lead}. ${tail}`;
+    basis.hidden = false;
+  } else {
+    basis.hidden = true;
+    basis.textContent = "";
+  }
 
   // Best miles
   $("miles-sub").textContent = `One card for all confirmed spend. Miles valued at ${fmtS$(MILE_LOW)}–${fmtS$(MILE_HIGH)} each.` +
@@ -251,6 +272,7 @@ function renderResults(bundle, s, rerender) {
     $("status-row").replaceChildren();
   }
 
+  const heldIds = new Set((s.held || []).map((x) => x.cardId));
   const milesRows = s.best && s.best.totals.miles > 0
     ? s.pointsCards.map((e, i) => {
       const t = e.totals;
@@ -259,7 +281,7 @@ function renderResults(bundle, s, rerender) {
       if (card.unit !== "miles") notes.push("KrisFlyer");
       if (card.alt) notes.push(`${fmtInt(t.altMiles)} ${card.alt.label}`);
       return h("tr", i === 0 ? { class: "best-row" } : null,
-        h("td", null, e.name),
+        h("td", null, e.name, heldIds.has(e.id) ? h("span", { class: "pill" }, " your card") : null),
         h("td", { class: "num" }, `${fmtInt(t.miles)} mi`),
         h("td", { class: "num" }, `${fmtS$(t.s$Low)}–${fmtS$(t.s$High)}`),
         h("td", { class: "num" }, `${fmtInt(t.miles / Math.max(1, t.months))}/mo`),

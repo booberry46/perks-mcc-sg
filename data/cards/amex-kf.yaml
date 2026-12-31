@@ -59,7 +59,14 @@ exclusions:
     - public hospitals/polyclinics
     - education and non-profit/charitable donations
     - merchants excluded at Amex's discretion
-  mccs: []                      # no MCC list published
+  # Amex lists exclusions by merchant type, not MCC (no list published). MCCs
+  # below are the standard ISO 18245 codes for those types (descriptions in
+  # data/mcc/mcc.csv): utilities 4900; hospitals 8062; education 8211/8220/
+  # 8241/8244/8249/8299; charitable 8398; insurance 6300/5960; stored-value /
+  # wallet top-up 6540; public transit 4111.
+  mccs: [4900, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398, 6300, 5960, 6540, 4111]
+  # Named in the exclusions list (SPC) or public healthcare / utility merchants.
+  merchants: [SPC, SINGHEALTH, KKH, HEALTHHUB, SP SERVICES]
 
 annual_fee:
   principal: 179.85             # incl. 9% GST; T&C
