@@ -1,0 +1,156 @@
+# perks-mcc-sg — repo working rules
+
+Singapore credit-card perks guide. Card rules come from issuer primary
+sources, customer data is sanitised before it reaches an LLM, and anything
+unclassified fails closed. Structure follows patient-fabric.
+
+## Layout
+
+```text
+data/
+  raw/                        # global: identities.local.txt, mapping.json (gitignored)
+  sources/                    # public: issuer T&C snapshots + text + meta.json (url, version, sha256)
+    ocbc/365-credit-card/
+    ocbc/rewards-exclusion-list/
+    cimb/world-mastercard/
+    hsbc/revolution-credit-card/
+    hsbc/rewards-programme/
+    citi/rewards-10x-promotion/
+    citi/rewards-exclusion-list/
+    citi/premiermiles-program/
+    citi/thankyou-rewards/
+  cards/                      # normalised earn rules, caps, fees, exclusions per card
+    ocbc-365.yaml
+    cimb-world-mastercard.yaml
+    hsbc-revolution.yaml
+    citi-rewards.yaml
+    citi-premiermiles.yaml
+  mcc/mcc.csv                 # 4-digit MCC -> description, each with its source
+  customers/                  # gitignored: raw/ (never read by the LLM), sanitised/
+    CUSTOMER_A/
+      raw/                    # un-sanitised statements — never read by the LLM (gitignored)
+      sanitised/              # the only readable tree; .md here, .REVIEW.md never read
+      raw/offset.json         # date_offset_days, generated once per customer (raw only)
+scripts/refresh.py            # monthly source hash check
+scripts/build_web_bundle.py   # builds web/data/bundle.json from cards, ledger, mcc.csv
+scripts/study_miles.py        # miles-card comparison on confirmed 365 spend
+studies/miles-cards-2026-12.md  # HSBC Revolution / Citi Rewards / Citi PremierMiles study
+scripts/study_b.py         # CUSTOMER_B tailored miles study (Lady's / HSBC / Citi / Trust stacks)
+studies/customer-b-miles-2026-12.md  # CUSTOMER_B miles study, Dec 2026
+sanitise.py, san.sh           # statement sanitiser
+web/                          # static browser app (index.html, enduser.js, vendors)
+```
+
+One customer token per person, minted in the global `data/raw/mapping.json`,
+append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
+`PERSON_A`).
+
+## Hard constraints
+
+- **Public repo, private statements.** `data/customers/` and `data/raw/` are
+  gitignored and must never be committed. Statements are real; tokens are not.
+- **Never read `data/customers/*/raw/` or `data/raw/`.** The user runs the
+  sanitiser; the LLM reads `sanitised/` only. Deny rules belong in
+  `.claude/settings.json`.
+- **Never read `*.REVIEW.md`.** The sanitiser's fail-closed output still
+  contains values nobody classified.
+- **A rule with no source is not a rule.** Every card rule cites its T&C clause
+  or exclusion-list entry; snapshots live in `data/sources/` with a `meta.json`.
+
+## Sanitisation contract
+
+- Identity redacted: names, NRIC/FIN, card numbers (full or masked), account
+  numbers, phone, email, address → stable tokens.
+- Money exact: amounts, merchant descriptors, rates, caps — the reasoning *is*
+  the arithmetic. Merchant names stay because eligibility depends on them;
+  person-to-person transfer names belong in `identities.local.txt`.
+- **Dates are shifted, not kept.** One random `date_offset_days` per customer,
+  applied to every date in every statement of that customer. Intervals,
+  billing cycles and ordering survive; absolute dates never leave `raw/`.
+- Fail closed: unclassified value → exit 1 → `<stem>.REVIEW.md`, nothing
+  trusted. Exit codes: 0 clean, 1 unclassified, 2 bad usage.
+
+## Statement intake
+
+1. Put the PDF in `data/customers/CUSTOMER_A/raw/` (gitignored).
+2. Fill `data/raw/identities.local.txt` (name as printed, card number, account
+   number, address, phone, email — uncomment one line each).
+3. Run `./san.sh CUSTOMER_A data/customers/CUSTOMER_A/raw/<file>.pdf`.
+4. If it exits 1, read the suggested additions it prints, add them to
+   `identities.local.txt`, re-run.
+5. The LLM reads only `data/customers/CUSTOMER_A/sanitised/*.md`.
+6. Run `./audit.sh CUSTOMER_A data/customers/CUSTOMER_A/sanitised/<file>.md`
+   (one or more files; months are merged across statements) — fail-closed
+   MCC eligibility ledger: exit 0 all classified, 1 unconfirmed.
+
+## MCC confirmation
+
+- `data/mcc/merchants.yaml` maps statement descriptors to MCCs with a recorded
+  source. A descriptor with no entry is reported UNCONFIRMED; no "likely"
+  classifications are allowed.
+- Current evidence source: check-mcc.sg merchant-decision API (checked
+  2026-12-26; fields `officialStatus`, `confidence`). It is reported evidence,
+  not issuer-authoritative — only OCBC's record confirms a posted transaction.
+- To add a confirmation, record descriptor match, MCC, seller/merchant name,
+  source and confidence in `merchants.yaml`, then re-run `audit.sh` and
+  `.venv/bin/python scripts/build_web_bundle.py`.
+- Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
+  JSON block (see `web/enduser.js`). Nothing consumes them automatically yet.
+  Manual intake: add each as a `status: user_reported` ledger entry with
+  `source: github issue #<n>`, `contributor`, then rebuild the bundle.
+
+## Refresh plan (monthly)
+
+- Run `python3 scripts/refresh.py` — re-fetches every URL in
+  `data/sources/*/*/meta.json` and compares sha256 against the snapshot.
+  CIMB blocks scripted fetches (403): use the browser, save the PDF, compare.
+- Meta with a `volatile` field (raw HTML carries a per-request nonce or script:
+  Amex/Citi/HSBC live pages, every HeyMax help article, SC pricing guide) prints
+  `volatile` and skips the hash check — re-read the `.txt` extract by hand.
+  Maybank times out and OCBC returns 403 (product pages stored via r.jina.ai).
+- On CHANGED: replace the dated snapshot, re-extract text, update
+  `data/cards/<card>.yaml` from the new clauses, bump `fetched` in `meta.json`.
+  Append one line per finding to `data/changes.yaml`, then run
+  `.venv/bin/python scripts/build_web_bundle.py` — that rebuilds the web bundle.
+
+## Contributors
+
+Ranked by confirmed ledger entries (each `data/mcc/merchants.yaml` entry with
+a `contributor:` name or GitHub handle counts once). Written by
+`scripts/build_web_bundle.py` into the README `contributors` block; the
+end-user page shows the same ranking.
+
+## Status
+
+- Sources for OCBC 365 (T&C wef 1 Nov 2026, exclusion list 4 Nov 2026) and
+  CIMB World Mastercard (T&C wef 1 Nov 2022) snapshotted and extracted.
+- Sources for HSBC Revolution (Reward Points T&C eff. 1 Apr 2026, Rewards
+  Programme T&C eff. 31 Mar 2025) and Citi Rewards / Citi PremierMiles
+  (10X Promotion T&C eff. 1 Apr 2024, PremierMiles Program T&C eff. 1 May 2025,
+  ThankYou Rewards T&C eff. 1 Mar 2026, rewards exclusion list eff. 16 Dec 2024)
+  snapshotted, hashes verified by `scripts/refresh.py`.
+- Card rule YAMLs written from those sources. Points cards use `kind: points`
+  with `earn` / `redemption` blocks; `audit.py` classifies MCC eligibility only
+  for cashback cards. `load_card` expands MCC range strings (e.g. "6529-6540").
+- Study `studies/miles-cards-2026-12.md`: miles cards vs OCBC 365 on confirmed
+  2026 365 spend (`scripts/study_miles.py`).
+- Study `studies/customer-b-miles-2026-12.md`: CUSTOMER_B tailored miles study on
+  Jun–Dec 2026 statements (`scripts/study_b.py`, validates the Citi PremierMiles and
+  Lady's models against the statement summaries).
+- Study `studies/max-miles-2026-12.md`: HeyMax Max Miles — no issuer points programme
+  feeds it (9 issuers checked against official partner lists); two card-earned
+  currencies reach it: Trust Freedom Miles mode (1:1) and yuu Points from the DBS yuu
+  Card (3.6:1); Max Miles → KrisFlyer is 0.833:1 via yuu; usable as a 1.8c FlyAnywhere
+  cash-out floor on Trust Miles. Card-side claims cite issuer snapshots; Max Miles /
+  yuu claims cite HeyMax / yuu snapshots (provider tier).
+- Sanitiser ported from patient-fabric, adapted for card statements.
+- 56 statements in raw (Jan–Dec 2026: OCBC 12, Citi 10, Trust 12, Amex 12,
+  DBS 2, HSBC 8). No CIMB statements. 48 sanitised clean, 0 REVIEW. The 8
+  HSBC PDFs yield no text layer and are refused (exit 2).
+- `audit.sh` merges calendar months across statements. 2026 OCBC 365 ledger:
+  126 unconfirmed transactions left; monthly result and gap in the audit run.
+- Web app currently models 5 cards only. The market review covers more
+  (Trust Freedom/Link, DBS Altitude/yuu, UOB EVOL/One/PRVI/Visa Signature/Absolute,
+  Amex KF Ascend/Platinum, SC Smart, HSBC Live+, OCBC Infinity/Rewards, DCS,
+  CIMB, Maybank) but they have no `data/cards/*.yaml` yet.
+- Next: dashboard; card rule YAMLs for NXT / CIMB once statements exist.
