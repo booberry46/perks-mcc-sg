@@ -907,3 +907,140 @@ entries:
     confidence: limited
     source: "github issue #2"
     contributor: "booberry46"
+
+  # --- github issue #4, 2026-12-31 ---
+
+  - match: "GANAANKYUNGWON SEOUL KR"
+    merchant: "GANAANKYUNGWON SEOUL KR"
+    mcc: "8043"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "GEJOA SEOUL KR"
+    merchant: "GEJOA SEOUL KR"
+    mcc: "5499"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "TOMAZ-SOUTHKEY MGMLL JB W P KUALA LUMMY"
+    merchant: "TOMAZ-SOUTHKEY MGMLL JB W P KUALA LUMMY"
+    mcc: "5661"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "NICE*BAEMIN SEOUL KR"
+    merchant: "NICE*BAEMIN SEOUL KR"
+    mcc: "5499"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "SEOULSIKDANG SEOUL KR"
+    merchant: "SEOULSIKDANG SEOUL KR"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "KF KIDDY CIRCUIT JOHOR BAHRU MY"
+    merchant: "KF KIDDY CIRCUIT JOHOR BAHRU MY"
+    mcc: "7996"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "DOTOLIKAELIKEOCHAE(HAN SEOUL KR"
+    merchant: "DOTOLIKAELIKEOCHAE(HAN SEOUL KR"
+    mcc: "8999"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "GSC-SOUTHKEY JB-EC JOHOR BAHRU MY"
+    merchant: "GSC-SOUTHKEY JB-EC JOHOR BAHRU MY"
+    mcc: "7832"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "GS25 MYONGDONGIBJUM SEOUL KR"
+    merchant: "GS25 MYONGDONGIBJUM SEOUL KR"
+    mcc: "5331"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "CO., LTD. CELL MAJESTIC KYUNGGI KR"
+    merchant: "CO., LTD. CELL MAJESTIC KYUNGGI KR"
+    mcc: "5399"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "ISAK SEOUL KR"
+    merchant: "ISAK SEOUL KR"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "EDIYA MYEONG-DONG STREESEOUL KR"
+    merchant: "EDIYA MYEONG-DONG STREESEOUL KR"
+    mcc: "5812"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "YOUTUBE"
+    merchant: "YOUTUBE"
+    mcc: "4899"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "779-MYNEWS-LG44 SOUTHKEY JOHOR MY"
+    merchant: "779-MYNEWS-LG44 SOUTHKEY JOHOR MY"
+    mcc: "5499"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"
+
+  - match: "UEONDEOII SEOUL KR"
+    merchant: "UEONDEOII SEOUL KR"
+    mcc: "5631"
+    path: unknown
+    status: user_reported
+    confidence: limited
+    source: "github issue #4"
+    contributor: "booberry46"

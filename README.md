@@ -61,7 +61,7 @@ Medals 🥇🥈🥉 go to the top 3. Tiers unlock at 1, 5, 15, 50, 150, 500 conf
 
 | Rank | Contributor | Tier | Progress | Entries |
 | :---: | --- | --- | --- | ---: |
-| 🥇 | **booberry46** | Mile Muncher | ███░░░░░░░ 30% · 7 to Lounge Lizard | 8 |
+| 🥇 | **booberry46** | Lounge Lizard | ██░░░░░░░░ 23% · 27 to Mile-a-naire | 23 |
 <!-- contributors:end -->
 
 ## For developers
