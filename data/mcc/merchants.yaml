@@ -901,6 +901,7 @@ entries:
   - match: "GRAB"
     merchant: "GRAB"
     mcc: "4121"
+    exact: true
     path: unknown
     status: user_reported
     confidence: limited

@@ -869,6 +869,7 @@
     "match": "GRAB",
     "merchant": "GRAB",
     "mcc": "4121",
+    "exact": true,
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"

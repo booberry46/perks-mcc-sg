@@ -23,7 +23,8 @@ export function findEntry(desc, entries) {
   let best = null, bestLen = 0;
   for (const e of entries) {
     const m = String(e.match).toUpperCase();
-    if (desc.includes(m) && m.length > bestLen) {
+    const hit = e.exact ? desc === m : desc.includes(m);
+    if (hit && m.length > bestLen) {
       best = e;
       bestLen = m.length;
     }

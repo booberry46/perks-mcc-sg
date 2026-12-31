@@ -40,6 +40,10 @@ def test_classify_uses_confirmed_ledger_only():
     assert r["kind"] == "unconfirmed"
     r = audit.classify("GRAB* GPC-C617CC972 SINGAPORE SG", card, ledger)
     assert r["kind"] == "unconfirmed"
+    # exact-match entries match the whole descriptor only: bare "Grab" is the
+    # Trust descriptor (4121), other GRAB* products stay unconfirmed
+    r = audit.classify("GRAB", card, ledger)
+    assert r["mcc"] == "4121"
     # 2C2P path must not inherit the in-store Luckin entry
     r = audit.classify("2C2*LUCKIN COFFEE GO.2C2P.COM/ SG", card, ledger)
     assert r["kind"] == "unconfirmed"

@@ -87,7 +87,9 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
 
 - `data/mcc/merchants.yaml` maps statement descriptors to MCCs with a recorded
   source. A descriptor with no entry is reported UNCONFIRMED; no "likely"
-  classifications are allowed.
+  classifications are allowed. Matching is substring (longest entry wins)
+  unless the entry sets `exact: true`, which matches the whole normalised
+  descriptor only (used for short generic matches such as `GRAB`).
 - Current evidence source: check-mcc.sg merchant-decision API (checked
   2026-12-26; fields `officialStatus`, `confidence`). It is reported evidence,
   not issuer-authoritative — only OCBC's record confirms a posted transaction.

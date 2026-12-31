@@ -86,7 +86,8 @@ def _find_entry(desc: str, entries: list[dict]) -> dict | None:
     best, best_len = None, 0
     for e in entries:
         m = str(e["match"]).upper()
-        if m in desc and len(m) > best_len:
+        hit = desc == m if e.get("exact") else m in desc
+        if hit and len(m) > best_len:
             best, best_len = e, len(m)
     return best
 
