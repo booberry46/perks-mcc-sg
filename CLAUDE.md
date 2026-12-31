@@ -97,7 +97,11 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
   source and confidence in `merchants.yaml`, then re-run `audit.sh` and
   `.venv/bin/python scripts/build_web_bundle.py`.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
-  JSON block (see `web/enduser.js`), labelled `mcc-contribution`.
+  JSON block or an attached `contributions.json` (the end-user page prefills
+  the issue while the URL is ≤ 7,000 chars; above that it downloads the file,
+  opens a short issue asking to attach it, and `apply_contributions.py` reads
+  the `github.com/user-attachments/files/...json` link), labelled
+  `mcc-contribution`. Up to 200 records per issue.
   `.github/workflows/contributions.yml` runs `scripts/apply_contributions.py`
   on issue opened/edited/labeled. Gate: authors with `author_association`
   OWNER/MEMBER/COLLABORATOR are applied automatically; anyone else waits until

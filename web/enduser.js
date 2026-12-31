@@ -521,8 +521,20 @@ $("sendbug").addEventListener("click", async () => {
   window.open(`https://github.com/${repo}/issues/new?${q}`, "_blank", "noopener");
 });
 
+function downloadContribs() {
+  const blob = new Blob([JSON.stringify(contribs, null, 2) + "\n"], { type: "application/json" });
+  const a = h("a", { href: URL.createObjectURL(blob), download: "contributions.json" });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const URL_LIMIT = 7000; // GitHub rejects new-issue URLs near 8 KB ("Whoa there! Your request URL is too long.")
+
 $("send").addEventListener("click", () => {
   if (!contribs.length || !submitRepo) return;
+  const title = `MCC contributions (${contribs.length})`;
   const esc = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
   const rows = contribs.map((c) =>
     `| ${c.action} | \`${esc(c.descriptor)}\` | ${c.current_mcc || "—"} | ${c.proposed_mcc} | ${esc(c.evidence)} | ${esc(c.contributor || "—")} |`);
@@ -537,19 +549,25 @@ $("send").addEventListener("click", () => {
     JSON.stringify(contribs, null, 2),
     "```",
   ].join("\n");
-  const q = new URLSearchParams({ title: `MCC contributions (${contribs.length})`, body, labels: "mcc-contribution" });
-  window.open(`https://github.com/${submitRepo}/issues/new?${q}`, "_blank", "noopener");
+  const base = `https://github.com/${submitRepo}/issues/new?`;
+  const prefilled = base + new URLSearchParams({ title, body, labels: "mcc-contribution" });
+  let url = prefilled;
+  if (prefilled.length > URL_LIMIT) {
+    // Too large to prefill: hand over the file to attach instead.
+    downloadContribs();
+    const short = [
+      `MCC contribution submission — ${contribs.length} entries.`,
+      "",
+      "The page downloaded `contributions.json` to your Downloads folder.",
+      "Drag that file into this box to attach it, then click Create issue.",
+    ].join("\n");
+    url = base + new URLSearchParams({ title, body: short, labels: "mcc-contribution" });
+  }
+  window.open(url, "_blank", "noopener");
   const now = new Date().toISOString();
   for (const c of contribs) c.submitted_at = now;
   saveContribs();
   renderContribs();
 });
-$("download").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(contribs, null, 2) + "\n"], { type: "application/json" });
-  const a = h("a", { href: URL.createObjectURL(blob), download: "contributions.json" });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
+$("download").addEventListener("click", downloadContribs);
 renderContribs();

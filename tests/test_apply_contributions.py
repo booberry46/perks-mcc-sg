@@ -122,5 +122,45 @@ def test_correct_action_is_not_a_ledger_entry(tmp_path):
 def test_too_many_or_missing_block(tmp_path):
     res, _ = run(tmp_path, issue("no block here"))
     assert res["status"] == "invalid"
-    res, _ = run(tmp_path, issue(block([row(f"SHOP {i}", "5411") for i in range(21)])))
+    res, _ = run(tmp_path, issue(block([row(f"SHOP {i}", "5411") for i in range(201)])))
     assert res["status"] == "invalid"
+
+
+ATTACH = "https://github.com/user-attachments/files/987654321/contributions.json"
+
+
+def attach_body(n_entries):
+    return (f"MCC contribution submission — {n_entries} entries.\n\n"
+            f"The page downloaded `contributions.json`. Attach it here: [contributions.json]({ATTACH})\n")
+
+
+def run_attach(tmp_path, iss, payload):
+    ledger = tmp_path / "merchants.yaml"
+    if not ledger.exists():
+        ledger.write_text(LEDGER, encoding="utf-8")
+    seen = []
+    res = ac.process(iss, ledger_path=ledger, today="2026-12-31",
+                     fetch=lambda url: seen.append(url) or json.dumps(payload))
+    return res, ledger, seen
+
+
+def test_attachment_file_is_read_when_no_json_block(tmp_path):
+    rows = [row(f"SHOP {i}", "5411") for i in range(23)]
+    res, ledger, seen = run_attach(tmp_path, issue(attach_body(23)), rows)
+    assert res["status"] == "applied"
+    assert seen == [ATTACH]
+    entries = yaml.safe_load(ledger.read_text())["entries"]
+    assert len(entries) == 24  # KOUFU + 23
+    assert "Applied 23 new entries" in res["comment"]
+
+
+def test_attachment_bad_json_or_missing(tmp_path):
+    iss = issue(attach_body(1))
+    ledger = tmp_path / "merchants.yaml"
+    ledger.write_text(LEDGER, encoding="utf-8")
+    res = ac.process(iss, ledger_path=ledger, fetch=lambda url: "not json")
+    assert res["status"] == "invalid"
+    assert "not valid JSON" in res["comment"]
+    res = ac.process(issue("just text"), ledger_path=ledger)
+    assert res["status"] == "invalid"
+    assert "no ```json block or attached .json file" in res["comment"]

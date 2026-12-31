@@ -16,8 +16,10 @@ Prints one JSON object {"status", "comment"} on stdout. status is one of:
 """
 import csv
 import json
+import os
 import re
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,10 +30,11 @@ LEDGER = ROOT / "data/mcc/merchants.yaml"
 MCC_CSV = ROOT / "data/mcc/mcc.csv"
 TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 LABEL = "mcc-ok"
-MAX_ITEMS = 20
+MAX_ITEMS = 200
 
 DESC_MIN, DESC_MAX = 3, 80
 NAME_RE = re.compile(r"[^A-Za-z0-9 _.-]")
+ATTACH_RE = re.compile(r"https://github\.com/user-attachments/files/\d+/[^\s)\]>\"'?]+\.json")
 
 
 def load_codes(path=MCC_CSV) -> set[str]:
@@ -39,19 +42,45 @@ def load_codes(path=MCC_CSV) -> set[str]:
         return {str(r["code"]).strip() for r in csv.DictReader(f)}
 
 
-def parse_block(body: str):
-    m = re.search(r"```json\s*\n(.*?)```", body or "", re.S)
-    if not m:
-        return None, "no ```json block in the issue body"
-    try:
-        data = json.loads(m.group(1))
-    except json.JSONDecodeError as e:
-        return None, f"```json block is not valid JSON ({e.msg} at char {e.pos})"
+def _records_from(data, source: str):
     if not isinstance(data, list):
-        return None, "```json block must be a list of records"
+        return None, f"{source} must be a list of records"
     if not 1 <= len(data) <= MAX_ITEMS:
         return None, f"expected 1–{MAX_ITEMS} records, got {len(data)}"
     return data, None
+
+
+def _fetch_attachment(url: str) -> str:
+    headers = {"User-Agent": "perks-mcc-sg-bot", "Accept": "application/json"}
+    token = os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8")
+
+
+def parse_block(body: str, fetch=None):
+    body = body or ""
+    m = re.search(r"```json\s*\n(.*?)```", body, re.S)
+    if m:
+        try:
+            data = json.loads(m.group(1))
+        except json.JSONDecodeError as e:
+            return None, f"```json block is not valid JSON ({e.msg} at char {e.pos})"
+        return _records_from(data, "```json block")
+    a = ATTACH_RE.search(body)
+    if not a:
+        return None, "no ```json block or attached .json file in the issue body"
+    url = a.group(0)
+    try:
+        raw = (fetch or _fetch_attachment)(url)
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        return None, f"attached file {url.rsplit('/', 1)[-1]} is not valid JSON ({e})"
+    except Exception as e:
+        return None, f"could not read attached file {url.rsplit('/', 1)[-1]} ({e})"
+    return _records_from(data, "attached file")
 
 
 def clean_name(value, fallback) -> str:
@@ -135,12 +164,13 @@ def append_entries(ledger_path: Path, number: int, records: list[dict], today: s
         raise
 
 
-def process(issue: dict, ledger_path: Path = LEDGER, mcc_csv: Path = MCC_CSV, today: str | None = None) -> dict:
+def process(issue: dict, ledger_path: Path = LEDGER, mcc_csv: Path = MCC_CSV, today: str | None = None,
+            fetch=None) -> dict:
     number = int(issue["number"])
     author = ((issue.get("user") or {}).get("login") or "")
     assoc = str(issue.get("author_association") or "").upper()
     labels = [l.get("name") for l in (issue.get("labels") or []) if isinstance(l, dict)]
-    records, err = parse_block(issue.get("body") or "")
+    records, err = parse_block(issue.get("body") or "", fetch=fetch)
     if err:
         return {"status": "invalid", "comment": f"Could not apply this contribution: {err}."}
     good, errors, notes = validate(records, load_codes(mcc_csv), author, number)
