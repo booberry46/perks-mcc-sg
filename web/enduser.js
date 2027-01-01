@@ -255,9 +255,14 @@ function renderResults(bundle, s, rerender) {
   $("miles-sub").textContent = `One card for all confirmed spend. Miles valued at ${fmtS$(MILE_LOW)}–${fmtS$(MILE_HIGH)} each.` +
     (s.notParsed.length ? ` Not read (format not supported yet): ${s.notParsed.join(", ")}.` : "");
   // Relationship-status question: only for cards whose earn rate depends on it
-  // (SC Beyond status_rates). Changes the local rate only; default is Standard.
+  // (SC Beyond status_rates), and only when a statement shows a card from that
+  // issuer. Changes the local rate only; default is Standard.
   const statusCard = bundle.cards.find((c) => c.status_rates && c.status_rates.length > 1);
-  if (statusCard && rerender) {
+  const holdsIssuer = statusCard && (s.held || []).some((x) => {
+    const c = bundle.cards.find((k) => k.id === x.cardId);
+    return c && c.issuer === statusCard.issuer;
+  });
+  if (holdsIssuer && rerender) {
     const sel = h("select", { "aria-label": `${statusCard.issuer} relationship status` },
       ...statusCard.status_rates.map((t) => {
         const o = h("option", { value: t.id }, t.label);
