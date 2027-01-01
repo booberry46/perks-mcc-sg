@@ -154,22 +154,11 @@
   <section class="hero">
     <p class="kicker">Boarding pass · Singapore credit cards</p>
     <h1>Which card should your spend sit on?</h1>
-    <p>Drop your statement PDFs. We read them in this tab, hide your name and address, and show the card that earns you the most miles. Nothing is uploaded.</p>
+    <p>Drop your statement PDFs. We read them in this tab and show the card that earns you the most miles. Nothing is uploaded.</p>
   </section>
 
   <section class="card" id="setup">
-    <h2>1. Mask your details before analysis</h2>
-    <p class="sub">Your name is replaced with a token like PERSON_A before anything is analysed. What you type here stays in this tab: it is never saved, stored or uploaded.</p>
-    <p class="sub tip"><strong>Tip:</strong> crop or black out the name and address lines at the top of the statement first. Then you can leave the name box empty.</p>
-    <label for="name">Name as printed <span class="muted">— leave empty if you cropped the header</span></label>
-    <input id="name" type="text" autocomplete="off" spellcheck="false">
-    <details class="opt">
-      <summary>Add address (optional)</summary>
-      <label for="address">Address lines as printed</label>
-      <textarea id="address" rows="2" autocomplete="off" spellcheck="false"></textarea>
-    </details>
-
-    <h2 style="margin-top:20px">2. Add statements</h2>
+    <h2>1. Add statements</h2>
     <p class="sub">PDF or text, one or more banks. Files stay on your device.</p>
     <div id="drop" class="drop"><svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Drop statements here, or <a id="pick">choose files</a>
       <input id="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" multiple hidden>
@@ -182,9 +171,8 @@
     <p id="verdict" class="status"></p>
     <div id="failbody" hidden>
       <h3>Masked preview — do not share</h3>
-      <p class="sub">This file had values we could not classify, so no report was built. Add the suggested lines above and try again.</p>
+      <p class="sub">This file had values we could not classify, so no report was built.</p>
       <pre id="masked" class="muted" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre>
-      <pre id="suggest" class="muted" style="white-space:pre-wrap"></pre>
       <div style="margin-top:10px">
         <button id="sendbug" class="ghost small" type="button">Report this file to GitHub</button>
         <span id="sendbug-note" class="muted" style="font-size:12px">Sends only the masked lines above, not the file.</span>

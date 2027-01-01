@@ -3,13 +3,10 @@
 import { extractText } from "./extract.js";
 import {
   sanitise,
-  loadIdentities,
   mask,
   maskUnclassified,
-  unmatchedIdentities,
   unclassifiedExcerpts,
   reportLines,
-  suggestedEntries,
   MIN_OFFSET_DAYS,
   MAX_OFFSET_DAYS,
 } from "./sanitise.js";
@@ -78,17 +75,6 @@ function offsetForSession() {
   sessionOffset = randBelow(2) ? -days : days;
   try { sessionStorage.setItem(OFFSET_KEY, String(sessionOffset)); } catch { /* ignore */ }
   return sessionOffset;
-}
-
-function identityText() {
-  const lines = [];
-  const name = $("name").value.trim();
-  if (name) lines.push(`person: ${name}`);
-  for (const raw of $("address").value.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (line) lines.push(`address: ${line}`);
-  }
-  return lines.join("\n");
 }
 
 function setFiles(list) {
@@ -433,8 +419,7 @@ function showReport() {
 async function onGo() {
   const files = pendingFiles.slice();
   if (!files.length) return;
-  const identities = loadIdentities(identityText());
-  const live = Object.values(identities).reduce((n, v) => n + v.length, 0);
+  const identities = {};
   $("go").disabled = true;
   $("results").hidden = true;
   $("failbody").hidden = true;
@@ -443,7 +428,6 @@ async function onGo() {
   try {
     const offset = offsetForSession();
     const mapping = sessionMapping;
-    const noun = live === 1 ? "entry" : "entries";
     const done = [];
     for (const file of files) {
       const extracted = await extractText(file);
@@ -454,7 +438,7 @@ async function onGo() {
       const [cleaned, report, unclassified] = sanitise(extracted.text, mapping, identities, offset);
       const stem = sanitise(file.name.replace(/\.[^.]+$/, ""), mapping, identities, offset)[0];
       const excerpts = unclassifiedExcerpts(cleaned, unclassified);
-      const lines = reportLines(stem, live, noun, unmatchedIdentities(extracted.text, identities), report, unclassified, excerpts);
+      const lines = reportLines(stem, 0, "entries", [], report, unclassified, excerpts);
       done.push({ name: file.name, text: cleaned, report: lines, unclassified, blank: extracted.blank, pages: extracted.pages, empty: false });
     }
     const bad = done.find((f) => f.unclassified.length);
@@ -462,8 +446,6 @@ async function onGo() {
       show(`Stopped: ${bad.name} contains ${bad.unclassified.length} value(s) we could not hide. No report was built.`, "bad");
       $("failbody").hidden = false;
       $("masked").textContent = maskUnclassified(bad.text, bad.unclassified);
-      $("suggest").textContent = "Add these to the matching box above, then try again:\n" +
-        suggestedEntries(bad.unclassified).map((l) => `  ${l}`).join("\n");
       const stem = sanitise(bad.name.replace(/\.[^.]+$/, ""), mapping, identities, offset)[0];
       failDebug = {
         stem,
@@ -478,7 +460,6 @@ async function onGo() {
     const empty = done.filter((f) => f.empty);
     const blanks = done.reduce((n, f) => n + (f.blank || 0), 0);
     const notes = [];
-    if (live === 0) notes.push("no name entered, so any name printed in the statement was not masked — add it above and run again");
     if (blanks) notes.push(`${blanks} page(s) had no text (probably scans) and were skipped`);
     if (empty.length) notes.push(`${empty.length} file(s) unreadable: ${empty.map((f) => f.name).join(", ")}`);
     if (!ok.length) {
@@ -529,7 +510,7 @@ $("sendbug").addEventListener("click", async () => {
     `File: ${failDebug.stem}`,
     `Unclassified values: ${failDebug.count}`,
     "",
-    "Suggested lines (masked):",
+    "Unclassified values (masked):",
     "```",
     ...failDebug.suggestions,
     "```",

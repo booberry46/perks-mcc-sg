@@ -26,11 +26,12 @@ ES modules need http (not `file://`).
 
 ## Flow (end-user page, index.html)
 
-1. Fill name and address under "Hide your details" (required to redact).
-2. Drop statement files.
-3. **Show my best card** — fail-closed on any unclassified value (masked preview
-   and suggested lines, no report).
-4. Tables: summary tiles, best card for all spend, cashback comparison, spend
+1. Drop statement files. Name and address are not asked for: nothing is stored
+   or uploaded, so only shaped values (card numbers, NRIC, email, phone) and
+   dates are tokenised/shifted before analysis.
+2. **Show my best card** — fail-closed on any unclassified value (masked preview,
+   no report).
+3. Tables: summary tiles, best card for all spend, cashback comparison, spend
    by MCC (with "Wrong MCC?"), UNCONFIRMED (MCC + evidence + Record), your
    contributions (localStorage + download), contributor ranking.
 
