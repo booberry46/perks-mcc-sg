@@ -8,6 +8,7 @@
     "match": "KOUFU",
     "merchant": "Koufu",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -15,6 +16,7 @@
     "match": "KOPITIAM FP APP PAY",
     "merchant": "Kopitiam Investment Pte L (app payment)",
     "mcc": "5814",
+    "path": "unknown",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -22,6 +24,7 @@
     "match": "DIN TAI FUNG",
     "merchant": "Din Tai Fung",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -29,6 +32,7 @@
     "match": "GETGO",
     "merchant": "Getgo",
     "mcc": "7512",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -36,6 +40,7 @@
     "match": "7-ELEVEN",
     "merchant": "7-Eleven",
     "mcc": "5499",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -43,6 +48,7 @@
     "match": "PRIME SUPERMARKET",
     "merchant": "Prime Supermarket",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -50,6 +56,7 @@
     "match": "FAIRPRICE GROUP HAW",
     "merchant": "Fairprice Group Hawker",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -57,6 +64,7 @@
     "match": "SP DIGITAL",
     "merchant": "SP Digital PL-Utilitie",
     "mcc": "4900",
+    "path": "unknown",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -64,6 +72,7 @@
     "match": "DOCTOR ANYWHERE",
     "merchant": "Doctor Anywhere",
     "mcc": "8099",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -71,6 +80,7 @@
     "match": "SKECHERS",
     "merchant": "Skechers",
     "mcc": "5661",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -78,6 +88,7 @@
     "match": "TIKTOK SHOP",
     "merchant": "Tiktok Shop",
     "mcc": "5399",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -85,6 +96,7 @@
     "match": "ESSO",
     "merchant": "Esso",
     "mcc": "5541",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -92,6 +104,7 @@
     "match": "IHERB",
     "merchant": "Iherb",
     "mcc": "5499",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -99,6 +112,7 @@
     "match": "SHOPEE APPLEPAY",
     "merchant": "SHOPEE APPLEPAY SINGAPORE",
     "mcc": "5331",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -106,6 +120,7 @@
     "match": "ZYM MOBILE",
     "merchant": "Zym Mobile",
     "mcc": "4812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -113,6 +128,7 @@
     "match": "MCDONALDS",
     "merchant": "Mcdonalds",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -120,6 +136,7 @@
     "match": "WHIZ COMMUNICATIONS",
     "merchant": "Whizcomms",
     "mcc": "4814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -127,6 +144,7 @@
     "match": "SPOTIFY",
     "merchant": "Spotify",
     "mcc": "5815",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -134,6 +152,7 @@
     "match": "SUBWAY",
     "merchant": "Subway",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -141,6 +160,7 @@
     "match": "KRISPY KREME",
     "merchant": "Krispy Kreme",
     "mcc": "5462",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -148,6 +168,7 @@
     "match": "DECATHLON",
     "merchant": "Decathlon",
     "mcc": "5941",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -155,6 +176,7 @@
     "match": "TADA",
     "merchant": "Tada",
     "mcc": "4121",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -162,6 +184,7 @@
     "match": "LUCKIN COFFEE (SGP)",
     "merchant": "Luckin Coffee",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -169,6 +192,7 @@
     "match": "POPULAR BOOK",
     "merchant": "Popular",
     "mcc": "5942",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -176,6 +200,7 @@
     "match": "EIGHT TELECOM",
     "merchant": "Eight Telecom",
     "mcc": "4814",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -183,6 +208,7 @@
     "match": "MYACTIVESG",
     "merchant": "Activesg",
     "mcc": "9399",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -190,6 +216,7 @@
     "match": "BUS/MRT",
     "merchant": "Simplygo (transit rides)",
     "mcc": "4111",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -197,6 +224,7 @@
     "match": "TRIP.COM",
     "merchant": "Trip.com",
     "mcc": "4722",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -204,6 +232,7 @@
     "match": "LAZADA",
     "merchant": "Lazada",
     "mcc": "5311",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -211,6 +240,7 @@
     "match": "LENSKART",
     "merchant": "Lenskart Singapore",
     "mcc": "8043",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -218,6 +248,7 @@
     "match": "HDB SEASON PARKING",
     "merchant": "HDB (Season Parking)",
     "mcc": "9399",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -225,6 +256,7 @@
     "match": "PIZZA HUT",
     "merchant": "Pizza Hut",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -232,6 +264,7 @@
     "match": "WATSONS",
     "merchant": "Watsons",
     "mcc": "5912",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -239,6 +272,7 @@
     "match": "COLD STORAGE",
     "merchant": "Cold Storage",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -246,6 +280,7 @@
     "match": "PEOPLES ASSOCIATION",
     "merchant": "People's Association",
     "mcc": "9399",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -253,6 +288,7 @@
     "match": "PEOPLE'S ASSOCIATION",
     "merchant": "People's Association",
     "mcc": "9399",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -260,6 +296,7 @@
     "match": "NETFLIX.COM",
     "merchant": "Netflix.com",
     "mcc": "4899",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -267,6 +304,7 @@
     "match": "ETIQA INSURANCE",
     "merchant": "Etiqa Insurance",
     "mcc": "6300",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -274,6 +312,7 @@
     "match": "FWD SINGAPORE",
     "merchant": "FWD insurance",
     "mcc": "6300",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -281,6 +320,7 @@
     "match": "LUCKINCOFFEE",
     "merchant": "Luckin Coffee",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -288,6 +328,7 @@
     "match": "SWENSEN",
     "merchant": "Swensen's",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -295,6 +336,7 @@
     "match": "CHATERAISE",
     "merchant": "Chateraise",
     "mcc": "5462",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -302,6 +344,7 @@
     "match": "ENCIK TAN",
     "merchant": "Encik Tan",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -309,6 +352,7 @@
     "match": "LLAO LLAO",
     "merchant": "Llao Llao",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -316,6 +360,7 @@
     "match": "GUARDIAN",
     "merchant": "Guardian",
     "mcc": "5912",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -323,6 +368,7 @@
     "match": "SHENG SIONG",
     "merchant": "Sheng Siong",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -330,6 +376,7 @@
     "match": "DON DON DONKI",
     "merchant": "Don Don Donki",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -337,6 +384,7 @@
     "match": "UNIQLO",
     "merchant": "Uniqlo",
     "mcc": "5651",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -344,6 +392,7 @@
     "match": "STARBUCKS",
     "merchant": "Starbucks",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -351,6 +400,7 @@
     "match": "CHAGEE",
     "merchant": "Chagee",
     "mcc": "5814",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -358,6 +408,7 @@
     "match": "AJISEN",
     "merchant": "Ajisen Ramen",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -365,6 +416,7 @@
     "match": "REDMART",
     "merchant": "Redmart",
     "mcc": "5411",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -372,6 +424,7 @@
     "match": "NTUC FAIRPRICE",
     "merchant": "NTUC FairPrice",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -379,6 +432,7 @@
     "match": "JACK S PLACE",
     "merchant": "Jacks Place",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -386,6 +440,7 @@
     "match": "CABCHARGE",
     "merchant": "Cabcharge Asia",
     "mcc": "7399",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -393,6 +448,7 @@
     "match": "K COOK",
     "merchant": "K Cook",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -400,6 +456,7 @@
     "match": "RAFFLES MEDICAL",
     "merchant": "Raffles Medical Clinic",
     "mcc": "8011",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -407,6 +464,7 @@
     "match": "MALAYSIA BOLEH",
     "merchant": "Malaysia Boleh!",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -414,6 +472,7 @@
     "match": "OLD CHANG KEE",
     "merchant": "Old Chang Kee",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -421,6 +480,7 @@
     "match": "KFC SK",
     "merchant": "KFC",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -428,6 +488,7 @@
     "match": "MCDONALD'S",
     "merchant": "McDonald's",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -435,6 +496,7 @@
     "match": "KOPITIAM INVESTMENT",
     "merchant": "Kopitiam",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -442,6 +504,7 @@
     "match": "BURGER KING",
     "merchant": "Burger King",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -449,6 +512,7 @@
     "match": "POLAR PUFFS",
     "merchant": "Polar Puffs & Cakes",
     "mcc": "5462",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -456,6 +520,7 @@
     "match": "BREADTALK",
     "merchant": "Breadtalk",
     "mcc": "5462",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -463,6 +528,7 @@
     "match": "ASTONS",
     "merchant": "Aston's",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -470,6 +536,7 @@
     "match": "SERAYA ENERGY",
     "merchant": "Seraya Energy (electricity retailer)",
     "mcc": "4900",
+    "path": "merchant_website",
     "status": "user_reported",
     "confidence": "high"
    },
@@ -477,6 +544,7 @@
     "match": "RITZ CARLTON MILLENIA",
     "merchant": "The Ritz-Carlton Millenia (dining)",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "user_reported",
     "confidence": "high"
    },
@@ -484,6 +552,7 @@
     "match": "RAFFLES JUNIOR-WATE",
     "merchant": "Raffles Medical (statement descriptor)",
     "mcc": "8011",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "high"
    },
@@ -491,6 +560,7 @@
     "match": "GIVING.SG",
     "merchant": "Giving.sg (charity)",
     "mcc": "8398",
+    "path": "online",
     "status": "user_reported",
     "confidence": "high"
    },
@@ -498,6 +568,7 @@
     "match": "AIA PZ",
     "merchant": "AIA Insurance (statement prefix AIA PZEC / AIA PZWC)",
     "mcc": "6300",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -505,6 +576,7 @@
     "match": "ASIANA",
     "merchant": "Asiana Airlines",
     "mcc": "3098",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -512,6 +584,7 @@
     "match": "SHOPEE SG MP",
     "merchant": "Shopee SG MP (Diginut Official SG)",
     "mcc": "5262",
+    "path": "unknown",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -519,6 +592,7 @@
     "match": "SHOPEE SINGAPORE MP",
     "merchant": "Shopee (marketplace)",
     "mcc": "5262",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -526,6 +600,7 @@
     "match": "SHOPEEPAY",
     "merchant": "SHOPEEPAY SG SPL (wallet top-up)",
     "mcc": "6540",
+    "path": "unknown",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -533,6 +608,7 @@
     "match": "KOPITIAM",
     "merchant": "Kopitiam",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -540,13 +616,15 @@
     "match": "FAIRPRICE",
     "merchant": "NTUC FairPrice",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
    {
     "match": "NTUC FP",
-    "merchant": "NTUC FairPrice (statement abbreviation)",
+    "merchant": "NTUC FairPrice",
     "mcc": "5411",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -554,6 +632,7 @@
     "match": "PANDUO",
     "merchant": "Pinduoduo (statement 'WEIXIN*PANDUO PLATFORM' = Pinduoduo via WeChat Pay)",
     "mcc": "5399",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -561,6 +640,7 @@
     "match": "SOLIS BREAST",
     "merchant": "Solis Breast Care & Surgery",
     "mcc": "5047",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -568,6 +648,7 @@
     "match": "MINMED",
     "merchant": "Minmed",
     "mcc": "8099",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -575,6 +656,7 @@
     "match": "PAN PACIFIC",
     "merchant": "Pan Pacific Hotel",
     "mcc": "7011",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -582,6 +664,7 @@
     "match": "PEACH GARDEN",
     "merchant": "Peach Garden",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -589,6 +672,7 @@
     "match": "HARVEY NORMAN",
     "merchant": "Harvey Norman",
     "mcc": "5732",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -596,6 +680,7 @@
     "match": "TAOBAO",
     "merchant": "Taobao",
     "mcc": "5311",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -603,6 +688,7 @@
     "match": "PURPUR",
     "merchant": "Purpur",
     "mcc": "5621",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -610,6 +696,7 @@
     "match": "HOOGA",
     "merchant": "HOOGA (home furnishings; Mid Valley 5712 / Plaza Sing 5719)",
     "mcc": "5712",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -617,6 +704,7 @@
     "match": "DAISO",
     "merchant": "Daiso",
     "mcc": "5311",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -624,6 +712,7 @@
     "match": "ONITSUKA TIGER",
     "merchant": "Onitsuka Tiger",
     "mcc": "5661",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -631,6 +720,7 @@
     "match": "LOVEBONITO",
     "merchant": "Love Bonito (online)",
     "mcc": "5621",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -638,6 +728,7 @@
     "match": "LOVE BONITO",
     "merchant": "Love Bonito",
     "mcc": "5621",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -645,6 +736,7 @@
     "match": "EU YAN SANG (SINGAPORE)",
     "merchant": "Eu Yan Sang (Stores)",
     "mcc": "5499",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -652,6 +744,7 @@
     "match": "EU YAN SANG INTEGRAT",
     "merchant": "Eu Yan Sang (TCM clinic)",
     "mcc": "8099",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -659,6 +752,7 @@
     "match": "TENDERBEST",
     "merchant": "Tenderbest Hgg",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -666,6 +760,7 @@
     "match": "SHILLA",
     "merchant": "Shilla Duty Free",
     "mcc": "5309",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -673,6 +768,7 @@
     "match": "PACIFIC BOOKSTORES",
     "merchant": "Pacific Bookstores",
     "mcc": "5942",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -680,6 +776,7 @@
     "match": "MITSUBA",
     "merchant": "Mitsuba Japanese Restaurant",
     "mcc": "5812",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -687,6 +784,7 @@
     "match": "OLIVE YOUNG",
     "merchant": "Olive Young",
     "mcc": "5977",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -694,6 +792,7 @@
     "match": "KKH",
     "merchant": "KKH Retail Pharmacy",
     "mcc": "8062",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -701,6 +800,7 @@
     "match": "SINGHEALTH",
     "merchant": "SingHealth",
     "mcc": "9399",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -708,6 +808,7 @@
     "match": "GOJEK",
     "merchant": "Gojek",
     "mcc": "4121",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -715,6 +816,7 @@
     "match": "UBER",
     "merchant": "Uber (rides; Uber Eats is 5812 - descriptor is bare UBER)",
     "mcc": "4121",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -722,6 +824,7 @@
     "match": "APPLE.COM/BILL",
     "merchant": "Apple digital services (iCloud/App Store billing descriptor)",
     "mcc": "5818",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -729,6 +832,7 @@
     "match": "KFC",
     "merchant": "KFC",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -736,6 +840,7 @@
     "match": "KIDDY PALACE",
     "merchant": "Kiddy Palace",
     "mcc": "5641",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -743,6 +848,7 @@
     "match": "ISETAN",
     "merchant": "Isetan (department store)",
     "mcc": "5311",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -750,6 +856,7 @@
     "match": "MUJI",
     "merchant": "Muji",
     "mcc": "5331",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -757,6 +864,7 @@
     "match": "TOYS R US",
     "merchant": "Toys R Us",
     "mcc": "5945",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -764,6 +872,7 @@
     "match": "GRABTAXI",
     "merchant": "Grab (rides)",
     "mcc": "4121",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -771,6 +880,7 @@
     "match": "GRAB* A-",
     "merchant": "Grab (rides; statement descriptor 'GRAB* A-<code>')",
     "mcc": "4121",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "limited"
    },
@@ -778,6 +888,7 @@
     "match": "WATSON'S",
     "merchant": "Watsons (statement apostrophe variant)",
     "mcc": "5912",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -785,6 +896,7 @@
     "match": "BUS / MRT",
     "merchant": "SimplyGo (transit rides; statement spacing variant)",
     "mcc": "4111",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -792,6 +904,7 @@
     "match": "TOYS'R'US",
     "merchant": "Toys R Us (statement apostrophe variant)",
     "mcc": "5945",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -799,6 +912,7 @@
     "match": "KRIS SHOP",
     "merchant": "KrisShop (SIA duty free)",
     "mcc": "5309",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -806,6 +920,7 @@
     "match": "MONEYMAX",
     "merchant": "MoneyMax",
     "mcc": "5944",
+    "path": "merchant_website",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -813,6 +928,7 @@
     "match": "SSIYU(CU) MYONGDONGYUK SEOUL KR",
     "merchant": "SSIYU(CU) MYONGDONGYUK SEOUL KR",
     "mcc": "5331",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -821,6 +937,7 @@
     "match": "MAEGAEMZISSIKEOPI MYON SEOUL KR",
     "merchant": "MAEGAEMZISSIKEOPI MYON SEOUL KR",
     "mcc": "5814",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -829,6 +946,7 @@
     "match": "GIGI COFFEE-ST GILES JB JOHOR BAHRU MY",
     "merchant": "GIGI COFFEE-ST GILES JB JOHOR BAHRU MY",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -837,6 +955,7 @@
     "match": "DDULEJUILEU MYEONGDONGYEOSEOUL KR",
     "merchant": "DDULEJUILEU MYEONGDONGYEOSEOUL KR",
     "mcc": "5441",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -845,6 +964,7 @@
     "match": "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR",
     "merchant": "BONJOOKAENBIBIMBAB(MYEONGSEOUL KR",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -853,6 +973,7 @@
     "match": "CO., LTD. TABLE 1157039SEOUL KR",
     "merchant": "CO., LTD. TABLE 1157039SEOUL KR",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -861,6 +982,7 @@
     "match": "KERENLAI TASTE SDN BHD 80150 MY",
     "merchant": "KERENLAI TASTE SDN BHD 80150 MY",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -870,6 +992,7 @@
     "merchant": "GRAB",
     "mcc": "4121",
     "exact": true,
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -878,6 +1001,7 @@
     "match": "GANAANKYUNGWON SEOUL KR",
     "merchant": "GANAANKYUNGWON SEOUL KR",
     "mcc": "8043",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -886,6 +1010,7 @@
     "match": "GEJOA SEOUL KR",
     "merchant": "GEJOA SEOUL KR",
     "mcc": "5499",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -894,6 +1019,7 @@
     "match": "TOMAZ-SOUTHKEY MGMLL JB W P KUALA LUMMY",
     "merchant": "TOMAZ-SOUTHKEY MGMLL JB W P KUALA LUMMY",
     "mcc": "5661",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -902,6 +1028,7 @@
     "match": "NICE*BAEMIN SEOUL KR",
     "merchant": "NICE*BAEMIN SEOUL KR",
     "mcc": "5499",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -910,6 +1037,7 @@
     "match": "SEOULSIKDANG SEOUL KR",
     "merchant": "SEOULSIKDANG SEOUL KR",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -918,6 +1046,7 @@
     "match": "KF KIDDY CIRCUIT JOHOR BAHRU MY",
     "merchant": "KF KIDDY CIRCUIT JOHOR BAHRU MY",
     "mcc": "7996",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -926,6 +1055,7 @@
     "match": "DOTOLIKAELIKEOCHAE(HAN SEOUL KR",
     "merchant": "DOTOLIKAELIKEOCHAE(HAN SEOUL KR",
     "mcc": "8999",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -934,6 +1064,7 @@
     "match": "GSC-SOUTHKEY JB-EC JOHOR BAHRU MY",
     "merchant": "GSC-SOUTHKEY JB-EC JOHOR BAHRU MY",
     "mcc": "7832",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -942,6 +1073,7 @@
     "match": "GS25 MYONGDONGIBJUM SEOUL KR",
     "merchant": "GS25 MYONGDONGIBJUM SEOUL KR",
     "mcc": "5331",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -950,6 +1082,7 @@
     "match": "CO., LTD. CELL MAJESTIC KYUNGGI KR",
     "merchant": "CO., LTD. CELL MAJESTIC KYUNGGI KR",
     "mcc": "5399",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -958,6 +1091,7 @@
     "match": "ISAK SEOUL KR",
     "merchant": "ISAK SEOUL KR",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -966,6 +1100,7 @@
     "match": "EDIYA MYEONG-DONG STREESEOUL KR",
     "merchant": "EDIYA MYEONG-DONG STREESEOUL KR",
     "mcc": "5812",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -974,6 +1109,7 @@
     "match": "YOUTUBE",
     "merchant": "YOUTUBE",
     "mcc": "4899",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -982,6 +1118,7 @@
     "match": "779-MYNEWS-LG44 SOUTHKEY JOHOR MY",
     "merchant": "779-MYNEWS-LG44 SOUTHKEY JOHOR MY",
     "mcc": "5499",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -990,6 +1127,7 @@
     "match": "UEONDEOII SEOUL KR",
     "merchant": "UEONDEOII SEOUL KR",
     "mcc": "5631",
+    "path": "unknown",
     "status": "user_reported",
     "confidence": "limited",
     "contributor": "booberry46"
@@ -998,6 +1136,7 @@
     "match": "COFFEE BEAN",
     "merchant": "The Coffee Bean & Tea Leaf",
     "mcc": "5814",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    },
@@ -1005,6 +1144,7 @@
     "match": "TAKASHIMAYA (S) LTD",
     "merchant": "Takashimaya (department store)",
     "mcc": "5311",
+    "path": "in_store_terminal",
     "status": "officially_verified",
     "confidence": "high"
    }

@@ -288,7 +288,7 @@ def main() -> int:
 
     ledger = yaml.safe_load((DATA / "mcc" / "merchants.yaml").read_text(encoding="utf-8"))
     entries = [
-        {k: (str(v) if k == "mcc" else v) for k, v in e.items() if k in ("match", "mcc", "merchant", "confidence", "status", "contributor", "exact")}
+        {k: (str(v) if k == "mcc" else v) for k, v in e.items() if k in ("match", "mcc", "merchant", "confidence", "status", "contributor", "exact", "path")}
         for e in ledger.get("entries") or []
     ]
     for e in entries:

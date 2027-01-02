@@ -667,21 +667,28 @@ async function runLookup() {
       h("div", null, mccPill(q), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
       nm ? offerNodes(q) : h("div", { class: "muted", style: "margin-top:4px" }, "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
-    // One row per merchant name (our ledger first, then check-mcc.sg); identical
-    // name + MCC + source hits collapse to a ×N count.
+    // One row per merchant name (our ledger first, then check-mcc.sg); the tag
+    // shows where the MCC was seen: physical terminal vs online. Identical
+    // name + MCC + channel hits collapse to a ×N count. Provenance (our ledger
+    // vs check-mcc.sg) is kept in the row tooltip.
+    const CHANNEL = { offline: "physical", in_store_terminal: "physical", online: "online", merchant_website: "online" };
     const rows = new Map();
-    const add = (mcc, label, src) => {
-      const k = `${mcc}\t${label}\t${src}`;
-      rows.set(k, (rows.get(k) || 0) + 1);
+    const add = (mcc, label, channel, src) => {
+      const k = `${mcc}\t${label}\t${channel}\t${src}`;
+      const cur = rows.get(k);
+      rows.set(k, cur ? { n: cur.n + 1, src: cur.src } : { n: 1, src });
     };
-    for (const e of searchLedger(q, bundle.ledger)) add(e.mcc, e.merchant || e.match, "our ledger");
-    for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
-      add(hit.mcc, hit.store, hit.type === "online" ? "check-mcc.sg · online" : "check-mcc.sg · in-store");
+    for (const e of searchLedger(q, bundle.ledger)) {
+      add(e.mcc, e.merchant || e.match, CHANNEL[e.path] || "", "our ledger");
     }
-    for (const [k, n] of rows) {
-      const [mcc, label, src] = k.split("\t");
-      nodes.push(h("div", { class: "lookup-item" },
-        h("div", null, h("strong", null, label), " ", h("span", { class: "muted" }, `· ${src}${n > 1 ? ` ×${n}` : ""}`)),
+    for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
+      add(hit.mcc, hit.store, CHANNEL[hit.type] || "", "check-mcc.sg");
+    }
+    for (const [k, { n, src }] of rows) {
+      const [mcc, label, channel] = k.split("\t");
+      const meta = [channel, n > 1 ? `×${n}` : ""].filter(Boolean).join(" · ");
+      nodes.push(h("div", { class: "lookup-item", title: `Source: ${src}` },
+        h("div", null, h("strong", null, label), meta ? h("span", { class: "muted" }, ` · ${meta}`) : null),
         h("div", { class: "lookup-pill" }, mccPill(mcc)),
         offerNodes(mcc)));
     }

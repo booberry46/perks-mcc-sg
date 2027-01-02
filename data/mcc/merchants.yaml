@@ -562,7 +562,7 @@ entries:
     confidence: high
 
   - match: "NTUC FP"
-    merchant: "NTUC FairPrice (statement abbreviation)"
+    merchant: "NTUC FairPrice"
     mcc: "5411"
     path: in_store_terminal
     status: officially_verified
