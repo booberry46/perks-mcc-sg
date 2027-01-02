@@ -45,7 +45,7 @@ function saveContribs() {
 
 function loadBundle() {
   if (!bundlePromise) {
-    bundlePromise = fetch("./data/bundle.json").then((r) => {
+    bundlePromise = fetch("./data/bundle.json", { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw new Error(`card bundle HTTP ${r.status}`);
       return r.json();
     });
