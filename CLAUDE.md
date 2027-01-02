@@ -108,7 +108,7 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
   `searchLedger`, no statement needed): merchant name or 4-digit MCC shows
   one row per merchant name with its MCC pill and coloured card chips
   (`bestByMcc` + `lookupOffers`: tied top miles cards,
-  cashback chip when it is ≥75% of the top miles value, `*` condition / `†` min-spend
+  cashback chip only when it matches or beats the top miles value, `*` condition / `†` min-spend
   marks with one footnote block). MCC descriptions fall back from
   `mcc_names` (mcc.csv) to the check-mcc code list.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
