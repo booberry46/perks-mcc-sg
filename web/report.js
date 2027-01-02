@@ -19,19 +19,18 @@ const shortCond = (c) => {
   return c.replace(/\s*\(cl\.?[^)]*\)/g, "").split(/[.;] /)[0].trim();
 };
 // Structured offers for the lookup chips: top miles cards (ties together),
-// the next miles card, the best cashback card, and the condition / min-spend
-// lists of only the cards shown.
+// the best cashback card, and the condition / min-spend lists of only the
+// cards shown.
 export function lookupOffers(offers) {
   const miles = offers.filter((o) => o.kind === "points");
   const cash = offers.find((o) => o.kind !== "points") || null;
-  if (!miles.length) return { top: [], next: null, cash: null, conds: [], mins: [] };
+  if (!miles.length) return { top: [], cash: null, conds: [], mins: [] };
   const top = miles[0].valuePerDollar;
   const tied = miles.filter((o) => Math.abs(o.valuePerDollar - top) < 1e-9);
-  const next = miles.find((o) => o.valuePerDollar < top - 1e-9) || null;
-  const shown = [...tied, ...(next ? [next] : []), ...(cash ? [cash] : [])];
+  const shown = [...tied, ...(cash ? [cash] : [])];
   const conds = shown.filter((o) => o.cond).map((o) => `${shortCard(o.name)}: ${shortCond(o.cond)}`);
   const mins = shown.filter((o) => o.minSpend).map((o) => [shortCard(o.name), o.minSpend]);
-  return { top: tied, next, cash, conds, mins };
+  return { top: tied, cash, conds, mins };
 }
 
 export const fmtS$ = (x) => `S$${x.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
