@@ -269,7 +269,7 @@ export function bestByMcc(profile, cards, opts = {}) {
       }
       offers.push({
         cardId: card.id, name: card.name, kind: card.kind, label, valuePerDollar: value,
-        cond: entry?.condition || null,
+        cond: entry?.condition || card.condition || null,
         minSpend: card.min_spend ?? card.tiers?.[0]?.min_retail ?? null,
       });
     }

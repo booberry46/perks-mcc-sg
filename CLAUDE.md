@@ -183,7 +183,7 @@ ranking as a leaderboard.
   HSBC PDFs yield no text layer and are refused (exit 2).
 - `audit.sh` merges calendar months across statements. 2026 OCBC 365 ledger:
   126 unconfirmed transactions left; monthly result and gap in the audit run.
-- Web app models 24 cards (2 cashback, 22 points/miles). Miles YAMLs were
+- Web app models 25 cards (2 cashback, 23 points/miles). Trust Freedom (Miles mode 1.3 mi/S$, `*` because the mode is chosen per quarter) added 2027-01-02. Miles YAMLs were
   added 2026-12-31 for the market-review cards plus the extra miles cards
   with snapshots: HSBC TravelOne, Maybank XL, DBS Woman's World, DBS Altitude
   Visa, Amex KF / KF Ascend, KrisFlyer UOB, OCBC 90°N / Rewards / Voyage,
@@ -203,7 +203,7 @@ ranking as a leaderboard.
   public-health/utility descriptors) so the evaluator excludes them. The web
   report labels the best-card tile as confirmed spend only, notes the printed
   miles cover the whole statement, tags the card printed on the statement in
-  the miles table, and compares the two on the same confirmed spend. No YAML yet: Trust Freedom/Link, DBS yuu,
+  the miles table, and compares the two on the same confirmed spend. No YAML yet: Trust Link, DBS yuu,
   UOB EVOL/One/Absolute, SC Smart, HSBC Live+, OCBC Infinity, DCS, CIMB, Maybank
   other than XL, Amex Platinum (no miles conversion).
 - Next: dashboard; card rule YAMLs for NXT / CIMB once statements exist.

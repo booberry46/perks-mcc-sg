@@ -1,0 +1,56 @@
+# Trust Freedom Credit Card (formerly Trust Cashback Card) — Trust Miles in Miles Mode.
+# Extracted 2026-12-28 from the Trust Freedom Key Facts Sheet (Version 4,
+# 17 November 2026) and product terms (Version 2, 21 September 2026) under
+# data/sources/trust/trust-freedom-card/ (study: studies/market-2026-12/ocbc-trust.md).
+card: trust-freedom
+issuer: Trust Bank
+name: Trust Freedom Credit Card
+kind: points
+point_name: Trust Miles
+source:
+  tnc_url: https://www.trustbank.sg/legal/trust-freedom-credit-card-product-terms/
+  tnc_version: 21 September 2026 (Version 2)
+  kfs_url: https://www.trustbank.sg/legal/trust-freedom-credit-card-key-facts-sheet/
+  kfs_version: 17 November 2026 (Version 4)
+  product_url: https://www.trustbank.sg/freedom-credit-card/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/trust/trust-freedom-card/key-facts-sheet.html
+    - data/sources/trust/trust-freedom-card/product-terms.html
+    - data/sources/trust/trust-freedom-card/kfs-miles-mode.png
+    - data/sources/trust/trust-freedom-card/kfs-reward-modes-overview.jpg
+
+# KFS reward modes: one mode chosen per quarter (Unlimited Cashback, Bonus
+# Cashback, Stockback, Miles); default Unlimited Cashback if no choice is made.
+condition: "Miles mode chosen for the quarter"
+
+period: per_transaction
+
+# KFS Miles Mode panel: 1.3 Trust Miles per S$1 local and foreign, no minimum
+# monthly spend, no cap, awarded for every S$5 spent. 1 Trust Mile = 1
+# KrisFlyer Mile or 1 HeyMax Max Mile; S$27.25 incl GST conversion fee per
+# request; Trust Miles expire end of the third calendar year.
+earn:
+  local_miles_per_dollar: 1.3
+  overseas_miles_per_dollar: 1.3
+  rounding: "KFS Miles Mode: Trust Miles awarded for every S$5 spent"
+  categories: []
+
+cap: none
+min_spend: none
+
+# Product terms "Exclusions from rewards".
+exclusions:
+  transaction_types:
+    - "product terms 'Exclusions from rewards': cash advance; cancelled, voided, refunded, reversed or unposted transactions; AXS, SAM or ATM; insurance premiums; Instant Loan; balance transfer; monthly instalment of a split purchase; fees/recurring payments; rolled-over amounts; top-ups or payment of funds to any accounts; tax refunds"
+  mccs: [4900, 6513, 7349, 4829, 5960, 6010, 6011, 6012, 6051, 6211, 6300,
+         6540, 7995, 8211, 8220, 8241, 8244, 8249, 8299, 8398, 8651, 8661,
+         9211, 9222, 9223, 9311, 9399, 9402, 9405, 7299, 7399, 8999]
+
+redemption:
+  notes: "KFS Miles Mode: 1 Trust Mile = 1 KrisFlyer Mile or 1 HeyMax Max Mile; S$27.25 incl GST per conversion request; Trust Miles earned in a calendar year expire end of the third calendar year"
+
+annual_fee:
+  principal: 0                    # KFS: None!
+  supplementary: 0                # KFS: supplementary card fee also none
+fx_fee: 0                         # KFS: 0% - Visa rate with no fee from Trust

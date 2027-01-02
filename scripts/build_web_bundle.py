@@ -169,6 +169,8 @@ def norm_card(card: dict) -> dict:
         "source": (card.get("source") or {}).get("product_url"),
         "tnc_version": (card.get("source") or {}).get("tnc_version"),
     }
+    if card.get("condition"):
+        out["condition"] = str(card["condition"])
 
     if card.get("tiers"):
         # CIMB World: cashback tiers over retail posted; eligible categories earn the tier rate.

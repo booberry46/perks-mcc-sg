@@ -15,7 +15,7 @@ const offers = (mcc) => bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bu
 const g5411 = lookupOffers(offers("5411"));
 // every miles card is listed, ranked by value per S$1
 assert.deepEqual(g5411.miles.slice(0, 3).map((o) => o.name), ["UOB Lady's Solitaire Card", "UOB Lady's Card", "Standard Chartered Journey Credit Card"]);
-assert.equal(g5411.miles.length, 22);
+assert.equal(g5411.miles.length, 23);
 assert.ok(g5411.miles.every((o, i, a) => !i || a[i - 1].valuePerDollar >= o.valuePerDollar), "ranked high to low");
 assert.ok(!g5411.miles.some((o) => o.kind !== "points"), "cashback card must not sit in the miles offers");
 assert.equal(g5411.cash.name, "OCBC 365 Credit Card");
