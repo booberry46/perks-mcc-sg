@@ -1,0 +1,119 @@
+# Maybank Family & Friends Card — cashback rules.
+# Extracted 2027-01-02 from the Cashback Programme T&C (effective 1 January 2026),
+# FAQ (accurate 1 December 2025) and the study studies/market-2026-12/citi-maybank.md.
+card: maybank-family-and-friends
+issuer: Maybank
+name: Maybank Family & Friends Card
+source:
+  tnc_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/fnf-tnc-effective-1jan-2026.pdf
+  tnc_version: 1 January 2026
+  faq_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/fnf-faqs.pdf
+  product_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-family-and-friends-mastercard.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/maybank/family-and-friends/fnf-tnc-effective-1jan-2026.pdf
+    - data/sources/maybank/family-and-friends-faqs/fnf-faqs.pdf
+
+period: calendar_month
+
+# cl. 4.1/4.2/4.4/4.6: Tier 1 S$800/mo -> 6%, Tier 2 S$1,600/mo -> 8%
+# (groceries stay 6%, cl. 4.3); below S$800 -> 0.22% base on everything.
+# The cardholder picks 5 of 10 categories (cl. 1, 2; selection locks in for 3
+# months, cl. 2.5); the evaluator picks the top 5 by spend as the best case.
+tiers:
+  - when_retail_posted_at_least: 1600
+    eligible_rate: 0.08
+    other_rate: 0.0022
+  - when_retail_posted_at_least: 800
+    eligible_rate: 0.06
+    other_rate: 0.0022
+  - when_retail_posted_at_least: 0
+    eligible_rate: 0.0022
+    other_rate: 0.0022
+choice_categories: 5
+condition: "pick 5 of 10 categories; 8% needs S$1,600/mo (else 6%)"
+min_spend:
+  amount: 800
+  period: calendar_month
+  clause: "cl. 4.1: S$800 eligible transactions per calendar month; cl. 4.2: S$1,600 for the 8% tier"
+  counts: "eligible transactions posted in the calendar month (cl. 4.7, 5.3), excluding cl. 5.7"
+
+# cl. 1.1-1.10 categories. rate = lookup headline (interpolated top tier);
+# tier_rates = [>=1600, >=800, <800]; cap = cl. 4.5 S$30 Tier 2 / S$20 Tier 1
+# per category per month (null below the minimum: 0.22% base, uncapped).
+eligible_categories:
+  - name: automotive
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5541, 5542, 5552, 5532, 5533, 5599, 7531, 7535, 7538, 8699]
+  - name: dining
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5812, 5814]
+    merchants: [Foodpanda, Deliveroo]
+  - name: kids_pets
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [742, 5995]
+    merchants: [Popular, "Toys 'R' Us", Toys, Yamaha, Mothercare, Kiddy]
+  - name: telco_streaming
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [4812, 4814, 4899]
+    merchants: [Netflix, Disney]
+  - name: online
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5611, 5262, 5309, 5310, 5311, 5331, 5399, 5621, 5631, 5641, 5651,
+           5661, 5691, 5699, 5948]
+  - name: beauty_wellness
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [7297, 7298, 7230]
+    merchants: [Watsons]
+  - name: commute
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [4111, 4112, 4121, 4131, 4789]
+  - name: entertainment
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5813, 7832, 7922, 7929]
+  - name: groceries
+    rate: 0.06
+    tier_rates: [0.06, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5411]
+    note: "cl. 4.3: groceries stay at 6% at Tier 2; cap S$30 Tier 2 / S$20 Tier 1 (cl. 4.5(ii))"
+  - name: sports
+    rate: 0.08
+    tier_rates: [0.08, 0.06, 0.0022]
+    cap: [30, 20, null]
+    mccs: [5655, 5940, 5941, 7032, 7941, 7992, 7997]
+
+# cl. 5.7 (no cashback; not counted toward minimum spend).
+exclusions:
+  mccs: [6012, 6050, 6051, 6529, 6530, 6540, 4829, 6534, 6010, 6011, 7511,
+         4900, 6300, 9399, 8398, 8651, 8661, 7349]
+  merchants: [AXS, SAM, "EZ-Link", "EZ LINK", EZLINK, TransitLink, YouTrip,
+              CardUp, IPAYMY, "SMOOVE PAY", RAZERPAY, "SINGTEL DASH", OANDA,
+              "MONEYBOOKERS", SKRILL, "SKYFX", "IGMARKETS", SGEBIZ, SEDAP]
+  note: "cl. 5.7(k) prepaid-account payment descriptors; transit rides (SimplyGo/bus/train) are not excluded"
+
+# ponytail: MYR/IDR Additional Bonus Category (cl. 3, up to 8%) needs the
+# transaction currency, which statements do not flag; not modelled.
+annual_fee:
+  principal: 196.20
+  supplementary: 0
+  first_years_waived: 3
+  waiver_on_spend_per_year: 12000
+  clause: "personal-credit-card-tnc s.9; product page (Wayback 2026-12-13)"
+fx_fee: 0.0325

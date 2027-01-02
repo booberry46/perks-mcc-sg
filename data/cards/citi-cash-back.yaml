@@ -1,0 +1,69 @@
+# Citi Cash Back Card — cashback rules.
+# Extracted 2027-01-02 from the FAQs on Cash Back (Nov 2026) and the exclusion
+# list (eff. 16 Dec 2024) under data/sources/citi/ and the study
+# studies/market-2026-12/citi-maybank.md (Program Information cl. 3).
+card: citi-cash-back
+issuer: Citibank Singapore
+name: Citi Cash Back Card
+source:
+  tnc_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/members-agreement.pdf
+  tnc_version: Program Information cl. 3 (members agreement PDF, Feb 2025)
+  faq_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf
+  product_url: https://www.citibank.com.sg/credit-cards/cashback/cash-back-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/citi/cash-back-programme/members-agreement.pdf
+    - data/sources/citi/cash-back-faqs/faqs-on-cash-back-earned-nov2026.pdf
+    - data/sources/citi/cash-back-information-sheet/information-sheet.pdf
+    - data/sources/citi/rewards-exclusion-list/rewards-exclusion-list.pdf
+
+period: statement_month
+
+# cl. 3(a): 0.2% base on qualifying retail spend, also when the minimum is missed.
+base_rate: 0.002
+base_on_all: true                  # base rate accrues on every eligible row; bonus_rate is the extra
+cap:
+  amount: 80
+  period: statement_month          # cl. 3(c): S$80 across base and all bonus rates
+  note: "evaluator caps the bonus cashback only; the 0.2% base is outside the cap"
+min_spend:
+  amount: 800
+  period: statement_month          # cl. 3(b)
+  counts: "qualifying retail spend posted in the statement month; FAQ Q3 excludes fees, transfers, bill payments incl. Citi PayAll, education, government, insurance, financial institutions, non-profit, gambling, top-ups, transit-related, exclusion-list merchants"
+
+# cl. 3(b) total rates: 6% dining/groceries, 8% petrol/private commute.
+bonus_categories:
+  - name: dining
+    rate: 0.06
+    bonus_rate: 0.058
+    mccs: [5811, 5812, 5814]
+  - name: groceries
+    rate: 0.06
+    bonus_rate: 0.058
+    mccs: [5411]
+  - name: petrol
+    rate: 0.08
+    bonus_rate: 0.078
+    mccs: [5541, 5542]
+  - name: private_commute
+    rate: 0.08
+    bonus_rate: 0.078
+    mccs: [4121]
+    condition: "taxi rides at MCC 4121 only"
+    note: "FAQ list: GRAB, COMFORT/CITYCAB, GOJEK, CABCHARGE ASIA, TADA, RYDE, TRANSCAB, PREMIER TAXIS, STRIDES TAXI"
+
+# Exclusion list effective 16 Dec 2024 (applies to Citi Cash Back, list 1(e)).
+exclusions:
+  mccs: [4829, 4900, 5199, 5960, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         "6529-6540", 7349, 7511, 7523, 7800, 7995, 8062, "8211-8299", 8398,
+         8651, 8661, "9000-9999", 9754]
+  merchants: [AXS, "AMAZE* AXS", "BANC DE BINARY", "BUS/MRT", "AMAZE* BUS/MRT",
+              "EZ-link", "AMAZE* EZ-link", "OANDA ASIA PAC", SAM,
+              "Saxo Cap Mkts Pte Ltd", "SIMPLYGO*", "SPL AUTO*", "SPL ATU*",
+              "SPL ONLINE*", "SKYFX.COM", TL-ABT, TRANSIT, "AMAZE* TRANSIT",
+              "Transit Link", "Youtrip Singapore SG"]
+
+annual_fee:
+  principal: 196.20
+  supplementary: 98.10
+  clause: "information sheet (Nov 2023)"

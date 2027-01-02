@@ -1,0 +1,64 @@
+# UOB EVOL Card — cashback rules.
+# Extracted 2027-01-02 from the T&C (1 July 2026, Ver 2.2) under
+# data/sources/uob/evol-card/ and the study studies/market-2026-12/uob.md.
+card: uob-evol
+issuer: UOB
+name: UOB EVOL Card
+source:
+  tnc_url: https://www.uob.com.sg/assets/pdfs/uob-evol-terms-and-conditions.pdf
+  tnc_version: 1 July 2026 (Ver 2.2)
+  product_url: https://www.uob.com.sg/personal/cards/cashback/evol-card/index.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/uob/evol-card/uob-evol-terms-and-conditions.pdf
+
+period: statement_month
+
+# cl. 1/4: 0.3% on all Other Spend; 0.3% on everything when the S$800
+# Qualifying Spend is not met.
+base_rate: 0.003
+min_spend:
+  amount: 800
+  period: statement_month          # cl. 3: S$800 Transactions in a statement month
+  counts: "retail transactions posted in the statement month, excluding cl. 22"
+
+# cl. 1 table / cl. 19: 10% on Selected Gym, Telco and Streaming Spend
+# (processed locally, matching the named merchant descriptions), cap S$20/mo.
+# The Local Online and Mobile Contactless 10% bucket (cap S$30/mo) is
+# channel-based with no MCC list: documented below, not scored.
+bonus_categories:
+  - name: gym_telco_streaming
+    rate: 0.10
+    cap: 20
+    mccs: [5734, 7298, 7997, 4812, 4814, 4899, 5815]
+    merchants: ["Anytime Fitness", Classpass, "Virgin Active", "Fitness First",
+                "Body Fit Training", "True Fitness", "247 Fitness", "Pure Yoga",
+                "True Yoga", "Revolution SG", Starhub, Singtel, M1, Gomo,
+                MyRepublic, Giga, CirclesLife, Netflix, Spotify, "Disney plus",
+                Disney+]
+    condition: "named gym/telco/streaming merchants only"
+
+conditional_rates:
+  - name: local_online_and_mobile_contactless
+    rate: 0.10
+    cap_per_statement_month: 30
+    clause: "cl. 1 / cl. 17-18: Local Online Spend and in-store mobile contactless (Apple/Google/Samsung Pay), processed locally"
+    note: "channel-based; statements do not carry the online/contactless flag, so not scored"
+
+# cl. 22 excluded MCCs.
+exclusions:
+  mccs: [4829, 4900, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         6529, 6530, 6534, 6540, 7349, 7511, 7523, 7995, 8062, 8211, 8220, 8241,
+         8244, 8249, 8299, 8398, 8661, 8651, 8699, 8999, 9211, 9222, 9223, 9311,
+         9402, 9405, 9399]
+  merchants: ["AXS", "CITY INDEX", "EZ LINK", "EZ-LINK", EZLINK, FLASHPAY,
+              NETSFLASHPAY, "MONEYBOOKERS", OANDA, PLUS500, "BIZCONSULTA",
+              "CAPITALROYA", "OANDAASIAPA", SAXO, SKRILL, "TRANSIT", IGMARKETS,
+              MYEZLINK, "SP DIGITAL", "SP SERVICES", AMAZE, IPAYMY, "RWS-LEVY",
+              "SMOOVE PAY", "SINGPOST-SAM", RAZERPAY, NORWDS, SHELL, SPC]
+
+# ponytail: the 0.3% Other Spend cap of S$30/mo and the S$80/mo total cap
+# (cl. 2) are not applied to the base rate; the 0.3% other-spend tier rarely
+# reaches S$30/month.
+annual_fee: 0    # cl. 15: no annual fee
+fx_fee: 0        # cl. 13: no FX admin fee; 1% international processing fee on SGD processed overseas (cl. 14)

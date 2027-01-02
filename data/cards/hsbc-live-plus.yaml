@@ -1,0 +1,61 @@
+# HSBC Live+ Credit Card — cashback rules.
+# Extracted 2027-01-02 from the Quarterly Cashback Programme T&C (effective
+# 9 December 2026) under data/sources/hsbc/live-plus/. Every rule names its clause.
+card: hsbc-live-plus
+issuer: HSBC
+name: HSBC Live+ Credit Card
+source:
+  tnc_url: https://www.hsbc.com.sg/content/dam/hsbc/sg/docs/pdf/credit-cards/live-plus-quarterly-cashback-terms-and-conditions.pdf
+  tnc_version: Effective 9 December 2026
+  product_url: https://www.hsbc.com.sg/credit-cards/products/live-plus/
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/hsbc/live-plus/live-plus-quarterly-cashback-terms-and-conditions.pdf
+
+period: calendar_month
+
+# cl. 4: 5% on Dining, Shopping, Entertainment and Petrol merchants when the
+# minimum spend is met; cl. 7: 0.3% on everything else (and cl. 6: 0.3% on
+# the categories too when the minimum is not met).
+base_rate: 0.003
+cap:
+  amount: 250
+  period: quarter                  # cl. 10: max S$250 per Quarter per Card account
+min_spend:
+  amount: 600
+  period: calendar_month
+  clause: "cl. 5(i): S$600 Eligible Purchases per month for all 3 months of the Quarter; first quarter after card issue S$1,000 for the quarter (cl. 5(ii))"
+  counts: "posted Eligible Purchases excluding the cl. 4 exclusion list (fees, government, insurance, education, utilities, transit top-ups, AXS, ...)"
+
+# cl. 4 merchant MCC tables. New-to-HSBC +3% (card issued 1 Apr 2025 - 31 Dec 2026,
+# first 2 quarters, Dining/Shopping/Entertainment only) ended 31 Dec 2026: not modelled.
+bonus_categories:
+  - name: dining
+    rate: 0.05
+    mccs: [5811, 5812, 5462, 5814]
+    not_eligible: [hotel dining]
+  - name: shopping
+    rate: 0.05
+    mccs: [5262, 5309, 5310, 5311, 5331, 5611, 5621, 5631, 5641, 5651, 5655,
+           5661, 5691, 5699, 5941, 5948]
+  - name: entertainment
+    rate: 0.05
+    mccs: [4899, 5735, 5815, 7832]
+  - name: petrol
+    rate: 0.05
+    mccs: [5541, 5542]
+    condition: "Caltex and Shell stations in Singapore only"
+
+# cl. 4 excluded MCC list (48 codes).
+exclusions:
+  mccs: [4829, 4900, 5199, 5960, 6010, 6011, 6012, 6050, 6051, 6211, 6300, 6513,
+         6529, 6530, 6532, 6533, 6534, 6536, 6537, 6538, 6540, 6555, 7299, 7349,
+         7399, 7511, 7523, 7801, 7995, 8062, 8211, 8220, 8241, 8244, 8249, 8299,
+         8398, 8651, 8661, 8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405, 9754]
+  merchants: [AXS]
+
+# ponytail: cl. 5(i) requires S$600 in each of the 3 months of the quarter; the
+# evaluator gates month by month, so a quarter with one short month still pays
+# the bonus in the other two. The S$250/quarter cap is applied exactly.
+annual_fee:
+  note: "not in the T&C snapshot"

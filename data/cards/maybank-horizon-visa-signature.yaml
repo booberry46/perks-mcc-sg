@@ -1,0 +1,76 @@
+# Maybank Horizon Visa Signature Card — Maybank TREATS Points rules.
+# Extracted 2027-01-02 from the Horizon Privileges T&C (1 December 2025),
+# the TREATS Points T&C and the personal credit card T&C under
+# data/sources/maybank/ (study: studies/market-2026-12/citi-maybank.md).
+card: maybank-horizon-visa-signature
+issuer: Maybank
+name: Maybank Horizon Visa Signature Card
+kind: points
+point_name: Maybank TREATS Points
+source:
+  tnc_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/horizon-visa-signature-card-benefits-tnc.pdf
+  tnc_version: Effective 1 December 2025
+  rewards_tnc_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/terms_and_conditions.pdf
+  product_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-horizon-visa-signature-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/maybank/horizon-visa-signature/horizon-visa-signature-card-benefits-tnc.pdf
+    - data/sources/maybank/treats-points/treats-points-rewards-programme-tnc.pdf
+    - data/sources/maybank/personal-credit-card/personal-credit-card-tnc.pdf
+
+period: calendar_month
+
+# cl. 1: 3X TREATS Points on all Local Spend and Foreign Spend = 1.2 miles/S$
+# (2.5 TREATS Points = 1 mile, as on Maybank XL). cl. 1: bonus 4X (7X total =
+# 2.8 miles/S$) on Spend on Air Tickets (cl. 6: SGD MCC 4511 and 3000-3350)
+# and on Foreign Spend (cl. 5: foreign currency, not in the ledger) when the
+# card spends at least S$800 on retail transactions in the calendar month.
+earn:
+  local_miles_per_dollar: 1.2
+  # cl. 4: Local Spend = SGD transactions in these MCCs (3X). cl. 9: other
+  # local retail transactions earn 1X = 0.4 miles/S$.
+  local_mccs: [5411, 5441, 5462, 5499, 5811, 5812, 5813, 5814,
+               4011, 4111, 4112, 4121, 4131, 4214, 4215, 4789, 5172, 5541, 5542,
+               5552, 8699, 4816, 5045, 5262, "5309-5311", 5331, 5399, 5611, 5621,
+               5631, 5641, 5651, 5655, 5661, 5691, 5699, "5732-5735", 5912, 5942,
+               "5944-5949", "5964-5970", 5992, 5977, 5999, 4511, "3000-3350",
+               7011, "3501-3999", "3351-3500", 4411, 4722]
+  other_miles_per_dollar: 0.4
+  categories:
+    - name: air_tickets
+      clause: "cl. 1 / cl. 6: MCC 4511 and 3000-3350 posted in SGD"
+      mccs: [4511, "3000-3350"]
+      miles_per_dollar: 2.8
+      condition: "S$800 retail spend in the month for 7X; online or in person"
+  rounding: "TREATS T&C cl. 2.1(c): S$5 block per transaction, rounded down"
+
+cap:
+  bonus_miles_per_calendar_month: 16000   # cl. 3: 40,000 bonus TREATS Points/mo = S$10,000 air tickets
+  foreign_spend_bonus: none               # product page: no cap on foreign-currency bonus
+
+min_spend:
+  amount: 800
+  period: calendar_month
+  counts: "retail transactions in the calendar month; Selected Categories spend does not count (cl. 2)"
+
+# cl. 7/8 (documentation only): Insurance, Medical, Education, Rentals and
+# Professional Services earn 2 TREATS Points per S$5 block (0.16 mi/S$,
+# below the 1.2 base) capped at 1,200 TREATS Points/mo; not scored.
+selected_categories_note: "cl. 7/8: lower rate (0.16 mi/S$) on Insurance, Medical, Education, Rentals, Professional Services"
+
+# cl. 11 -> TREATS T&C cl. 2.2 Excluded Transactions MCC list.
+exclusions:
+  mccs: [4829, 4900, 5960, 6010, 6011, 6012, 6050, 6051, 6211, 6300, 6381, 6399,
+         6529, 6530, 6534, 6540, 6543, 7349, 7511, 7523, 7995, 8398, 8651, 8661,
+         9211, 9222, 9223, 9311, 9399, 9402, 9405]
+
+redemption:
+  points_per_mile: 2.5
+  notes: "miles apply on redemption via the Maybank TREATS SG app (product page)"
+
+annual_fee:
+  principal: 196.20             # personal credit card T&C s.9
+  supplementary: 0
+  first_years_waived: 3         # product page (Wayback snapshot 2026-12-20)
+  waiver_on_spend_per_year: 18000
+fx_fee: 0.0325                  # personal credit card T&C cl. 5(b): 2.25% + up to 1%

@@ -1,0 +1,95 @@
+# POSB Everyday Card (Mastercard) — cashback (Daily$) rules.
+# Extracted 2027-01-02 from the T&C (4 March 2026) under data/sources/posb/everyday/
+# and the study studies/market-2026-12/dbs-posb.md.
+card: posb-everyday
+issuer: POSB (DBS)
+name: POSB Everyday Card
+source:
+  tnc_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+  tnc_version: Updated 4 March 2026
+  card_agreement_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/posb-cards-terms-conditions/posb-everyday-card-agreement.pdf
+  product_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/posb/everyday/posb-everyday-card-tncs.pdf
+    - data/sources/posb/everyday-card-agreement/posb-everyday-card-agreement.pdf
+
+period: calendar_month
+
+# T&C "Cash Rebates Awarding": 0.3% on all other eligible spend, no minimum
+# spend and no monthly cap. Daily$1 = S$1.
+base_rate: 0.003
+base_on_all: true                  # base rate accrues on every eligible row; bonus_rate is the extra
+min_spend:
+  amount: 800
+  period: calendar_month
+  clause: "S$800 Qualified Spend per calendar month for the 4.7%/9.7% bonus tiers"
+  counts: "retail transactions in local and foreign currencies posted in the month, principal + supplementary; excludes Table 1 MCCs, Table 2 merchants, IPP/MP3, fees"
+
+# Rates are total (0.3% base + bonus, per T&C tables). Each capped category
+# carries its own Daily$20 per calendar month cap.
+bonus_categories:
+  - name: simplygo
+    rate: 0.10
+    bonus_rate: 0.097
+    cap: 20
+    mccs: [4111]
+    condition: "SimplyGo bus/train rides; top-ups excluded"
+  - name: online_food_delivery
+    rate: 0.10
+    bonus_rate: 0.097
+    cap: 20
+    merchants: [Foodpanda, GrabFood]
+    condition: "Foodpanda and GrabFood only"
+  - name: offline_dining
+    rate: 0.05
+    bonus_rate: 0.047
+    cap: 20
+    mccs: [5811, 5812, 5813]
+    condition: "dine-in MCC 5811-5813; fast food 5814 only via Foodpanda/GrabFood"
+  - name: sheng_siong
+    rate: 0.05
+    bonus_rate: 0.047
+    cap: 20
+    merchants: ["Sheng Siong"]
+  - name: popular
+    rate: 0.05
+    bonus_rate: 0.047
+    cap: 20
+    merchants: [Popular]
+  - name: online_shopping
+    rate: 0.05
+    bonus_rate: 0.047
+    cap: 20
+    merchants: [Amazon, Lazada, Shopee, RedMart, Taobao, TikTok]
+  - name: spc
+    rate: 0.06
+    bonus_rate: 0.057
+    merchants: [SPC]
+    note: "no minimum spend, no cap (T&C Fuel table)"
+  - name: pet_lovers_centre
+    rate: 0.03
+    bonus_rate: 0.027
+    merchants: ["Pet Lovers"]
+    note: "min S$15 spend on regular-priced items; no cap (T&C)"
+
+# Table 1 MCCs and Table 2 merchant terms.
+exclusions:
+  mccs: [4784, 4829, 4900, 5047, 5199, 5960, 5993, 6010, 6011, 6012, 6050, 6051,
+         6211, 6300, 6381, 6399, 6513, 6529, 6530, 6534, 6540, 7349, 7511, 7523,
+         7995, 8062, 8211, 8220, 8241, 8244, 8249, 8299, 8398, 8651, 8661, 8699,
+         8999, 9211, 9222, 9223, 9311, 9399, 9402, 9405]
+  merchants: [AMAZE, AXS, BAGUS, CANTINE, EZLINK, "EZ-LINK", RAZERPAY, SAM,
+              SEDAP, SGEBIZ, "SINGTEL DASH", "SHOPEEPAY", SMOOVEPAY, "TRANSIT 3",
+              YOUTRIP]
+
+# ponytail: the evaluator gates every bonus category on the S$800 minimum; the
+# T&C lets Sheng Siong 5%, SPC 6% and Pet Lovers 3% pay without it, so those
+# three are understated in a month below S$800. In-store MYR dining (5%) and
+# other MYR spend (10%) need the transaction currency: not modelled.
+annual_fee:
+  principal: 196.20
+  supplementary: 98.10
+  waived_first_years: 1
+  clause: "product page"
+fx_fee: 0.0325

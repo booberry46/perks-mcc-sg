@@ -23,7 +23,7 @@ totals. It never guesses.
 - Spend broken down by category, with the MCC shown.
 - An Unconfirmed list where you can enter the MCC from your banking app.
 
-Works with statements from Trust, OCBC, Citi and UOB. 25 cards are modelled
+Works with statements from Trust, OCBC, Citi and UOB. 36 cards are modelled
 today, from OCBC 365 to the miles cards in `data/cards/`. The winner is the
 best among those cards, so read it as a comparison of the cards we know, not
 as financial advice.

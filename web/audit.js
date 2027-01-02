@@ -72,7 +72,7 @@ export function cardIndex(card) {
     for (const c of e.mccs || []) if (!byMcc.has(c)) byMcc.set(c, e);
     if ((e.merchants || []).length) merchantEntries.push(e);
   }
-  ix = { excluded, byMcc, merchantEntries };
+  ix = { excluded, byMcc, merchantEntries, baseMccs: new Set(card.base_mccs || []) };
   INDEX.set(card, ix);
   return ix;
 }
@@ -139,7 +139,7 @@ export function buildProfile(statements, ledger, parseStatement) {
 }
 
 function emptyMonth() {
-  return { spend: 0, cat: new Map(), base: 0, excluded: 0, unconfirmed: 0 };
+  return { spend: 0, cat: new Map(), base: 0, other: 0, excluded: 0, unconfirmed: 0 };
 }
 
 // Relationship-status rate for cards that carry status_rates (SC Beyond):
@@ -174,6 +174,10 @@ export function evaluateCard(card, rows, opts = {}) {
     if (entry) {
       m.cat.set(entry, (m.cat.get(entry) || 0) + row.amount);
       byCategory[entry.category] = (byCategory[entry.category] || 0) + row.amount;
+    } else if (card.kind === "points" && ix.baseMccs.size && !ix.baseMccs.has(row.mcc)) {
+      // Points cards whose base rate only covers listed MCCs (Maybank Horizon).
+      m.other += row.amount;
+      byCategory.other = (byCategory.other || 0) + row.amount;
     } else {
       m.base += row.amount;
       byCategory.base += row.amount;
@@ -183,36 +187,93 @@ export function evaluateCard(card, rows, opts = {}) {
     totals.eligible += row.amount;
   }
 
+  const mkList = [...months.keys()].sort();
+  const bucketKey = (mk) => {
+    if (card.cap_period === "quarter") return `${mk.slice(0, 4)}-Q${Math.floor((Number(mk.slice(5, 7)) - 1) / 3) + 1}`;
+    if (card.cap_period === "period") return "all";
+    return mk;
+  };
+  const tierOf = (m) => {
+    const retail = [...m.cat.values()].reduce((a, b) => a + b, 0) + m.base;
+    const i = card.tiers.findIndex((t) => retail >= t.min_retail);
+    return i < 0 ? card.tiers.length - 1 : i;
+  };
+  // tier_period quarter (UOB One): the quarter's tier is the lowest month tier.
+  const qTier = new Map();
+  if (card.tiers && card.tier_period === "quarter") {
+    for (const mk of mkList) {
+      const q = bucketKey(mk);
+      qTier.set(q, Math.max(qTier.get(q) ?? 0, tierOf(months.get(mk))));
+    }
+  }
+  // Cashback: uncapped bonus per month, then each cap bucket (month / quarter /
+  // whole profile) is capped once. Per-entry cap is monthly (or a tier list).
+  const buckets = new Map();
+  const monthRaw = new Map();
+  const paidQ = new Set();
+  if (card.kind === "cashback") {
+    for (const mk of mkList) {
+      const m = months.get(mk);
+      const catSpend = [...m.cat.values()].reduce((a, b) => a + b, 0);
+      const eligible = catSpend + m.base;
+      const tiered = !!card.tiers;
+      if (!tiered && card.min_spend && eligible < card.min_spend) {
+        monthRaw.set(mk, { base: eligible * card.base_rate, uncapped: 0, bucket: null, raw: 0, flat: 0 });
+        continue;
+      }
+      const idx = tiered ? (card.tier_period === "quarter" ? qTier.get(bucketKey(mk)) : tierOf(m)) : null;
+      const tier = tiered ? card.tiers[idx] : null;
+      const fallback = tier ? tier.other_rate : card.base_rate;
+      // base_on_all: the base rate accrues on every eligible row (DBS Chromo,
+      // POSB Everyday, Citi SMRT, Citi Cash Back, CIMB Visa Signature) and the
+      // bonus entries carry only the extra rate.
+      const baseOnAll = !!card.base_on_all;
+      let base = baseOnAll ? eligible * fallback : m.base * fallback;
+      let capped = 0, uncapped = 0;
+      const ranked = [...m.cat].sort((a, b) => b[1] - a[1]);
+      const keep = card.top_categories || card.choice_categories || ranked.length;
+      const chosen = new Set(ranked.slice(0, keep).map(([e]) => e));
+      for (const [e, s] of m.cat) {
+        if (!chosen.has(e)) { if (!baseOnAll) base += s * fallback; continue; }
+        const rate = tiered
+          ? ((Array.isArray(e.tier_rates) ? e.tier_rates[idx] : e.rate ?? tier.eligible_rate) ?? 0)
+          : (baseOnAll ? (e.bonus_rate ?? e.rate ?? 0) : (e.rate ?? 0));
+        let v = s * rate;
+        const cap = Array.isArray(e.cap) ? e.cap[idx] : e.cap;
+        if (cap != null) v = Math.min(v, cap);
+        if (e.outside_cap) uncapped += v; else capped += v;
+      }
+      const bKey = bucketKey(mk);
+      const b = buckets.get(bKey) || { capped: 0 };
+      b.capped += capped;
+      buckets.set(bKey, b);
+      // quarter flat (UOB One) is paid once per calendar quarter on its first month
+      const qk = `${mk.slice(0, 4)}-Q${Math.floor((Number(mk.slice(5, 7)) - 1) / 3) + 1}`;
+      let flat = 0;
+      if (tier && tier.quarterly_flat && !paidQ.has(qk)) { paidQ.add(qk); flat = tier.quarterly_flat; }
+      monthRaw.set(mk, { base, uncapped, bucket: bKey, raw: capped, flat });
+    }
+  }
+  const capFactor = new Map();
+  for (const [k, b] of buckets) {
+    capFactor.set(k, card.bonus_cap != null && b.capped > card.bonus_cap ? card.bonus_cap / b.capped : 1);
+  }
+
   const monthOut = [];
-  for (const mk of [...months.keys()].sort()) {
+  for (const mk of mkList) {
     const m = months.get(mk);
     let cash = 0, points = 0;
     const catSpend = [...m.cat.values()].reduce((a, b) => a + b, 0);
-    if (card.tiers) {
-      const retail = catSpend + m.base;
-      const tier = card.tiers.find((t) => retail >= t.min_retail) || card.tiers[card.tiers.length - 1];
-      cash = catSpend * tier.eligible_rate + m.base * tier.other_rate;
-    } else if (card.kind === "cashback") {
-      const eligible = catSpend + m.base;
-      const met = !card.min_spend || eligible >= card.min_spend;
-      if (met) {
-        let capped = 0, uncapped = 0;
-        for (const [e, s] of m.cat) {
-          if (e.outside_cap) uncapped += s * e.rate;
-          else capped += s * e.rate;
-        }
-        if (card.bonus_cap != null) capped = Math.min(capped, card.bonus_cap);
-        cash = capped + uncapped + m.base * card.base_rate;
-      } else {
-        cash = eligible * card.base_rate;
-      }
+    if (card.kind === "cashback") {
+      const c = monthRaw.get(mk);
+      cash = c.base + c.uncapped + c.raw * (c.bucket ? capFactor.get(c.bucket) : 1) + c.flat;
     } else {
       let bonusSpend = catSpend;
       if (card.rounding === "month_floor") bonusSpend = Math.floor(bonusSpend);
       let extra = 0;
       for (const [e, s] of m.cat) extra += (e.extra_points || 0) * s;
       if (card.bonus_cap != null) extra = Math.min(extra, card.bonus_cap);
-      points = basePoints * (bonusSpend + m.base) + extra;
+      points = basePoints * (bonusSpend + m.base) + (card.other_base_points ?? basePoints) * m.other + extra;
     }
     const miles = card.kind === "points" ? points / card.points_per_mile : 0;
     const altMiles = card.kind === "points" && card.alt ? points / card.alt.points_per_mile : 0;
@@ -251,16 +312,18 @@ export function bestByMcc(profile, cards, opts = {}) {
       let label, value;
       if (card.tiers) {
         const t = card.tiers[0];
-        const rate = entry ? t.eligible_rate : t.other_rate;
-        label = `${(rate * 100).toFixed(rate * 100 % 1 ? 1 : 0)}% cashback`;
+        const rate = entry ? (entry.rate ?? t.eligible_rate) : t.other_rate;
+        label = `${+(rate * 100).toFixed(2)}% cashback`;
         value = rate;
       } else if (card.kind === "cashback") {
         const rate = entry ? entry.rate : card.base_rate;
         if (!rate) continue;
-        label = `${(rate * 100).toFixed(rate * 100 % 1 ? 2 : 0).replace(/\.?0+$/, "")}% cashback`;
+        label = `${+(rate * 100).toFixed(2)}% cashback`;
         value = rate;
       } else {
-        const pts = (statusLocal(card, opts.status) ?? card.base_points) + (entry ? entry.extra_points : 0);
+        const basePts = (card.kind === "points" && !entry && ix.baseMccs.size && !ix.baseMccs.has(mcc))
+          ? card.other_base_points : (statusLocal(card, opts.status) ?? card.base_points);
+        const pts = basePts + (entry ? entry.extra_points : 0);
         if (!pts) continue;
         const mpd = pts / card.points_per_mile;
         label = `${mpd.toFixed(2)} mi/S$`;

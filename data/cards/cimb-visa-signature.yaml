@@ -1,0 +1,73 @@
+# CIMB Visa Signature — cashback rules.
+# Extracted 2027-01-02 from the T&C (13 August 2019) under
+# data/sources/cimb/visa-signature/. Every rule names its clause.
+card: cimb-visa-signature
+issuer: CIMB
+name: CIMB Visa Signature
+source:
+  tnc_url: https://www.cimb.com.sg/content/dam/cimbsg/personal/document/tnc/cards/credit-card/conventional/visa-signature.pdf
+  tnc_version: 13 August 2019
+  product_url: https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards/cimb-visa-signature.html
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/cimb/visa-signature/cimb-visa-signature-tnc.pdf
+
+period: statement_month
+
+# cl. 1.1/1.2: 0.2% base on all retail spend, no cap.
+base_rate: 0.002
+base_on_all: true                  # base rate accrues on every eligible row; bonus_rate is the extra
+cap:
+  amount: 100
+  period: statement_month          # cl. 2.5: 10% component capped S$100 per statement month per Principal Cardmember
+min_spend:
+  amount: 800
+  period: statement_month          # cl. 2.3: S$800 posted within the same statement month
+  counts: "transactions posted in the statement month; i.Pay Plan instalments excluded (cl. 2.5); cl. 2.6 excludes cl. 4.1 transactions, SAM, CardUp, iPaymy, Mileslife, SmoovPay, YouTrip, e-wallet top-ups, brokerages, crypto"
+
+# cl. 2.2: five categories, each capped at S$20 per statement month (cl. 2.5).
+# The T&C names merchant types, not MCCs (cl. 3.6: category assignment is the
+# merchant/acquirer's Visa classification), except Online Shopping (cl. 3.2 MCCs
+# with POS entry mode 01). The MCC lists below are the standard ISO mapping of
+# those merchant types (as used in scripts/market_compare.py) — the one non-issuer
+# source in this file; treat a posted-MCC miss as possible until confirmed.
+bonus_categories:
+  - name: beauty_wellness
+    rate: 0.10
+    bonus_rate: 0.098
+    cap: 20
+    mccs: [5912, 7297, 7298, 7230, 7231, 5977]
+    note: "cl. 2.2: personal care, pharmacies, cosmetic stores (excl. department stores), hairdressers, massage parlours, health and beauty spas"
+  - name: online_shopping
+    rate: 0.10
+    bonus_rate: 0.098
+    cap: 20
+    mccs: [5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5699, 5732, 5311]
+    merchants: [Alibaba, Amazon, Apple, Daigou, Ezbuy, Razor, Shopee]
+    condition: "online only (POS entry mode 01) or named sites"
+    note: "cl. 3.2; excludes movies, F&B, travel, airlines, government, brokerages, insurance, tuition, online gambling"
+  - name: grocery
+    rate: 0.10
+    bonus_rate: 0.098
+    cap: 20
+    mccs: [5411]
+    note: "cl. 2.2: local and overseas supermarkets, all online grocery"
+  - name: pets
+    rate: 0.10
+    bonus_rate: 0.098
+    cap: 20
+    mccs: [5995, 742]
+    note: "cl. 2.2: pet shops and veterinary services"
+  - name: cruise
+    rate: 0.10
+    bonus_rate: 0.098
+    cap: 20
+    mccs: [4411]
+
+# cl. 4.1: no cashback (and no MCC list published; study mapping of the named types).
+exclusions:
+  mccs: [4900, 6300, 9399, 8398]
+  merchants: [AXS, SAM, CardUp, IPAYMY, SMOOVE PAY, YOUTRIP, GRABPAY, "SINGTEL DASH"]
+
+annual_fee: 0   # no annual fee for life (product page)
+fx_fee: 0.03    # CIMB Fees & Charges page: 1% Visa + 2% CIMB admin on foreign currency

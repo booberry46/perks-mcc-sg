@@ -1,0 +1,86 @@
+# UOB One Credit Card — cashback rules.
+# Extracted 2027-01-02 from the T&C (22 September 2025, ver 2.1) under
+# data/sources/uob/one-card/ and the study studies/market-2026-12/uob.md.
+card: uob-one
+issuer: UOB
+name: UOB One Card
+source:
+  tnc_url: https://www.uob.com.sg/assets/pdfs/one_card_full_tnc.pdf
+  tnc_version: 22 September 2025 (ver 2.1)
+  product_url: https://www.uob.com.sg/personal/cards/cashback/one-card.page
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/uob/one-card/one_card_full_tnc.pdf
+
+period: statement_month
+
+# cl. 3.1: Quarterly Cashback is a flat S$60 / S$100 / S$200 per Quarter
+# (3 consecutive statement months, each month at the tier with >= 10 Card
+# Transactions). The evaluator takes the quarter's tier from its lowest month.
+# cl. 4.1 additional cashback by tier on Grocery MCC 5411 and named merchants;
+# cl. 2/3.6: 0.03% base cashback only in a year with no Quarterly Cashback.
+tiers:
+  - when_retail_posted_at_least: 2000
+    eligible_rate: 0
+    other_rate: 0
+    quarterly_flat: 200
+  - when_retail_posted_at_least: 1000
+    eligible_rate: 0
+    other_rate: 0
+    quarterly_flat: 100
+  - when_retail_posted_at_least: 600
+    eligible_rate: 0
+    other_rate: 0
+    quarterly_flat: 60
+  - when_retail_posted_at_least: 0
+    eligible_rate: 0.0003
+    other_rate: 0.0003
+tier_period: quarter
+condition: "S$2,000/mo for the top tier; S$600/mo in all 3 months of the quarter and 10 txns/mo"
+cap:
+  amount: 120
+  period: statement_month          # cl. 4.3: additional cashback capped S$120 per Statement Month
+min_spend:
+  amount: 600
+  period: statement_month
+  clause: "cl. 3.1: S$600 (Tier 1) / S$1,000 (Tier 2) / S$2,000 (Tier 3) per statement month, each of the 3 months of the Quarter, and >= 10 Card Transactions"
+  counts: "Card Transactions = posted transactions excluding cl. 6.1 Exclusions"
+
+# cl. 4.1 table. rate = lookup headline (top-tier additional cashback + the
+# ~3.33% quarterly-flat share; groceries headline "up to 8%" from product page).
+# tier_rates = [>=2000, >=1000, >=600, <600] aligned to tiers above.
+eligible_categories:
+  - name: groceries
+    rate: 0.08
+    tier_rates: [0.0467, 0.0267, 0, 0.0003]
+    mccs: [5411]
+    note: "cl. 4.1: Grocery Stores/Supermarket MCC 5411 (w.e.f. 1 Jul 2025) NIL / 2.67% / 4.67% by tier"
+  - name: selected_merchants
+    rate: 0.0667
+    tier_rates: [0.0667, 0.05, 0.05, 0.0003]
+    merchants: [Grab, McDonald, "McDonald's", McDonalds, HanBaoBao, Shopee, SimplyGo]
+    condition: "Grab, McDonald's, Shopee and SimplyGo only"
+  - name: singapore_power
+    rate: 0.01
+    tier_rates: [0.01, 0.01, 0.01, 0.0003]
+    merchants: ["SP DIGITAL", "SP SERVICES", "SINGAPORE POWER", "SP GROUP"]
+
+# cl. 6.1 excluded MCCs.
+exclusions:
+  mccs: [4829, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6211, 6300, 6513, 6529,
+         6530, 6534, 6540, 7349, 7511, 7523, 7995, 8062, 8211, 8220, 8241, 8244,
+         8249, 8299, 8398, 8661, 8651, 8699, 8999, 9211, 9222, 9223, 9311, 9399,
+         9402, 9405]
+  merchants: ["AXS", "AMAZE", "CITYINDEX", "EZ LINK", "EZ-LINK", EZLINK, EZLINKS,
+              "FLASHPAY", "NETSFLASHPAY", "MONEYBOOKERS", OANDA, PLUS500,
+              "BIZCONSULTA", "CAPITALROYA", "OANDAASIAPA", "SAXO", "SKRILL",
+              "TRANSIT", "IGMARKETS", "MYEZLINK", "IPAYMY", "RWS-LEVY",
+              "SMOOVE PAY", "SINGPOST-SAM", "CARDUP", "RAZERPAY", "NORWDS"]
+
+# ponytail: the evaluator counts transactions per month only by spend and does
+# not check the >= 10 Card Transactions condition; the 0.03% base is modelled
+# per non-qualifying month rather than once a year (cl. 2 / 3.6).
+annual_fee:
+  principal: 196.20
+  supplementary: [0, 98.10]
+  clause: "product page Fees; first year waived"

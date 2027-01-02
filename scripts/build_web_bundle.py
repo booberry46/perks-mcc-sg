@@ -121,8 +121,9 @@ def expand_mccs(items) -> list[str]:
 
 
 def norm_bonus(category, value_key, value, mccs=(), merchants=(), valid_until=None,
-               outside_cap=False, condition=None) -> dict:
-    return {
+               outside_cap=False, condition=None, cap=None, tier_rates=None,
+               bonus_rate=None) -> dict:
+    out = {
         "category": category,
         "rate": value if value_key == "rate" else None,
         "extra_points": value if value_key == "extra_points" else None,
@@ -132,6 +133,13 @@ def norm_bonus(category, value_key, value, mccs=(), merchants=(), valid_until=No
         "outside_cap": outside_cap,
         "condition": condition,
     }
+    if cap is not None:
+        out["cap"] = [float(x) if x is not None else None for x in cap] if isinstance(cap, list) else float(cap)
+    if tier_rates is not None:
+        out["tier_rates"] = [float(x) for x in tier_rates]
+    if bonus_rate is not None:
+        out["bonus_rate"] = float(bonus_rate)
+    return out
 
 
 def norm_exclusions(card: dict) -> dict:
@@ -171,21 +179,39 @@ def norm_card(card: dict) -> dict:
     }
     if card.get("condition"):
         out["condition"] = str(card["condition"])
+    for key in ("cap_period", "tier_period"):
+        if card.get(key):
+            out[key] = str(card[key])
+    for key in ("top_categories", "choice_categories"):
+        if card.get(key):
+            out[key] = int(card[key])
+    if card.get("base_on_all"):
+        out["base_on_all"] = True
 
     if card.get("tiers"):
-        # CIMB World: cashback tiers over retail posted; eligible categories earn the tier rate.
+        # Tiered cashback (CIMB World, Maybank F&F, UOB One): eligible categories earn the tier rate.
         out["base_rate"] = None
+        tiers_cap = as_dict(card.get("cap"))
+        out["bonus_cap"] = float(tiers_cap["amount"]) if tiers_cap.get("amount") else None
+        tiers_cap_period = str(tiers_cap.get("period", "month")).lower()
+        if "quarter" in tiers_cap_period:
+            out["cap_period"] = "quarter"
+        elif "12" in tiers_cap_period or "year" in tiers_cap_period:
+            out["cap_period"] = "period"
         out["tiers"] = [
             {
                 "min_retail": float(t["when_retail_posted_at_least"]),
-                "eligible_rate": float(t["eligible_rate"]),
-                "other_rate": float(t["other_rate"]),
+                "eligible_rate": float(t.get("eligible_rate", 0) or 0),
+                "other_rate": float(t.get("other_rate", 0) or 0),
+                **({"quarterly_flat": float(t["quarterly_flat"])} if t.get("quarterly_flat") is not None else {}),
             }
             for t in sorted(card["tiers"], key=lambda t: -float(t["when_retail_posted_at_least"]))
         ]
         for cat in card.get("eligible_categories") or []:
-            out["bonus"].append(norm_bonus(cat["name"], "rate", None, cat.get("mccs"),
-                                           cat.get("merchants")))
+            out["bonus"].append(norm_bonus(cat["name"], "rate", cat.get("rate") and float(cat["rate"]),
+                                           cat.get("mccs"), cat.get("merchants"),
+                                           condition=cat.get("condition"), cap=cat.get("cap"),
+                                           tier_rates=cat.get("tier_rates")))
         return out
 
     if card.get("kind") == "points":
@@ -206,7 +232,7 @@ def norm_card(card: dict) -> dict:
                 "alt": {"label": "Asia Miles", "points_per_mile": 2.5} if per_mile == 3.0 else None,
                 "rounding": "month_floor" if "per calendar month" in str(earn.get("rounding", "")) else "txn_floor",
             })
-            cap = card.get("cap") or {}
+            cap = as_dict(card.get("cap"))
             for key in ("bonus_points_per_calendar_month", "bonus_points_per_statement_month"):
                 if key in cap:
                     out["bonus_cap"] = float(cap[key])
@@ -236,6 +262,10 @@ def norm_card(card: dict) -> dict:
             for key in ("bonus_miles_per_calendar_month", "bonus_miles_per_statement_month"):
                 if key in cap:
                     out["bonus_cap"] = float(cap[key])
+            if earn.get("local_mccs"):
+                # Base rate only on listed MCCs (Maybank Horizon Local Spend); others earn other_miles.
+                out["base_mccs"] = expand_mccs(earn["local_mccs"])
+                out["other_base_points"] = float(earn.get("other_miles_per_dollar", base))
             if earn.get("status_rates"):
                 out["status_rates"] = [{
                     "id": str(t["id"]),
@@ -252,13 +282,22 @@ def norm_card(card: dict) -> dict:
                         condition=cat.get("condition") or cat.get("note")))
         return out
 
-    # Cashback card in the bonus_categories shape (OCBC 365).
-    cap = card.get("cap") or {}
+    # Cashback card in the bonus_categories shape (OCBC 365 and the other cashback cards).
+    # cat.rate is the lookup headline rate; cat.tier_rates (when present) are the
+    # per-tier rates the evaluator scores, aligned to the card's tiers (high to low).
+    cap = as_dict(card.get("cap"))
     out["bonus_cap"] = float(cap["amount"]) if cap.get("amount") else None
+    cap_period = str(cap.get("period", "month")).lower()
+    if "quarter" in cap_period:
+        out["cap_period"] = "quarter"
+    elif "12" in cap_period or "year" in cap_period:
+        out["cap_period"] = "period"
     for cat in card.get("bonus_categories") or []:
         out["bonus"].append(norm_bonus(
             cat["name"], "rate", float(cat["rate"]), cat.get("mccs"),
-            cat.get("merchants"), cat.get("valid_until")))
+            cat.get("merchants"), cat.get("valid_until"),
+            condition=cat.get("condition"), cap=cat.get("cap"),
+            tier_rates=cat.get("tier_rates"), bonus_rate=cat.get("bonus_rate")))
     ad = card.get("ad_platform") or {}
     if ad.get("merchants"):
         out["bonus"].append(norm_bonus(

@@ -1,0 +1,76 @@
+# UOB Preferred Visa Card — UOB UNI$ rules (formerly UOB Preferred Platinum Visa).
+# Extracted 2027-01-02 from the T&C (Ver 3.0, 10 March 2026) and the card FAQ
+# under data/sources/uob/. Every rule names the clause it came from.
+card: uob-preferred-visa
+issuer: UOB
+name: UOB Preferred Visa Card
+kind: points
+point_name: UOB UNI$
+source:
+  tnc_url: https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/credit-cards/rewards-cards/uob-preferred-platinum-visa-card/terms-and-conditions-for-preferred-plat-visa.pdf
+  tnc_version: Updated 10 March 2026 (Ver 3.0)
+  faq_url: https://www.uob.com.sg/assets/web-resources/personal/pdf/preferred-visa-card-faq.pdf
+  product_url: https://www.uob.com.sg/personal/cards/credit-cards/preferred-visa-card.html
+  fetched: 2026-12-27
+  snapshots:
+    - data/sources/uob/preferred-visa-card/terms-and-conditions-for-preferred-plat-visa.pdf
+    - data/sources/uob/preferred-visa-card/preferred-visa-card-faq.pdf
+
+period: calendar_month
+
+# cl. 2(e): UNI$1 per S$5 on Other Retail Transactions = 0.4 miles/S$
+# (UNI$1 = 2 miles, as on the other UOB cards). cl. 2(a): UNI$10 per S$5 =
+# 4 miles/S$ on Selected Online Transactions (online only, not recurring
+# payments; MCC table cl. 1(ix)). cl. 2(c): UNI$10 per S$5 on Mobile
+# Contactless Transactions (Apple/Google/Samsung Pay in store, cl. 1(vi));
+# channel is not in the ledger, so only the MCC list is scored.
+earn:
+  local_miles_per_dollar: 0.4
+  overseas_miles_per_dollar: 0.4
+  categories:
+    - name: selected_online_retail
+      clause: "cl. 1(ix) MCC table + cl. 2(a)"
+      mccs: [4816, 5262, 5306, 5309, 5310, 5311, 5331, 5399, 5611, 5621, 5631, 5641,
+             5651, 5661, 5691, 5699, "5732-5735", 5912, 5942, "5944-5949",
+             "5964-5969", 5970, 5992, 5999]
+      miles_per_dollar: 4.0
+      condition: "online only (or mobile contactless in store); cap S$600/mo per category"
+    - name: selected_online_supermarkets_dining
+      clause: "cl. 1(ix) MCC table + cl. 2(a)"
+      mccs: [5811, 5812, 5814, 5333, 5411, 5441, 5462, 5499, 8012, 9751]
+      miles_per_dollar: 4.0
+      condition: "online only (or mobile contactless in store); cap S$600/mo per category"
+    - name: selected_online_entertainment
+      clause: "cl. 1(ix) MCC table + cl. 2(a)"
+      mccs: [7278, 7832, 7841, 7922, 7991, 7996, "7998-7999"]
+      miles_per_dollar: 4.0
+      condition: "online only (or mobile contactless in store); cap S$600/mo per category"
+  rounding: "cl. 2: UNI$ awarded per S$5 block"
+
+# cl. 3(c)(i)/(ii): bonus UNI$9 per S$5 is capped at UNI$1,080 per calendar
+# month for Selected Online and separately for Mobile Contactless (each =
+# S$600 spend at 10X). The evaluator applies one shared monthly cap
+# (S$600 x 3.6 bonus miles = 2,160 bonus miles).
+cap:
+  bonus_miles_per_calendar_month: 2160
+  online_bonus_uni_per_calendar_month: 1080
+  contactless_bonus_uni_per_calendar_month: 1080
+
+# cl. 2(f)(vii): MCCs earning no UNI$ (utilities 4900, quasi-cash, ...).
+exclusions:
+  mccs: [4829, 4900, 5199, 5960, 5965, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         6529, 6530, 6534, 6540, 7349, 7511, 7523, 7995, 8062, 8211, 8220, 8241,
+         8244, 8249, 8299, 8398, 8661, 8651, 8699, 8999, 9211, 9222, 9223, 9311,
+         9402, 9405, 9399]
+  # cl. 2(f)(iv)/(vi): SPC and Shell stations; listed transaction descriptions.
+  merchants: [AXS, AMAZE, "EZ LINK", "EZ-LINK", EZLINK, FLASHPAY, TRANSIT, IPAYMY,
+              "RWS-LEVY", "SMOOVE PAY", "SINGPOST-SAM", RAZERPAY, NORWDS,
+              MONEYBOOKERS, OANDA, SAXO, SKRILL, SKYFX, IGMARKETS, "BANC DE BINARY",
+              BANCDEBINARY, "NETS VCASHCARD", BIZCONSULTA, CAPITALROYA, OANDAASIAPA,
+              SPC, SHELL]
+
+redemption:
+  miles_per_uni_dollar: 2.0
+
+annual_fee:
+  note: "FAQ 2026-12-27: annual fee unchanged by the 10 March 2026 rename; fee amount not in the snapshot"

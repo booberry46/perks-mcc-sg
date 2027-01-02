@@ -1,0 +1,75 @@
+# Citi SMRT Card — SMRT$ cash rebate rules.
+# Extracted 2027-01-02 from the Citi SMRT$ Rewards Program T&C (updated Nov 2024,
+# eff. 16 Dec 2024) under data/sources/citi/smrt-rewards-program/ and the
+# exclusion list (eff. 16 Dec 2024). SMRT$1 = S$1.
+card: citi-smrt
+issuer: Citibank Singapore
+name: Citi SMRT Card
+source:
+  tnc_url: https://www.citibank.com.sg/credit-cards/rewards/citi-smrt-card/pdf/citi-smrt-rewards-program-tnc.pdf
+  tnc_version: Updated November 2024 (effective 16 December 2024)
+  product_url: https://www.citibank.com.sg/credit-cards/rewards/citi-smrt-card
+  fetched: 2026-12-26
+  snapshots:
+    - data/sources/citi/smrt-rewards-program/citi-smrt-rewards-program.pdf
+    - data/sources/citi/smrt-information-sheet/information-sheet.pdf
+    - data/sources/citi/rewards-exclusion-list/rewards-exclusion-list.pdf
+
+period: statement_month
+
+# cl. 3(a): 0.3% base on Qualifying Retail Spend; cl. 3(b): 4.7% bonus on the
+# selected categories when monthly Qualifying Retail Spend is S$500 or more.
+base_rate: 0.003
+base_on_all: true                  # base rate accrues on every eligible row; bonus_rate is the extra
+cap:
+  amount: 600
+  period: 12_months                # cl. 4(c): max SMRT$600 per 12-month card period
+  note: "evaluator caps the bonus portion only; cl. 4(c) caps total SMRT$ including the base"
+min_spend:
+  amount: 500
+  period: statement_month          # cl. 3(b): monthly Qualifying Retail Spend S$500
+  counts: "Qualifying Retail Spend posted in the statement month; cl. 1(i) exclusions incl. transit-related, bill payments, government, insurance, fees"
+
+# Table A / Table B: total 5% (0.3% base + 4.7% bonus) on these categories.
+bonus_categories:
+  - name: groceries
+    rate: 0.05
+    bonus_rate: 0.047
+    mccs: [5411]
+  - name: simplygo
+    rate: 0.05
+    bonus_rate: 0.047
+    mccs: [4111]
+    condition: "SimplyGo tap-and-pay rides (BUS/MRT)"
+  - name: taxis
+    rate: 0.05
+    bonus_rate: 0.047
+    mccs: [4121]
+    condition: "taxis and private-hire rides; Grab rides charged directly only"
+  - name: online
+    rate: 0.05
+    bonus_rate: 0.047
+    mccs: []
+    merchants: [Lazada, iHerb, TikTok, Netflix, Spotify]
+    condition: "online indicator; excludes mobile wallet and travel MCCs"
+
+conditional_rates:
+  - name: qualifying_online_spend
+    rate: 0.05
+    clause: "cl. 3(b) Table B: awarded on the online indicator, not an MCC; excludes mobile wallet and travel MCCs (3000-3350, 3351-3500, 3501-3999, 4112, 4131, 4411, 4511, 4722, 4789, 5962, 7011, 7512)"
+    note: "statements do not carry the online flag; only the named merchants above are scored"
+
+# Exclusion list eff. 16 Dec 2024; transit descriptors (BUS/MRT, SIMPLYGO*,
+# TRANSIT, Transit Link) are omitted because the list's footnote exempts
+# BUS/MRT MCC 4111 on the Citi SMRT Card.
+exclusions:
+  mccs: [4829, 4900, 5199, 5960, 5993, 6012, 6050, 6051, 6211, 6300, 6513,
+         "6529-6540", 7349, 7511, 7523, 7800, 7995, 8062, "8211-8299", 8398,
+         8651, 8661, "9000-9999", 9754]
+  merchants: [AXS, "AMAZE* AXS", "BANC DE BINARY", "OANDA ASIA PAC", SAM,
+              "Saxo Cap Mkts Pte Ltd", "SPL AUTO*", "SPL ATU*", "SPL ONLINE*",
+              "SKYFX.COM", "Youtrip Singapore SG"]
+
+# ponytail: cl. 4(c)'s SMRT$600 cap runs per 12-month card period; the evaluator
+# caps the whole spend profile as one period, which is exact only for profiles
+# up to 12 months (as here).
