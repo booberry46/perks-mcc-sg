@@ -46,13 +46,21 @@ The developer view is at <https://booberry46.github.io/perks-mcc-sg/dev.html>.
 
 ## Contributing
 
+Everyone is welcome — MCCs and card rules, and the design of the page itself.
+Pick a form at [New issue](https://github.com/booberry46/perks-mcc-sg/issues/new/choose).
+
+- **Design or UX idea?** The shop lookup and statement flows are early. Open a
+  "Design idea" issue — a screenshot, sketch or one-line gripe is enough — or
+  send a PR to `web/`. Anything that makes the page clearer for a shopper
+  counts: layout, copy, colours, mobile.
+- **Found a bug?** Use the "Bug report" form. If a file failed to parse, press
+  "Report this file to GitHub" on the page instead: only the masked lines are
+  sent, not the statement.
+- **Wrong card rule?** Use the "Card rule correction" form with the bank's T&C
+  clause or the date it changed. Card rules always cite a source.
 - **Know an MCC?** On the Unconfirmed table, type the 4-digit MCC your banking
   app shows and press Record. "Send to GitHub" opens a pre-filled issue with
   your entries. Once accepted they go into the shared ledger and help everyone.
-- **Found a wrong card rule?** Card rules cite the bank's T&C. Open an issue with
-  the clause or the date it changed.
-- **File failed to parse?** Press "Report this file to GitHub". Only the masked
-  lines are included, not the statement.
 
 ## Thanks
 

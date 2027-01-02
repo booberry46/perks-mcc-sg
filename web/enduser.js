@@ -635,33 +635,30 @@ async function runLookup() {
       h("div", null, mccPill(q), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
       nm ? offerNodes(q) : h("div", { class: "muted", style: "margin-top:4px" }, "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
-    // Hits grouped by MCC: offers depend only on the code, so show them once per code.
-    const groups = new Map();
+    // One row per merchant name (our ledger first, then check-mcc.sg); identical
+    // name + MCC + source hits collapse to a ×N count.
+    const rows = new Map();
     const add = (mcc, label, src) => {
-      if (!groups.has(mcc)) groups.set(mcc, new Map());
-      const g = groups.get(mcc), k = `${label}\t${src}`;
-      g.set(k, (g.get(k) || 0) + 1);
+      const k = `${mcc}\t${label}\t${src}`;
+      rows.set(k, (rows.get(k) || 0) + 1);
     };
     for (const e of searchLedger(q, bundle.ledger)) add(e.mcc, e.merchant || e.match, "our ledger");
     for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
       add(hit.mcc, hit.store, hit.type === "online" ? "check-mcc.sg · online" : "check-mcc.sg · in-store");
     }
-    for (const [mcc, hits] of groups) {
-      const who = [...hits].map(([k, n]) => {
-        const [label, src] = k.split("\t");
-        return `${label} (${src}${n > 1 ? ` ×${n}` : ""})`;
-      }).join(" · ");
+    for (const [k, n] of rows) {
+      const [mcc, label, src] = k.split("\t");
       nodes.push(h("div", { class: "lookup-item" },
-        h("div", null, mccPill(mcc)),
-        offerNodes(mcc),
-        h("div", { class: "muted lookup-who" }, who)));
+        h("div", null, h("strong", null, label), " ", h("span", { class: "muted" }, `· ${src}${n > 1 ? ` ×${n}` : ""}`)),
+        h("div", { class: "lookup-pill" }, mccPill(mcc)),
+        offerNodes(mcc)));
     }
     if (!nodes.length) nodes.push(h("p", { class: "muted" }, "No match in our ledger or check-mcc.sg. Check the MCC in your banking app after paying, then confirm it in the unknown list once your statement is uploaded."));
   }
   if (nodes.length && (condSet.size || minMap.size)) {
     const notes = [];
-    if (condSet.size) notes.push(`* needs: ${[...condSet].join(" · ")}.`);
-    if (minMap.size) notes.push(`† minimum monthly spend: ${[...minMap].map(([n, a]) => `${n} S$${a.toLocaleString("en-SG")}`).join(", ")}.`);
+    if (condSet.size) notes.push(`* needs — ${[...condSet].join(" · ")}.`);
+    if (minMap.size) notes.push(`† min spend — ${[...minMap].map(([n, a]) => `${n} S$${a.toLocaleString("en-SG")}`).join(", ")}.`);
     notes.push("Rates are headline rates, before monthly caps; cashback compared at 1.5 c/mi.");
     nodes.push(h("div", { class: "muted lookup-notes" }, notes.map((l) => h("div", null, l))));
   }

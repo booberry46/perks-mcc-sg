@@ -1,0 +1,36 @@
+name: Bug report
+description: Something looks wrong, breaks, or gives a surprising result.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Never paste a full statement, card number, NRIC or address here — masked lines only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did and what you saw. For the lookup, the merchant name or MCC you typed.
+      placeholder: Typed "fairprice" in Check a shop / MCC and ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: false
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Tab, browser and device (e.g. Check my statement, Safari on iPhone).
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if it helps. Hide anything personal first.
+    validations:
+      required: false

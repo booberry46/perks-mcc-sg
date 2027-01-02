@@ -10,7 +10,15 @@ import { statementCredits } from "./credits.js";
 // unions conds / mins across rows and prints them once.
 export const shortCard = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
 const shortLabel = (l) => l.split(" (")[0];
-const shortCond = (c) => c.replace(/\s*\(cl\.?[^)]*\)/g, "").split(". ")[0].trim();
+const shortCond = (c) => {
+  if (/selected categor/i.test(c)) {
+    const cap = c.match(/capped at (S\$[\d,]+)\/month/);
+    return cap ? `selected category (capped ${cap[1]}/mo)` : "selected category";
+  }
+  if (/channel/i.test(c)) return "contactless/online";
+  if (/^online, SGD$|online transactions? (charged in|in) SGD/i.test(c)) return "online, SGD";
+  return c.replace(/\s*\(cl\.?[^)]*\)/g, "").split(/[.;] /)[0].trim();
+};
 export function lookupLines(offers) {
   const miles = offers.filter((o) => o.kind === "points");
   const cash = offers.find((o) => o.kind !== "points");
@@ -25,7 +33,7 @@ export function lookupLines(offers) {
   const lines = [`${shortLabel(tied[0].label)}  ${tied.map(fmt).join(" · ")}`];
   if (next) lines.push(`next ${shortLabel(next.label)}  ${fmt(next)}`);
   if (cash) lines.push(`cashback  ${fmt(cash)} ${shortLabel(cash.label).replace(" cashback", "")} (≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$)`);
-  const conds = shown.filter((o) => o.cond).map((o) => `${shortCard(o.name)} — ${shortCond(o.cond)}`);
+  const conds = shown.filter((o) => o.cond).map((o) => `${shortCard(o.name)}: ${shortCond(o.cond)}`);
   const mins = shown.filter((o) => o.minSpend).map((o) => [shortCard(o.name), o.minSpend]);
   return { lines, conds, mins };
 }

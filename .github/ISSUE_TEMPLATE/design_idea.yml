@@ -1,0 +1,35 @@
+name: Design idea
+description: Make the page clearer, simpler or better looking.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The page is a work in progress. A one-line gripe, a sketch or a screenshot all count.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What feels off
+      description: The part of the page and why it is confusing or ugly.
+      placeholder: The lookup results are a wall of text, I cannot tell the cards apart at a glance.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would be better
+      description: Your idea, or just the outcome you want. Mockups welcome.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Check a shop / MCC tab
+        - Check my statement tab
+        - Copy and wording
+        - Mobile layout
+        - Other
+    validations:
+      required: false

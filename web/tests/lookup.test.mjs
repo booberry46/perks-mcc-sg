@@ -18,9 +18,9 @@ assert.deepEqual(g5411.lines, [
   "next 3.00 mi/S$  Standard Chartered Journey*",
   "cashback  OCBC 365† 6% (≈ 4.0 mi/S$)",
 ]);
-assert.ok(g5411.conds.includes("UOB Lady's Solitaire — one of two selected categories; each capped at S$750/month"));
-assert.ok(g5411.conds.includes("UOB Lady's — one selected category per quarter"));
-assert.ok(g5411.conds.includes("Standard Chartered Journey — online, SGD"));
+assert.ok(g5411.conds.includes("UOB Lady's Solitaire: selected category (capped S$750/mo)"));
+assert.ok(g5411.conds.includes("UOB Lady's: selected category"));
+assert.ok(g5411.conds.includes("Standard Chartered Journey: online, SGD"));
 assert.deepEqual(g5411.mins, [["OCBC 365", 800]]);
 
 const g5814 = lookupLines(offers("5814"));

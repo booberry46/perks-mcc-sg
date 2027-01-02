@@ -1,0 +1,26 @@
+name: Card rule correction
+description: A card's earn rate, cap, exclusion or condition is wrong or out of date.
+labels: ["bug"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      placeholder: OCBC 365
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What the rule should be
+      description: The rate, cap, MCC or condition the card really has.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Bank T&C link or clause, and the date it took effect. A rule with no source cannot be applied.
+      placeholder: Clause 2A, T&C wef 1 Nov 2026 — https://...
+    validations:
+      required: true
