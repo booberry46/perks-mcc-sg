@@ -41,6 +41,42 @@ CONTRIBUTOR_TIERS = [
 ]
 MEDALS = ["🥇", "🥈", "🥉"]
 
+BATCH = DATA / "mcc" / "batch"
+CHECK_MCC_CHECKED = "2026-12-31"
+
+
+def _unescape(text: str) -> str:
+    return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), text)
+
+
+def load_check_mcc() -> dict:
+    """check-mcc.sg batch files -> {checked, codes: {code: name}, merchants: "store\\tmcc\\ttype\\n..."}."""
+    codes = {}
+    codes_path = BATCH / "check-mcc-mcc-codes.txt"
+    if codes_path.exists():
+        for line in codes_path.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[0].strip().isdigit():
+                codes[f"{int(parts[0]):04d}"] = parts[1].strip()
+    rows, seen = [], set()
+    merchants_path = BATCH / "check-mcc-merchants.txt"
+    if merchants_path.exists():
+        for line in merchants_path.read_text(encoding="utf-8").splitlines():
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 4 or not parts[1].strip().isdigit():
+                continue
+            row = (_unescape(parts[0]).strip(), f"{int(parts[1]):04d}", parts[3].strip())
+            if row[0] and row not in seen:
+                seen.add(row)
+                rows.append(row)
+    return {
+        "checked": CHECK_MCC_CHECKED,
+        "codes": codes,
+        "merchants": "\n".join("\t".join(r) for r in rows),
+    }
+
 
 def contributors_md(contributors: list[dict]) -> str:
     if not contributors:
@@ -281,6 +317,7 @@ def main() -> int:
         "contributor_tiers": CONTRIBUTOR_TIERS,
         "repo": github_repo(),
         "mcc_names": mcc_names,
+        "check_mcc": load_check_mcc(),
         "cards": cards,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

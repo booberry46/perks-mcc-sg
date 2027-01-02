@@ -55,6 +55,7 @@ ES modules need http (not `file://`).
 | [credits.js](credits.js) | measured rewards lines on the statement itself |
 | [report.js](report.js) | `summarise()` structured numbers + `buildReport()` plain text |
 | [extract.js](extract.js) | pdf.js text extraction; skips rotated margin text |
+| [checkmcc.js](checkmcc.js) | check-mcc.sg batch matching for unknown descriptors + MCC names |
 | [enduser.js](enduser.js) | end-user page: renders tables, records MCC contributions |
 | [data/bundle.json](data/bundle.json) | generated from `data/cards/*.yaml` + `data/mcc/` + `data/changes.yaml` |
 

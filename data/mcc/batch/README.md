@@ -10,6 +10,10 @@ the ledger still records one `match` per statement descriptor.
 | `check-mcc-codes-not-in-mcc-csv.txt` | 826 of those codes not yet in `data/mcc/mcc.csv` |
 | `check-mcc-merchants.txt` | 5,110 merchant entries from the public home page payload — `store<TAB>mcc<TAB>category<TAB>path` (`offline`/`online`) |
 
+Both files also ship in `web/data/bundle.json` as `check_mcc` (built by
+`scripts/build_web_bundle.py`), which the web app uses to suggest an MCC for
+unknown descriptors.
+
 Refresh: re-fetch `https://www.check-mcc.sg/api/mcc` and the home page HTML,
-then regenerate these files. Do not add a code or merchant to `data/mcc/` without
-a ledger entry that names its source.
+then regenerate these files and rebuild the bundle. Do not add a code or merchant
+to `data/mcc/` without a ledger entry that names its source.

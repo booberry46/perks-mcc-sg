@@ -99,7 +99,12 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
 - `data/mcc/batch/` holds the check-mcc.sg plain-text batches fetched 2026-12-31:
   921 MCC codes (826 not yet in `mcc.csv`) and 5,110 merchant entries
   (`check-mcc-merchants.txt`). Merchant-level only: a ledger entry still needs the
-  statement descriptor `match`.
+  statement descriptor `match`. `build_web_bundle.py` ships both in the bundle as
+  `check_mcc` (codes map + compact `store\tmcc\ttype` lines); the web app's
+  `checkmcc.js` matches unconfirmed descriptors against the merchant list and
+  shows a "Use" suggestion (evidence records `check-mcc.sg`), or links to
+  check-mcc.sg when there is no match. MCC descriptions fall back from
+  `mcc_names` (mcc.csv) to the check-mcc code list.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
   JSON block or an attached `contributions.json` (the end-user page prefills
   the issue while the URL is ≤ 7,000 chars; above that it downloads the file,

@@ -27,6 +27,16 @@ def test_contributors_md_medals_tiers_progress():
     assert rows[4] == "| 5 | **dan** | Mile Curious | ░░░░░░░░░░ 0% · 4 to Mile Muncher | 1 |"
 
 
+def test_check_mcc_batch_in_bundle():
+    cm = bb.load_check_mcc()
+    assert len(cm["codes"]) == 921
+    assert cm["codes"]["5814"] == "Fast Food Restaurants"
+    lines = cm["merchants"].splitlines()
+    assert len(lines) == 5110
+    assert "The Coffee Bean & Tea Leaf\t5814\toffline" in lines
+    assert not any("\\u" in l for l in lines)
+
+
 def test_sc_beyond_status_rates_in_bundle_shape():
     card = yaml.safe_load((ROOT / "data/cards/sc-beyond.yaml").read_text(encoding="utf-8"))
     out = bb.norm_card(card)

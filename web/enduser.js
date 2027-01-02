@@ -13,6 +13,7 @@ import {
 import { buildProfile, MILE_LOW, MILE_HIGH } from "./audit.js";
 import { parseStatement } from "./statements.js";
 import { summarise, fmtS$, fmtInt } from "./report.js";
+import { parseCheckMcc, findCheckMcc, mccName } from "./checkmcc.js";
 
 const $ = (id) => document.getElementById(id);
 const OFFSET_KEY = "perks.date_offset_days";
@@ -160,7 +161,7 @@ function renderContribs() {
   return n;
 }
 
-function mccForm(kind, descriptor, currentMcc, onDone) {
+function mccForm(kind, descriptor, currentMcc, bundle, merchants, onDone) {
   const mcc = h("input", { class: "mcc", type: "text", inputmode: "numeric", maxlength: "4", placeholder: "MCC", "aria-label": "MCC code (4 digits)" });
   const ev = h("input", { type: "text", value: kind === "confirm" ? "banking app" : "",
     placeholder: kind === "confirm" ? "How you know — e.g. banking app" : "Why is this wrong?", "aria-label": "Evidence" });
@@ -175,7 +176,29 @@ function mccForm(kind, descriptor, currentMcc, onDone) {
     addContribution(rec);
     onDone(rec);
   });
-  return h("div", { class: "formrow" }, mcc, ev, btn);
+  const nameLine = h("div", { class: "mcc-hint muted", hidden: true });
+  const showName = () => {
+    const nm = mccName(mcc.value.trim(), bundle);
+    nameLine.textContent = nm ? `${nm.name} · ${nm.source}` : "";
+    nameLine.hidden = !nm;
+  };
+  mcc.addEventListener("input", showName);
+  const parts = [h("div", { class: "formrow" }, mcc, ev, btn), nameLine];
+  if (kind === "confirm") {
+    const hit = findCheckMcc(descriptor, merchants);
+    if (hit) {
+      const nm = mccName(hit.mcc, bundle);
+      const where = hit.type === "online" ? "online" : "in-store";
+      const use = h("button", { class: "ghost small", type: "button" }, "Use");
+      use.addEventListener("click", () => { mcc.value = hit.mcc; ev.value = "check-mcc.sg"; showName(); });
+      parts.push(h("div", { class: "mcc-hint muted" },
+        h("span", null, `check-mcc.sg: ${hit.mcc} ${nm ? nm.name : ""} · ${where} (${hit.store}) `), use));
+    } else {
+      parts.push(h("div", { class: "mcc-hint muted" }, "Not on check-mcc.sg — ",
+        h("a", { href: "https://www.check-mcc.sg/", target: "_blank", rel: "noopener" }, "look it up there"), " or check your banking app."));
+    }
+  }
+  return h("div", null, parts);
 }
 
 function renderResults(bundle, s, rerender) {
@@ -302,7 +325,7 @@ function renderResults(bundle, s, rerender) {
   const offer = (o) => `${shortName(o.name)} ${shortLabel(o.label)}`;
   const catRows = [];
   for (const r of s.mccRows.slice(0, 15)) {
-    const name = bundle.mcc_names[r.mcc] || "";
+    const name = (mccName(r.mcc, bundle) || {}).name || "";
     const top = r.offers[0];
     const second = r.offers[1];
     const tr = h("tr", null,
@@ -320,7 +343,7 @@ function renderResults(bundle, s, rerender) {
         return;
       }
       const corr = h("tr", { class: "corr" },
-        h("td", { colspan: "6" }, mccForm("correct", `${r.mcc} ${name}`.trim(), r.mcc, () => {
+        h("td", { colspan: "6" }, mccForm("correct", `${r.mcc} ${name}`.trim(), r.mcc, bundle, null, () => {
           corr.replaceChildren(h("td", { colspan: "6", class: "muted" }, `Recorded correction for ${r.mcc} → see Your contributions.`));
         })),
       );
@@ -334,10 +357,11 @@ function renderResults(bundle, s, rerender) {
 
   // Unconfirmed
   $("unconf-sub").textContent = s.unconf.length
-    ? `${s.unconf.length} tx, ${fmtS$(s.unconfSum)} across ${s.unconfRows.length} descriptor(s). Not counted toward any card until you confirm the MCC.`
+    ? `${s.unconf.length} tx, ${fmtS$(s.unconfSum)} across ${s.unconfRows.length} descriptor(s) nobody has mapped yet — not counted toward any card. Eh, know one? Confirm it below — every entry teaches the whole ledger what that merchant is.`
     : "Nothing unconfirmed — every transaction has a known category.";
+  const cmMerchants = parseCheckMcc(bundle.check_mcc);
   const unconfRows = s.unconfRows.map((v) => {
-    const cell = h("td", null, mccForm("confirm", v.desc, null, () => {
+    const cell = h("td", null, mccForm("confirm", v.desc, null, bundle, cmMerchants, () => {
       cell.replaceChildren(h("span", { class: "pill" }, "Recorded ✓"));
     }));
     return h("tr", null,

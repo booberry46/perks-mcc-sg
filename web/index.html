@@ -102,6 +102,8 @@
   .formrow input { width:auto; flex:1 1 110px; min-width:80px; padding:6px 8px; font-size:13px; border-radius:8px; }
   .formrow input.mcc { flex:0 0 72px; min-width:64px; }
   .formrow input.bad { border-color:var(--bad); }
+  .mcc-hint { font-size:12px; margin-top:4px; }
+  .mcc-hint button.ghost { padding:2px 9px; font-size:12px; margin-left:4px; }
   .status-q { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; font-size:13px; color:var(--muted); font-weight:600; }
   .status-q select { font:inherit; font-weight:700; padding:5px 10px; border:1.5px solid var(--accent); border-radius:999px; background:var(--soft); color:var(--ink); }
   .tip { background:var(--soft); border-left:3px solid var(--accent); border-radius:10px; padding:9px 12px; }
@@ -204,14 +206,14 @@
     </section>
 
     <section class="card">
-      <h2>Unconfirmed transactions</h2>
+      <h2>Unknown MCCs — eh, know one?</h2>
       <p class="sub" id="unconf-sub"></p>
       <div class="tablewrap"><table id="unconf"></table></div>
     </section>
 
     <section class="card" id="contribcard">
       <h2>Your contributions <span id="you-tier" class="tier"></span></h2>
-      <p class="sub">Records are saved in this browser as you add them — no file needed. Sending them to the ledger opens with the public repo (one-click GitHub sign-in).</p>
+      <p class="sub">Records are saved in this browser as you add them — no file needed. Sending them to the ledger opens with the public repo (one-click GitHub sign-in). Every confirm is one entry on the leaderboard below.</p>
       <label for="handle">Your name or nickname (optional, credited if accepted)</label>
       <input id="handle" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Ah Kow or octocat" style="max-width:260px">
       <div id="contriblist" style="margin-top:10px"></div>
@@ -223,7 +225,7 @@
 
     <section class="card">
       <h2>Contributors</h2>
-      <p class="sub">Ranked by confirmed MCC ledger entries.</p>
+      <p class="sub">Ranked by confirmed MCC ledger entries — add one and climb.</p>
       <div id="contributors"></div>
     </section>
 
