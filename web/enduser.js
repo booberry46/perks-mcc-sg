@@ -667,25 +667,21 @@ async function runLookup() {
       h("div", null, mccPill(q), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
       nm ? offerNodes(q) : h("div", { class: "muted", style: "margin-top:4px" }, "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
-    // One row per merchant name + MCC + channel (our ledger first, then
-    // check-mcc.sg). The tag shows where the MCC was seen: physical terminal
-    // vs online. Provenance stays in the row tooltip.
-    const CHANNEL = { offline: "physical", in_store_terminal: "physical", online: "online", merchant_website: "online" };
+    // One row per merchant name + MCC (our ledger first, then check-mcc.sg).
+    // Provenance stays in the row tooltip; payment form is not tracked in
+    // either source (only whether the MCC was seen offline or online, which
+    // does not decide card eligibility).
     const rows = new Map();
-    const add = (mcc, label, channel, src) => {
-      const k = `${mcc}\t${label}\t${channel}`;
+    const add = (mcc, label, src) => {
+      const k = `${mcc}\t${label}`;
       if (!rows.has(k)) rows.set(k, src);
     };
-    for (const e of searchLedger(q, bundle.ledger)) {
-      add(e.mcc, e.merchant || e.match, CHANNEL[e.path] || "", "our ledger");
-    }
-    for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
-      add(hit.mcc, hit.store, CHANNEL[hit.type] || "", "check-mcc.sg");
-    }
+    for (const e of searchLedger(q, bundle.ledger)) add(e.mcc, e.merchant || e.match, "our ledger");
+    for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) add(hit.mcc, hit.store, "check-mcc.sg");
     for (const [k, src] of rows) {
-      const [mcc, label, channel] = k.split("\t");
+      const [mcc, label] = k.split("\t");
       nodes.push(h("div", { class: "lookup-item", title: `Source: ${src}` },
-        h("div", null, h("strong", null, label), channel ? h("span", { class: "muted" }, ` · ${channel}`) : null),
+        h("div", null, h("strong", null, label)),
         h("div", { class: "lookup-pill" }, mccPill(mcc)),
         offerNodes(mcc)));
     }
