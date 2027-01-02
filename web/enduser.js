@@ -660,4 +660,17 @@ $("lookup-q").addEventListener("input", () => {
   lookupTimer = setTimeout(runLookup, 150);
 });
 
+const showFlow = (mcc) => {
+  $("flow-stmt").hidden = mcc;
+  $("flow-mcc").hidden = !mcc;
+  for (const [id, on] of [["tab-stmt", !mcc], ["tab-mcc", mcc]]) {
+    $(id).classList.toggle("on", on);
+    $(id).setAttribute("aria-selected", String(on));
+  }
+  if (mcc) $("lookup-q").focus();
+};
+$("tab-stmt").addEventListener("click", () => showFlow(false));
+$("tab-mcc").addEventListener("click", () => showFlow(true));
+if (location.hash === "#check-mcc") showFlow(true);
+
 renderContribs();

@@ -104,6 +104,9 @@
   .formrow input.bad { border-color:var(--bad); }
   .mcc-hint { font-size:12px; margin-top:4px; }
   .mcc-hint button.ghost { padding:2px 9px; font-size:12px; margin-left:4px; }
+  .tabs { display:flex; gap:8px; margin:0 0 18px; flex-wrap:wrap; }
+  .tab { background:var(--card); color:var(--muted); border:1px solid var(--line); box-shadow:none; font-weight:700; padding:8px 16px; }
+  .tab.on { background:linear-gradient(135deg, var(--accent), var(--accent2)); color:var(--accent-ink); border-color:transparent; }
   .lookup-item { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
   .lookup-item .pill { margin:3px 0 2px; }
   .status-q { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; font-size:13px; color:var(--muted); font-weight:600; }
@@ -158,24 +161,23 @@
   <section class="hero">
     <p class="kicker">Boarding pass · Singapore credit cards</p>
     <h1>Which card should your spend sit on?</h1>
-    <p>Drop your statement PDFs. We read them in this tab and show the card that earns you the most miles. Nothing is uploaded.</p>
+    <p>Drop statement PDFs to see which card earns you the most miles — or check a shop's MCC before you pay. Everything runs in this tab. Nothing is uploaded.</p>
   </section>
 
+  <div class="tabs" role="tablist" aria-label="Choose a flow">
+    <button class="tab on" id="tab-stmt" role="tab" aria-selected="true" aria-controls="flow-stmt" type="button">Check my statement</button>
+    <button class="tab" id="tab-mcc" role="tab" aria-selected="false" aria-controls="flow-mcc" type="button">Check a shop / MCC</button>
+  </div>
+
+  <div id="flow-stmt" role="tabpanel" aria-labelledby="tab-stmt">
   <section class="card" id="setup">
-    <h2>1. Add statements</h2>
+    <h2>Add statements</h2>
     <p class="sub">PDF or text, one or more banks. Files stay on your device.</p>
     <div id="drop" class="drop"><svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Drop statements here, or <a id="pick">choose files</a>
       <input id="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" multiple hidden>
     </div>
     <p id="fileinfo" class="muted"></p>
     <button id="go" class="go" type="button" disabled>Show my best card</button>
-  </section>
-
-  <section class="card" id="lookup">
-    <h2>2. Check a shop before you pay</h2>
-    <p class="sub">No statement needed. Type a merchant name or 4-digit MCC — we check check-mcc.sg's merchant list and your cards' T&amp;C to say what it earns.</p>
-    <input id="lookup-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="e.g. FairPrice, HealthHub, Grab, 5814" aria-label="Merchant name or MCC code">
-    <div id="lookup-out" hidden></div>
   </section>
 
   <section id="result" class="card" hidden>
@@ -237,6 +239,17 @@
       <p class="sub">Ranked by confirmed MCC ledger entries — add one and climb.</p>
       <div id="contributors"></div>
     </section>
+
+  </div>
+  </div>
+
+  <div id="flow-mcc" role="tabpanel" aria-labelledby="tab-mcc" hidden>
+  <section class="card" id="lookup">
+    <h2>Check a shop before you pay</h2>
+    <p class="sub">No statement needed. Type a merchant name or 4-digit MCC — we check check-mcc.sg's merchant list and your cards' T&amp;C to say what it earns.</p>
+    <input id="lookup-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="e.g. FairPrice, HealthHub, Grab, 5814" aria-label="Merchant name or MCC code">
+    <div id="lookup-out" hidden></div>
+  </section>
 
   </div>
 </main>

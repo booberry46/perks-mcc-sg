@@ -6,12 +6,13 @@ the only network request is the static bundle `data/bundle.json`.
 
 Two pages share the same modules:
 
-- `index.html` (root, `/`) — **end-user page**: drop zone, shop lookup (merchant
-  name or 4-digit MCC → ledger + check-mcc.sg hits + best/next card), summary tiles,
-  miles/cashback tables, category table with "Wrong MCC?", UNCONFIRMED table
-  with per-row MCC + evidence and **Record** button, contributions list with
-  `contributions.json` download (kept in `localStorage` until Phase 3 GitHub
-  submission), contributor ranking, rules footer.
+- `index.html` (root, `/`) — **end-user page**: two tabs — "Check my statement"
+  (drop zone, summary tiles, miles/cashback tables, category table with
+  "Wrong MCC?", UNCONFIRMED table with per-row MCC + evidence and **Record**
+  button, contributions list with `contributions.json` download kept in
+  `localStorage` until Phase 3 GitHub submission, contributor ranking, rules
+  footer) and "Check a shop / MCC" (merchant name or 4-digit MCC → ledger +
+  check-mcc.sg hits + best/next card, no upload; also reachable at `#check-mcc`).
 - `dev.html` — **developer view**: sanitise report, verbatim tokenised
   preview, plain-text rewards report (kept for parity checks and debugging).
 
@@ -27,6 +28,8 @@ ES modules need http (not `file://`).
 
 ## Flow (end-user page, index.html)
 
+Tab **Check my statement**:
+
 1. Drop statement files. Name and address are not asked for: nothing is stored
    or uploaded, so only shaped values (card numbers, NRIC, email, phone) and
    dates are tokenised/shifted before analysis.
@@ -35,6 +38,9 @@ ES modules need http (not `file://`).
 3. Tables: summary tiles, best card for all spend, cashback comparison, spend
    by MCC (with "Wrong MCC?"), UNCONFIRMED (MCC + evidence + Record), your
    contributions (localStorage + download), contributor ranking.
+
+Tab **Check a shop / MCC** (no statement): type a merchant name or 4-digit
+MCC → ledger hits, check-mcc.sg hits, and the best/next card for that code.
 
 ## Flow (developer page, dev.html)
 
