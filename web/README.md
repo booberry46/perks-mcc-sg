@@ -8,8 +8,8 @@ Two pages share the same modules:
 
 - `index.html` (root, `/`) — **end-user page**: two tabs — "Check a shop / MCC"
   (default; merchant name or 4-digit MCC → one row per merchant name with its
-  MCC pill, ledger / check-mcc.sg source and the best miles cards, cashback
-  footnote, condition notes; no upload) and "Check my statement" (`#statement`; drop zone, summary
+  MCC pill, ledger / check-mcc.sg source and coloured card chips for the best
+  miles cards + next + cashback (one colour per card), condition notes; no upload) and "Check my statement" (`#statement`; drop zone, summary
   tiles, miles/cashback tables, category table with "Wrong MCC?", UNCONFIRMED
   table with per-row MCC + evidence and **Record** button, contributions list
   with `contributions.json` download kept in `localStorage` until Phase 3

@@ -12,7 +12,7 @@ import {
 } from "./sanitise.js";
 import { buildProfile, bestByMcc, MILE_LOW, MILE_HIGH } from "./audit.js";
 import { parseStatement } from "./statements.js";
-import { summarise, fmtS$, fmtInt, lookupLines } from "./report.js";
+import { summarise, fmtS$, fmtInt, lookupOffers, shortCard } from "./report.js";
 import { parseCheckMcc, findCheckMcc, mccName, searchCheckMcc, searchLedger } from "./checkmcc.js";
 
 const $ = (id) => document.getElementById(id);
@@ -604,6 +604,34 @@ $("send").addEventListener("click", () => {
 });
 $("download").addEventListener("click", downloadContribs);
 
+// Card chips: every card keeps one colour (pastel background, dark text —
+// readable in light and dark mode). A new card without a slot hashes into the palette.
+const CHIP_PALETTE = [
+  ["#fde8e6", "#9b1c17"], ["#e3edff", "#1743a0"], ["#fff1c2", "#6b4a00"], ["#dff3ec", "#0b6b57"],
+  ["#efe6ff", "#5b2ba6"], ["#ffe3ef", "#9b1b5c"], ["#e6f6d9", "#2f6a12"], ["#e2f1fb", "#0b5d7d"],
+  ["#f1e7dc", "#6b4520"], ["#eceff3", "#38414d"],
+];
+const CHIP_COLORS = {
+  "ocbc-365": 0, "uob-ladys": 1, "maybank-xl-rewards": 2, "sc-journey": 3, "uob-ladys-solitaire": 4,
+  "hsbc-revolution": 5, "cimb-world-mastercard": 6, "amex-kf": 7, "amex-kf-ascend": 8, "sc-visa-infinite": 9,
+};
+const chipColor = (id) => CHIP_PALETTE[id in CHIP_COLORS ? CHIP_COLORS[id]
+  : [...id].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7) % CHIP_PALETTE.length];
+const chipName = (n) => shortCard(n)
+  .replace("Standard Chartered", "SC")
+  .replace("American Express Singapore Airlines", "Amex")
+  .replace("KrisFlyer", "KF");
+const chipRate = (l) => {
+  const s = l.split(" (")[0];
+  return /mi\/S\$$/.test(s) ? `${parseFloat(s)} mi/S$` : s.replace(" cashback", "");
+};
+function chip(o) {
+  const [bg, fg] = chipColor(o.cardId || o.name);
+  return h("span", { class: `chip${o.kind === "points" ? "" : " chip-cash"}`, style: `--chip-bg:${bg};--chip-fg:${fg}` },
+    h("span", null, chipName(o.name)),
+    h("span", { class: "chip-rate" }, chipRate(o.label) + (o.cond ? "*" : "") + (o.minSpend ? "†" : "")));
+}
+
 // Shopping lookup: merchant name or 4-digit MCC -> check-mcc.sg + our ledger + card T&C rates.
 async function runLookup() {
   const q = $("lookup-q").value.trim();
@@ -619,10 +647,15 @@ async function runLookup() {
   const condSet = new Set(), minMap = new Map();
   const offerNodes = (mcc) => {
     const rows = bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, { status: statusChoice });
-    const { lines, conds, mins } = lookupLines(rows.length ? rows[0].offers : []);
+    const { top, next, cash, conds, mins } = lookupOffers(rows.length ? rows[0].offers : []);
     for (const c of conds) condSet.add(c);
     for (const [n, a] of mins) minMap.set(n, a);
-    return lines.map((l) => h("div", { class: "muted offers-line" }, l));
+    if (!top.length) return [h("div", { class: "muted", style: "margin-top:4px" }, "no miles card earns a bonus on this code — excluded or base rate only")];
+    const out = [h("div", { class: "chips" }, top.map(chip))];
+    if (next) out.push(h("div", { class: "chips" }, h("span", { class: "tag" }, "next"), chip(next)));
+    if (cash) out.push(h("div", { class: "chips" }, h("span", { class: "tag" }, "cashback"), chip(cash),
+      h("span", { class: "muted chip-alt" }, `≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$`)));
+    return out;
   };
   const mccPill = (mcc) => {
     const nm = mccName(mcc, bundle);

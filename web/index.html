@@ -109,7 +109,12 @@
   .tab.on { background:linear-gradient(135deg, var(--accent), var(--accent2)); color:var(--accent-ink); border-color:transparent; }
   .lookup-item { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
   .lookup-pill { margin:4px 0 4px; }
-  .offers-line { font-variant-numeric:tabular-nums; white-space:pre-wrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:5px; }
+  .chips .tag { font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); min-width:62px; }
+  .chip { display:inline-flex; align-items:baseline; gap:6px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; background:var(--chip-bg); color:var(--chip-fg); border:1px solid color-mix(in srgb, var(--chip-fg) 22%, transparent); white-space:nowrap; }
+  .chip-rate { font-weight:800; font-variant-numeric:tabular-nums; }
+  .chip-cash { border-style:dashed; }
+  .chip-alt { font-size:12px; margin-left:2px; }
   .lookup-notes { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; }
   .status-q { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; font-size:13px; color:var(--muted); font-weight:600; }
   .status-q select { font:inherit; font-weight:700; padding:5px 10px; border:1.5px solid var(--accent); border-radius:999px; background:var(--soft); color:var(--ink); }
