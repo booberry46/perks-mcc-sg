@@ -4,6 +4,27 @@ import { evaluateCard, bestByMcc, normDesc, MILE_LOW, MILE_HIGH } from "./audit.
 import { parseStatement } from "./statements.js";
 import { statementCredits } from "./credits.js";
 
+const shortCard = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
+const shortLabel = (l) => l.split(" (")[0];
+// Shop-lookup copy: miles only, ties at the top value listed together,
+// cashback cards as a footnote (bestByMcc values miles at the 1.5 c/mi end).
+export function lookupLines(offers) {
+  const fmt = (o) => `${shortCard(o.name)} ${shortLabel(o.label)}`;
+  const miles = offers.filter((o) => o.kind === "points");
+  const cash = offers.find((o) => o.kind !== "points");
+  const lines = [];
+  if (!miles.length) {
+    lines.push("no miles card earns a bonus on this code — excluded or base rate only");
+  } else {
+    const top = miles[0].valuePerDollar;
+    const tied = miles.filter((o) => Math.abs(o.valuePerDollar - top) < 1e-9);
+    const next = miles.find((o) => o.valuePerDollar < top - 1e-9);
+    lines.push(`best: ${tied.map(fmt).join(", ")}` + (next ? ` · next: ${fmt(next)}` : ""));
+  }
+  if (cash) lines.push(`cashback alt: ${fmt(cash)} (≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$ at ${(MILE_LOW * 100).toFixed(1)} c/mi)`);
+  return lines;
+}
+
 export const fmtS$ = (x) => `S$${x.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const fmtInt = (x) => Math.round(x).toLocaleString("en-SG");
 const s$ = fmtS$;

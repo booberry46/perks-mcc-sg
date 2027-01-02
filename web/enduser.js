@@ -12,7 +12,7 @@ import {
 } from "./sanitise.js";
 import { buildProfile, bestByMcc, MILE_LOW, MILE_HIGH } from "./audit.js";
 import { parseStatement } from "./statements.js";
-import { summarise, fmtS$, fmtInt } from "./report.js";
+import { summarise, fmtS$, fmtInt, lookupLines } from "./report.js";
 import { parseCheckMcc, findCheckMcc, mccName, searchCheckMcc, searchLedger } from "./checkmcc.js";
 
 const $ = (id) => document.getElementById(id);
@@ -616,14 +616,10 @@ async function runLookup() {
     return;
   }
   if ($("lookup-q").value.trim() !== q) return;
-  const shortName = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
-  const shortLabel = (l) => l.split(" (")[0];
-  const offerLine = (mcc) => {
+  const offerNode = (mcc) => {
     const rows = bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, { status: statusChoice });
-    const offers = rows.length ? rows[0].offers : [];
-    if (!offers.length) return "no card earns a bonus on this code — excluded or base rate only";
-    const top = offers[0], second = offers[1];
-    return `best: ${shortName(top.name)} ${shortLabel(top.label)}` + (second ? ` · next: ${shortName(second.name)} ${shortLabel(second.label)}` : "");
+    const lines = lookupLines(rows.length ? rows[0].offers : []);
+    return h("div", null, lines.map((l, i) => h("div", { class: "muted", style: i ? "font-size:12px" : null }, l)));
   };
   const mccPill = (mcc) => {
     const nm = mccName(mcc, bundle);
@@ -635,19 +631,19 @@ async function runLookup() {
     nodes.push(h("div", { class: "lookup-item" },
       h("div", null, h("strong", null, `MCC ${q}`), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
       h("div", null, mccPill(q)),
-      h("div", { class: "muted" }, nm ? offerLine(q) : "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
+      h("div", { class: "muted" }, nm ? offerNode(q) : "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
     for (const e of searchLedger(q, bundle.ledger)) {
       nodes.push(h("div", { class: "lookup-item" },
         h("div", null, h("strong", null, e.merchant || e.match), " ", h("span", { class: "muted" }, "· our ledger")),
         h("div", null, mccPill(e.mcc)),
-        h("div", { class: "muted" }, offerLine(e.mcc))));
+        h("div", { class: "muted" }, offerNode(e.mcc))));
     }
     for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
       nodes.push(h("div", { class: "lookup-item" },
         h("div", null, h("strong", null, hit.store), " ", h("span", { class: "muted" }, `· check-mcc.sg · ${hit.type === "online" ? "online" : "in-store"}`)),
         h("div", null, mccPill(hit.mcc)),
-        h("div", { class: "muted" }, offerLine(hit.mcc))));
+        h("div", { class: "muted" }, offerNode(hit.mcc))));
     }
     if (!nodes.length) nodes.push(h("p", { class: "muted" }, "No match in our ledger or check-mcc.sg. Check the MCC in your banking app after paying, then confirm it in the unknown list once your statement is uploaded."));
   }
