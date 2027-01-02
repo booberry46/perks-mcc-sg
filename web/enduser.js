@@ -667,16 +667,14 @@ async function runLookup() {
       h("div", null, mccPill(q), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
       nm ? offerNodes(q) : h("div", { class: "muted", style: "margin-top:4px" }, "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
-    // One row per merchant name (our ledger first, then check-mcc.sg); the tag
-    // shows where the MCC was seen: physical terminal vs online. Identical
-    // name + MCC + channel hits collapse to a ×N count. Provenance (our ledger
-    // vs check-mcc.sg) is kept in the row tooltip.
+    // One row per merchant name + MCC + channel (our ledger first, then
+    // check-mcc.sg). The tag shows where the MCC was seen: physical terminal
+    // vs online. Provenance stays in the row tooltip.
     const CHANNEL = { offline: "physical", in_store_terminal: "physical", online: "online", merchant_website: "online" };
     const rows = new Map();
     const add = (mcc, label, channel, src) => {
-      const k = `${mcc}\t${label}\t${channel}\t${src}`;
-      const cur = rows.get(k);
-      rows.set(k, cur ? { n: cur.n + 1, src: cur.src } : { n: 1, src });
+      const k = `${mcc}\t${label}\t${channel}`;
+      if (!rows.has(k)) rows.set(k, src);
     };
     for (const e of searchLedger(q, bundle.ledger)) {
       add(e.mcc, e.merchant || e.match, CHANNEL[e.path] || "", "our ledger");
@@ -684,11 +682,10 @@ async function runLookup() {
     for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
       add(hit.mcc, hit.store, CHANNEL[hit.type] || "", "check-mcc.sg");
     }
-    for (const [k, { n, src }] of rows) {
+    for (const [k, src] of rows) {
       const [mcc, label, channel] = k.split("\t");
-      const meta = [channel, n > 1 ? `×${n}` : ""].filter(Boolean).join(" · ");
       nodes.push(h("div", { class: "lookup-item", title: `Source: ${src}` },
-        h("div", null, h("strong", null, label), meta ? h("span", { class: "muted" }, ` · ${meta}`) : null),
+        h("div", null, h("strong", null, label), channel ? h("span", { class: "muted" }, ` · ${channel}`) : null),
         h("div", { class: "lookup-pill" }, mccPill(mcc)),
         offerNodes(mcc)));
     }
