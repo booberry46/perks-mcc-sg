@@ -647,11 +647,11 @@ async function runLookup() {
   const condSet = new Set(), minMap = new Map();
   const offerNodes = (mcc) => {
     const rows = bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, { status: statusChoice });
-    const { top, cash, conds, mins } = lookupOffers(rows.length ? rows[0].offers : []);
+    const { miles, cash, conds, mins } = lookupOffers(rows.length ? rows[0].offers : []);
     for (const c of conds) condSet.add(c);
     for (const [n, a] of mins) minMap.set(n, a);
-    if (!top.length) return [h("div", { class: "muted", style: "margin-top:4px" }, "no miles card earns a bonus on this code — excluded or base rate only")];
-    const out = [h("div", { class: "chips" }, top.map(chip))];
+    if (!miles.length) return [h("div", { class: "muted", style: "margin-top:4px" }, "no miles card earns a bonus on this code — excluded or base rate only")];
+    const out = [h("div", { class: "chips" }, miles.map(chip))];
     if (cash) out.push(h("div", { class: "chips" }, h("span", { class: "tag" }, "cashback"), chip(cash),
       h("span", { class: "muted chip-alt" }, `≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$`)));
     return out;

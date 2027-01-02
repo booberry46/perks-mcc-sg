@@ -4,8 +4,8 @@ import { evaluateCard, bestByMcc, normDesc, MILE_LOW, MILE_HIGH } from "./audit.
 import { parseStatement } from "./statements.js";
 import { statementCredits } from "./credits.js";
 
-// Shop-lookup copy: miles first with ties listed at their rate, cashback as a
-// footnote (bestByMcc values miles at the 1.5 c/mi end). Cards whose bonus
+// Shop-lookup copy: every miles card ranked by value, cashback only when it
+// matches the best miles card (bestByMcc values miles at the 1.5 c/mi end). Cards whose bonus
 // carries a condition (*) or a minimum spend (†) are marked; the caller
 // unions conds / mins across rows and prints them once.
 export const shortCard = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
@@ -21,20 +21,20 @@ const shortCond = (c) => {
 // Cashback is shown only when it matches or beats the best miles value
 // (e.g. OCBC 365 6% ≈ 4 mpd); anything below is hidden.
 export const CASH_MIN_SHARE = 1;
-// Structured offers for the lookup chips: top miles cards (ties together),
-// the best cashback card when comparable, and the condition / min-spend lists
-// of only the cards shown.
+// Structured offers for the lookup chips: every miles card ranked by value
+// per S$1, the best cashback card only when it matches the top miles value,
+// and the condition / min-spend lists of those cards.
 export function lookupOffers(offers) {
-  const miles = offers.filter((o) => o.kind === "points");
+  const miles = offers.filter((o) => o.kind === "points")
+    .sort((a, b) => b.valuePerDollar - a.valuePerDollar);
   const rawCash = offers.find((o) => o.kind !== "points") || null;
-  if (!miles.length) return { top: [], cash: null, conds: [], mins: [] };
+  if (!miles.length) return { miles: [], cash: null, conds: [], mins: [] };
   const top = miles[0].valuePerDollar;
-  const tied = miles.filter((o) => Math.abs(o.valuePerDollar - top) < 1e-9);
   const cash = rawCash && rawCash.valuePerDollar >= top * CASH_MIN_SHARE - 1e-9 ? rawCash : null;
-  const shown = [...tied, ...(cash ? [cash] : [])];
+  const shown = [...miles, ...(cash ? [cash] : [])];
   const conds = shown.filter((o) => o.cond).map((o) => `${shortCard(o.name)}: ${shortCond(o.cond)}`);
   const mins = shown.filter((o) => o.minSpend).map((o) => [shortCard(o.name), o.minSpend]);
-  return { top: tied, cash, conds, mins };
+  return { miles, cash, conds, mins };
 }
 
 export const fmtS$ = (x) => `S$${x.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

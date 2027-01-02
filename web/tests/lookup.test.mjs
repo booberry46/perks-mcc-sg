@@ -13,23 +13,25 @@ const bundle = JSON.parse(readFileSync(resolve(here, "../data/bundle.json"), "ut
 const offers = (mcc) => bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, {})[0].offers;
 
 const g5411 = lookupOffers(offers("5411"));
-assert.deepEqual(g5411.top.map((o) => o.name), ["UOB Lady's Solitaire Card", "UOB Lady's Card"]);
+// every miles card is listed, ranked by value per S$1
+assert.deepEqual(g5411.miles.slice(0, 3).map((o) => o.name), ["UOB Lady's Solitaire Card", "UOB Lady's Card", "Standard Chartered Journey Credit Card"]);
+assert.equal(g5411.miles.length, 22);
+assert.ok(g5411.miles.every((o, i, a) => !i || a[i - 1].valuePerDollar >= o.valuePerDollar), "ranked high to low");
+assert.ok(!g5411.miles.some((o) => o.kind !== "points"), "cashback card must not sit in the miles offers");
 assert.equal(g5411.cash.name, "OCBC 365 Credit Card");
-assert.ok(!g5411.top.some((o) => o.kind !== "points"), "cashback card must not sit in the miles offers");
 assert.ok(g5411.conds.includes("UOB Lady's Solitaire: selected category (capped S$750/mo)"));
 assert.ok(g5411.conds.includes("UOB Lady's: selected category"));
-assert.deepEqual(g5411.mins, [["OCBC 365", 800]]);
 
 const g5814 = lookupOffers(offers("5814"));
-assert.deepEqual(g5814.top.map((o) => o.name), ["Maybank XL Rewards Card", "UOB Lady's Solitaire Card", "UOB Lady's Card"]);
-assert.deepEqual(g5814.mins, [["Maybank XL Rewards", 500], ["OCBC 365", 800]]);
+assert.deepEqual(g5814.miles.slice(0, 3).map((o) => o.name), ["Maybank XL Rewards Card", "UOB Lady's Solitaire Card", "UOB Lady's Card"]);
+assert.deepEqual(g5814.mins, [["Maybank XL Rewards", 500], ["Standard Chartered Visa Infinite", 2000], ["UOB Visa Signature", 1000], ["OCBC 365", 800]]);
 
 // 1% cashback (~0.67 mi/S$) is far below 4 mpd: hidden, and off the footnotes.
 const g5399 = lookupOffers(offers("5399"));
-assert.deepEqual(g5399.top.map((o) => o.name), ["Maybank XL Rewards Card"]);
+assert.deepEqual(g5399.miles.slice(0, 2).map((o) => o.name), ["Maybank XL Rewards Card", "HSBC Revolution Credit Card"]);
 assert.equal(g5399.cash, null);
 assert.ok(!g5399.mins.some(([n]) => n === "CIMB"), "hidden cashback must not add a footnote");
 
 const noMiles = lookupOffers([{ name: "CIMB World Mastercard", kind: "cashback", label: "1% cashback", valuePerDollar: 0.01 }]);
-assert.deepEqual(noMiles, { top: [], cash: null, conds: [], mins: [] });
+assert.deepEqual(noMiles, { miles: [], cash: null, conds: [], mins: [] });
 console.log("ok lookup copy: miles ties at their rate, cashback footnote, condition marks");
