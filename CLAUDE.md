@@ -103,7 +103,10 @@ append-only. Tokens are stable across documents (`CUSTOMER_A`, `CARD_A`,
   `check_mcc` (codes map + compact `store\tmcc\ttype` lines); the web app's
   `checkmcc.js` matches unconfirmed descriptors against the merchant list and
   shows a "Use" suggestion (evidence records `check-mcc.sg`), or links to
-  check-mcc.sg when there is no match. MCC descriptions fall back from
+  check-mcc.sg when there is no match. The same list powers the end-user
+  page's "Check a shop before you pay" lookup (`searchCheckMcc` +
+  `searchLedger`, no statement needed): merchant name or 4-digit MCC shows
+  ledger/check-mcc hits and the best/next card via `bestByMcc`. MCC descriptions fall back from
   `mcc_names` (mcc.csv) to the check-mcc code list.
 - Contributions arrive as GitHub issues titled `MCC contributions (n)` with a
   JSON block or an attached `contributions.json` (the end-user page prefills

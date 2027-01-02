@@ -10,10 +10,10 @@ import {
   MIN_OFFSET_DAYS,
   MAX_OFFSET_DAYS,
 } from "./sanitise.js";
-import { buildProfile, MILE_LOW, MILE_HIGH } from "./audit.js";
+import { buildProfile, bestByMcc, MILE_LOW, MILE_HIGH } from "./audit.js";
 import { parseStatement } from "./statements.js";
 import { summarise, fmtS$, fmtInt } from "./report.js";
-import { parseCheckMcc, findCheckMcc, mccName } from "./checkmcc.js";
+import { parseCheckMcc, findCheckMcc, mccName, searchCheckMcc, searchLedger } from "./checkmcc.js";
 
 const $ = (id) => document.getElementById(id);
 const OFFSET_KEY = "perks.date_offset_days";
@@ -357,8 +357,8 @@ function renderResults(bundle, s, rerender) {
 
   // Unconfirmed
   $("unconf-sub").textContent = s.unconf.length
-    ? `${s.unconf.length} tx, ${fmtS$(s.unconfSum)} across ${s.unconfRows.length} descriptor(s) nobody has mapped yet — not counted toward any card. Eh, know one? Confirm it below — every entry teaches the whole ledger what that merchant is.`
-    : "Nothing unconfirmed — every transaction has a known category.";
+    ? `${s.unconf.length} tx, ${fmtS$(s.unconfSum)} across ${s.unconfRows.length} descriptor(s) still undefined — not counted toward any card. Got the banking app open? Confirm below lah, steady — one entry and the whole ledger knows this merchant already.`
+    : "Nothing unconfirmed — every transaction has a known category. Shiok, 200 OK.";
   const cmMerchants = parseCheckMcc(bundle.check_mcc);
   const unconfRows = s.unconfRows.map((v) => {
     const cell = h("td", null, mccForm("confirm", v.desc, null, bundle, cmMerchants, () => {
@@ -603,4 +603,61 @@ $("send").addEventListener("click", () => {
   renderContribs();
 });
 $("download").addEventListener("click", downloadContribs);
+
+// Shopping lookup: merchant name or 4-digit MCC -> check-mcc.sg + our ledger + card T&C rates.
+async function runLookup() {
+  const q = $("lookup-q").value.trim();
+  const out = $("lookup-out");
+  if (!q) { out.hidden = true; out.replaceChildren(); return; }
+  let bundle;
+  try { bundle = await loadBundle(); } catch {
+    out.hidden = false;
+    out.replaceChildren(h("p", { class: "muted" }, "Could not load card data."));
+    return;
+  }
+  if ($("lookup-q").value.trim() !== q) return;
+  const shortName = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
+  const shortLabel = (l) => l.split(" (")[0];
+  const offerLine = (mcc) => {
+    const rows = bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, { status: statusChoice });
+    const offers = rows.length ? rows[0].offers : [];
+    if (!offers.length) return "no card earns a bonus on this code — excluded or base rate only";
+    const top = offers[0], second = offers[1];
+    return `best: ${shortName(top.name)} ${shortLabel(top.label)}` + (second ? ` · next: ${shortName(second.name)} ${shortLabel(second.label)}` : "");
+  };
+  const mccPill = (mcc) => {
+    const nm = mccName(mcc, bundle);
+    return h("span", { class: "pill" }, `${mcc} ${nm ? nm.name : "unknown code"}`);
+  };
+  const nodes = [];
+  if (/^\d{4}$/.test(q)) {
+    const nm = mccName(q, bundle);
+    nodes.push(h("div", { class: "lookup-item" },
+      h("div", null, h("strong", null, `MCC ${q}`), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
+      h("div", null, mccPill(q)),
+      h("div", { class: "muted" }, nm ? offerLine(q) : "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
+  } else {
+    for (const e of searchLedger(q, bundle.ledger)) {
+      nodes.push(h("div", { class: "lookup-item" },
+        h("div", null, h("strong", null, e.merchant || e.match), " ", h("span", { class: "muted" }, "· our ledger")),
+        h("div", null, mccPill(e.mcc)),
+        h("div", { class: "muted" }, offerLine(e.mcc))));
+    }
+    for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
+      nodes.push(h("div", { class: "lookup-item" },
+        h("div", null, h("strong", null, hit.store), " ", h("span", { class: "muted" }, `· check-mcc.sg · ${hit.type === "online" ? "online" : "in-store"}`)),
+        h("div", null, mccPill(hit.mcc)),
+        h("div", { class: "muted" }, offerLine(hit.mcc))));
+    }
+    if (!nodes.length) nodes.push(h("p", { class: "muted" }, "No match in our ledger or check-mcc.sg. Check the MCC in your banking app after paying, then confirm it in the unknown list once your statement is uploaded."));
+  }
+  out.replaceChildren(...nodes);
+  out.hidden = false;
+}
+let lookupTimer = null;
+$("lookup-q").addEventListener("input", () => {
+  clearTimeout(lookupTimer);
+  lookupTimer = setTimeout(runLookup, 150);
+});
+
 renderContribs();

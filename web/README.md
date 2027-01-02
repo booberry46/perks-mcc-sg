@@ -6,7 +6,8 @@ the only network request is the static bundle `data/bundle.json`.
 
 Two pages share the same modules:
 
-- `index.html` (root, `/`) — **end-user page**: identity fields, drop zone, summary tiles,
+- `index.html` (root, `/`) — **end-user page**: drop zone, shop lookup (merchant
+  name or 4-digit MCC → ledger + check-mcc.sg hits + best/next card), summary tiles,
   miles/cashback tables, category table with "Wrong MCC?", UNCONFIRMED table
   with per-row MCC + evidence and **Record** button, contributions list with
   `contributions.json` download (kept in `localStorage` until Phase 3 GitHub

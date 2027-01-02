@@ -15,6 +15,39 @@ export function parseCheckMcc(checkMcc) {
   return text.split("\n").map((l) => l.split("\t")).filter((p) => p.length >= 3 && p[0]);
 }
 
+// Shopping lookup: merchant name typed by the user -> check-mcc stores whose
+// tokens contain every query token (exact, or prefix when the query token is
+// >=4 letters). Shortest store name first.
+export function searchCheckMcc(query, merchants, limit = 8) {
+  const qt = tokens(query).filter((t) => t.length >= 2);
+  if (!qt.length) return [];
+  const hits = [];
+  for (const [store, mcc, type] of merchants) {
+    const st = tokens(store);
+    if (!qt.every((q) => st.some((t) => t === q || (q.length >= 4 && t.startsWith(q))))) continue;
+    hits.push({ store, mcc, type });
+  }
+  hits.sort((a, b) => a.store.length - b.store.length || a.store.localeCompare(b.store));
+  const seen = new Set();
+  return hits.filter((h) => {
+    const k = `${h.mcc}\t${h.store.toLowerCase()}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).slice(0, limit);
+}
+
+// Shopping lookup: our confirmed ledger entries whose match or merchant names the query.
+export function searchLedger(query, ledger) {
+  const q = normDesc(query);
+  if (!q || !ledger || !ledger.entries) return [];
+  const qt = tokens(query).filter((t) => t.length >= 3);
+  return ledger.entries.filter((e) => {
+    const hay = `${normDesc(e.match)} ${normDesc(e.merchant || "")}`;
+    return hay.includes(q) || (qt.length > 0 && qt.every((t) => tokens(hay).includes(t)));
+  }).slice(0, 8);
+}
+
 // Best merchant hit. A single-token store ("Healthhub") needs a >=6-letter token;
 // any longer store name ("Q&M Dental", "The Coffee Bean & Tea Leaf") needs at
 // least 2 of its tokens in the descriptor and half its tokens or more.

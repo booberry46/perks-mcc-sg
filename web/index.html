@@ -104,6 +104,8 @@
   .formrow input.bad { border-color:var(--bad); }
   .mcc-hint { font-size:12px; margin-top:4px; }
   .mcc-hint button.ghost { padding:2px 9px; font-size:12px; margin-left:4px; }
+  .lookup-item { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .lookup-item .pill { margin:3px 0 2px; }
   .status-q { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; font-size:13px; color:var(--muted); font-weight:600; }
   .status-q select { font:inherit; font-weight:700; padding:5px 10px; border:1.5px solid var(--accent); border-radius:999px; background:var(--soft); color:var(--ink); }
   .tip { background:var(--soft); border-left:3px solid var(--accent); border-radius:10px; padding:9px 12px; }
@@ -169,6 +171,13 @@
     <button id="go" class="go" type="button" disabled>Show my best card</button>
   </section>
 
+  <section class="card" id="lookup">
+    <h2>2. Check a shop before you pay</h2>
+    <p class="sub">No statement needed. Type a merchant name or 4-digit MCC — we check check-mcc.sg's merchant list and your cards' T&amp;C to say what it earns.</p>
+    <input id="lookup-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="e.g. FairPrice, HealthHub, Grab, 5814" aria-label="Merchant name or MCC code">
+    <div id="lookup-out" hidden></div>
+  </section>
+
   <section id="result" class="card" hidden>
     <p id="verdict" class="status"></p>
     <div id="failbody" hidden>
@@ -206,14 +215,14 @@
     </section>
 
     <section class="card">
-      <h2>Unknown MCCs — eh, know one?</h2>
+      <h2>Unknown MCCs — eh, help map lah</h2>
       <p class="sub" id="unconf-sub"></p>
       <div class="tablewrap"><table id="unconf"></table></div>
     </section>
 
     <section class="card" id="contribcard">
       <h2>Your contributions <span id="you-tier" class="tier"></span></h2>
-      <p class="sub">Records are saved in this browser as you add them — no file needed. Sending them to the ledger opens with the public repo (one-click GitHub sign-in). Every confirm is one entry on the leaderboard below.</p>
+      <p class="sub">Records are saved in this browser as you add them — no file needed. Sending them to the ledger opens with the public repo (one-click GitHub sign-in). Every confirm is one entry on the leaderboard below — steady pom pi pi.</p>
       <label for="handle">Your name or nickname (optional, credited if accepted)</label>
       <input id="handle" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Ah Kow or octocat" style="max-width:260px">
       <div id="contriblist" style="margin-top:10px"></div>
