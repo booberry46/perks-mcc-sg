@@ -616,10 +616,13 @@ async function runLookup() {
     return;
   }
   if ($("lookup-q").value.trim() !== q) return;
-  const offerNode = (mcc) => {
+  const condSet = new Set(), minMap = new Map();
+  const offerNodes = (mcc) => {
     const rows = bestByMcc({ rows: [{ mcc, fee: false, amount: 1 }] }, bundle.cards, { status: statusChoice });
-    const lines = lookupLines(rows.length ? rows[0].offers : []);
-    return h("div", null, lines.map((l, i) => h("div", { class: "muted", style: i ? "font-size:12px" : null }, l)));
+    const { lines, conds, mins } = lookupLines(rows.length ? rows[0].offers : []);
+    for (const c of conds) condSet.add(c);
+    for (const [n, a] of mins) minMap.set(n, a);
+    return lines.map((l) => h("div", { class: "muted offers-line" }, l));
   };
   const mccPill = (mcc) => {
     const nm = mccName(mcc, bundle);
@@ -629,23 +632,38 @@ async function runLookup() {
   if (/^\d{4}$/.test(q)) {
     const nm = mccName(q, bundle);
     nodes.push(h("div", { class: "lookup-item" },
-      h("div", null, h("strong", null, `MCC ${q}`), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
-      h("div", null, mccPill(q)),
-      h("div", { class: "muted" }, nm ? offerNode(q) : "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
+      h("div", null, mccPill(q), nm ? h("span", { class: "muted" }, ` · ${nm.source}`) : null),
+      nm ? offerNodes(q) : h("div", { class: "muted", style: "margin-top:4px" }, "Not in mcc.csv or check-mcc.sg — double-check the digits.")));
   } else {
-    for (const e of searchLedger(q, bundle.ledger)) {
-      nodes.push(h("div", { class: "lookup-item" },
-        h("div", null, h("strong", null, e.merchant || e.match), " ", h("span", { class: "muted" }, "· our ledger")),
-        h("div", null, mccPill(e.mcc)),
-        h("div", { class: "muted" }, offerNode(e.mcc))));
-    }
+    // Hits grouped by MCC: offers depend only on the code, so show them once per code.
+    const groups = new Map();
+    const add = (mcc, label, src) => {
+      if (!groups.has(mcc)) groups.set(mcc, new Map());
+      const g = groups.get(mcc), k = `${label}\t${src}`;
+      g.set(k, (g.get(k) || 0) + 1);
+    };
+    for (const e of searchLedger(q, bundle.ledger)) add(e.mcc, e.merchant || e.match, "our ledger");
     for (const hit of searchCheckMcc(q, parseCheckMcc(bundle.check_mcc))) {
+      add(hit.mcc, hit.store, hit.type === "online" ? "check-mcc.sg · online" : "check-mcc.sg · in-store");
+    }
+    for (const [mcc, hits] of groups) {
+      const who = [...hits].map(([k, n]) => {
+        const [label, src] = k.split("\t");
+        return `${label} (${src}${n > 1 ? ` ×${n}` : ""})`;
+      }).join(" · ");
       nodes.push(h("div", { class: "lookup-item" },
-        h("div", null, h("strong", null, hit.store), " ", h("span", { class: "muted" }, `· check-mcc.sg · ${hit.type === "online" ? "online" : "in-store"}`)),
-        h("div", null, mccPill(hit.mcc)),
-        h("div", { class: "muted" }, offerNode(hit.mcc))));
+        h("div", null, mccPill(mcc)),
+        offerNodes(mcc),
+        h("div", { class: "muted lookup-who" }, who)));
     }
     if (!nodes.length) nodes.push(h("p", { class: "muted" }, "No match in our ledger or check-mcc.sg. Check the MCC in your banking app after paying, then confirm it in the unknown list once your statement is uploaded."));
+  }
+  if (nodes.length && (condSet.size || minMap.size)) {
+    const notes = [];
+    if (condSet.size) notes.push(`* needs: ${[...condSet].join(" · ")}.`);
+    if (minMap.size) notes.push(`† minimum monthly spend: ${[...minMap].map(([n, a]) => `${n} S$${a.toLocaleString("en-SG")}`).join(", ")}.`);
+    notes.push("Rates are headline rates, before monthly caps; cashback compared at 1.5 c/mi.");
+    nodes.push(h("div", { class: "muted lookup-notes" }, notes.map((l) => h("div", null, l))));
   }
   out.replaceChildren(...nodes);
   out.hidden = false;
@@ -667,6 +685,6 @@ const showFlow = (mcc) => {
 };
 $("tab-stmt").addEventListener("click", () => showFlow(false));
 $("tab-mcc").addEventListener("click", () => showFlow(true));
-if (location.hash === "#check-mcc") showFlow(true);
+showFlow(location.hash !== "#statement");
 
 renderContribs();

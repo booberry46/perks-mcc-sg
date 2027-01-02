@@ -6,13 +6,14 @@ the only network request is the static bundle `data/bundle.json`.
 
 Two pages share the same modules:
 
-- `index.html` (root, `/`) — **end-user page**: two tabs — "Check my statement"
-  (drop zone, summary tiles, miles/cashback tables, category table with
-  "Wrong MCC?", UNCONFIRMED table with per-row MCC + evidence and **Record**
-  button, contributions list with `contributions.json` download kept in
-  `localStorage` until Phase 3 GitHub submission, contributor ranking, rules
-  footer) and "Check a shop / MCC" (merchant name or 4-digit MCC → ledger +
-  check-mcc.sg hits + best/next card, no upload; also reachable at `#check-mcc`).
+- `index.html` (root, `/`) — **end-user page**: two tabs — "Check a shop / MCC"
+  (default; merchant name or 4-digit MCC → groups by code with ledger +
+  check-mcc.sg hits and the best miles cards, cashback footnote, condition
+  notes; no upload) and "Check my statement" (`#statement`; drop zone, summary
+  tiles, miles/cashback tables, category table with "Wrong MCC?", UNCONFIRMED
+  table with per-row MCC + evidence and **Record** button, contributions list
+  with `contributions.json` download kept in `localStorage` until Phase 3
+  GitHub submission, contributor ranking, rules footer).
 - `dev.html` — **developer view**: sanitise report, verbatim tokenised
   preview, plain-text rewards report (kept for parity checks and debugging).
 

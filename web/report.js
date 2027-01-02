@@ -4,25 +4,30 @@ import { evaluateCard, bestByMcc, normDesc, MILE_LOW, MILE_HIGH } from "./audit.
 import { parseStatement } from "./statements.js";
 import { statementCredits } from "./credits.js";
 
-const shortCard = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
+// Shop-lookup copy: miles first with ties listed at their rate, cashback as a
+// footnote (bestByMcc values miles at the 1.5 c/mi end). Cards whose bonus
+// carries a condition (*) or a minimum spend (†) are marked; the caller
+// unions conds / mins across rows and prints them once.
+export const shortCard = (n) => n.replace(/ (Credit Card|Card|World Mastercard)$/, "");
 const shortLabel = (l) => l.split(" (")[0];
-// Shop-lookup copy: miles only, ties at the top value listed together,
-// cashback cards as a footnote (bestByMcc values miles at the 1.5 c/mi end).
+const shortCond = (c) => c.replace(/\s*\(cl\.?[^)]*\)/g, "").split(". ")[0].trim();
 export function lookupLines(offers) {
-  const fmt = (o) => `${shortCard(o.name)} ${shortLabel(o.label)}`;
   const miles = offers.filter((o) => o.kind === "points");
   const cash = offers.find((o) => o.kind !== "points");
-  const lines = [];
   if (!miles.length) {
-    lines.push("no miles card earns a bonus on this code — excluded or base rate only");
-  } else {
-    const top = miles[0].valuePerDollar;
-    const tied = miles.filter((o) => Math.abs(o.valuePerDollar - top) < 1e-9);
-    const next = miles.find((o) => o.valuePerDollar < top - 1e-9);
-    lines.push(`best: ${tied.map(fmt).join(", ")}` + (next ? ` · next: ${fmt(next)}` : ""));
+    return { lines: ["no miles card earns a bonus on this code — excluded or base rate only"], conds: [], mins: [] };
   }
-  if (cash) lines.push(`cashback alt: ${fmt(cash)} (≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$ at ${(MILE_LOW * 100).toFixed(1)} c/mi)`);
-  return lines;
+  const top = miles[0].valuePerDollar;
+  const tied = miles.filter((o) => Math.abs(o.valuePerDollar - top) < 1e-9);
+  const next = miles.find((o) => o.valuePerDollar < top - 1e-9);
+  const shown = [...tied, ...(next ? [next] : []), ...(cash ? [cash] : [])];
+  const fmt = (o) => shortCard(o.name) + (o.cond ? "*" : "") + (o.minSpend ? "†" : "");
+  const lines = [`${shortLabel(tied[0].label)}  ${tied.map(fmt).join(" · ")}`];
+  if (next) lines.push(`next ${shortLabel(next.label)}  ${fmt(next)}`);
+  if (cash) lines.push(`cashback  ${fmt(cash)} ${shortLabel(cash.label).replace(" cashback", "")} (≈ ${(cash.valuePerDollar / MILE_LOW).toFixed(1)} mi/S$)`);
+  const conds = shown.filter((o) => o.cond).map((o) => `${shortCard(o.name)} — ${shortCond(o.cond)}`);
+  const mins = shown.filter((o) => o.minSpend).map((o) => [shortCard(o.name), o.minSpend]);
+  return { lines, conds, mins };
 }
 
 export const fmtS$ = (x) => `S$${x.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

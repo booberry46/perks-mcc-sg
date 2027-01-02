@@ -267,7 +267,11 @@ export function bestByMcc(profile, cards, opts = {}) {
         if (card.alt) label += ` (${(pts / card.alt.points_per_mile).toFixed(2)} ${card.alt.label})`;
         value = mpd * MILE_LOW;
       }
-      offers.push({ cardId: card.id, name: card.name, kind: card.kind, label, valuePerDollar: value });
+      offers.push({
+        cardId: card.id, name: card.name, kind: card.kind, label, valuePerDollar: value,
+        cond: entry?.condition || null,
+        minSpend: card.min_spend ?? card.tiers?.[0]?.min_retail ?? null,
+      });
     }
     offers.sort((a, b) => b.valuePerDollar - a.valuePerDollar);
     out.push({ mcc, spend: total, offers });
