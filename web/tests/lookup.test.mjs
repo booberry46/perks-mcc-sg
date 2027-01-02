@@ -24,6 +24,12 @@ const g5814 = lookupOffers(offers("5814"));
 assert.deepEqual(g5814.top.map((o) => o.name), ["Maybank XL Rewards Card", "UOB Lady's Solitaire Card", "UOB Lady's Card"]);
 assert.deepEqual(g5814.mins, [["Maybank XL Rewards", 500], ["OCBC 365", 800]]);
 
+// 1% cashback (~0.67 mi/S$) is far below 4 mpd: hidden, and off the footnotes.
+const g5399 = lookupOffers(offers("5399"));
+assert.deepEqual(g5399.top.map((o) => o.name), ["Maybank XL Rewards Card"]);
+assert.equal(g5399.cash, null);
+assert.ok(!g5399.mins.some(([n]) => n === "CIMB"), "hidden cashback must not add a footnote");
+
 const noMiles = lookupOffers([{ name: "CIMB World Mastercard", kind: "cashback", label: "1% cashback", valuePerDollar: 0.01 }]);
 assert.deepEqual(noMiles, { top: [], cash: null, conds: [], mins: [] });
 console.log("ok lookup copy: miles ties at their rate, cashback footnote, condition marks");
